@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Monprice — Japanese Mega Evolution TCG Tracker</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            jp: ['"Noto Sans JP"', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            jp: ['Noto Sans JP', 'Inter', 'sans-serif']
           },
           colors: {
             mpBg: '#141416',
@@ -23,19 +23,19 @@
             mpElevated: '#28282D',
             mpBorder: '#2C2C32',
             mpGold: '#F5A623',
-            mpGoldDark: '#D98A0C',
-            mpText: '#F5F5F7',
-            mpMuted: '#98989F'
+            mpGoldDark: '#D98E10',
+            mpText: '#F4F4F6',
+            mpMuted: '#9A9AA3'
           }
         }
       }
-    }
+    };
   </script>
   <style>
     body {
       background-color: #141416;
-      color: #F5F5F7;
-      font-family: 'Inter', sans-serif;
+      color: #F4F4F6;
+      font-family: 'Inter', system-ui, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -43,50 +43,48 @@
     .card-aspect { aspect-ratio: 5 / 7; }
   </style>
 </head>
-<body class="bg-mpBg text-mpText min-h-screen pb-24 md:pb-10">
+<body class="bg-mpBg text-mpText min-h-screen flex flex-col">
 
-  <!-- Desktop Top Navigation -->
-  <header class="sticky top-0 z-40 bg-mpBg/90 backdrop-blur-md border-b border-mpBorder">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <!-- Brand -->
-      <button onclick="navigateHome()" class="flex items-center gap-2.5 text-left shrink-0 group">
-        <div class="w-9 h-9 rounded-full bg-mpCard border border-mpBorder group-hover:border-mpGold flex items-center justify-center transition">
-          <svg class="w-5 h-5 text-mpGold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-mpBg/90 backdrop-blur-xl border-b border-mpBorder">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <!-- Brand Logo -->
+      <button onclick="navigateHome()" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="w-9 h-9 rounded-xl bg-mpCard border border-mpBorder group-hover:border-mpGold flex items-center justify-center transition">
+          <svg class="w-5 h-5 text-mpGold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <circle cx="12" cy="12" r="9" />
             <circle cx="12" cy="12" r="3" />
             <path d="M3 12h6M15 12h6" />
           </svg>
         </div>
-        <div>
-          <div class="flex items-center gap-1.5">
-            <span class="font-extrabold text-base sm:text-lg tracking-tight text-white">Monprice</span>
-            <span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-mpGold/15 text-mpGold border border-mpGold/30">JP MEGA</span>
-          </div>
+        <div class="flex items-center gap-1.5">
+          <span class="font-extrabold text-base sm:text-lg tracking-tight text-white">Monprice</span>
+          <span class="px-1.5 py-0.5 rounded bg-mpGold/15 text-mpGold border border-mpGold/30 text-[10px] font-extrabold tracking-wider">JP MEGA</span>
         </div>
       </button>
 
-      <!-- Desktop Nav Links -->
+      <!-- Desktop Navigation Links -->
       <nav class="hidden md:flex items-center gap-1 bg-mpCard p-1 rounded-full border border-mpBorder">
-        <button onclick="switchTab('home')" id="nav-desktop-home" class="px-4 py-1.5 rounded-full text-xs font-bold bg-mpGold text-black transition">Home</button>
-        <button onclick="switchTab('collection')" id="nav-desktop-collection" class="px-4 py-1.5 rounded-full text-xs font-semibold text-mpMuted hover:text-white transition">Collection</button>
-        <button onclick="switchTab('portfolio')" id="nav-desktop-portfolio" class="px-4 py-1.5 rounded-full text-xs font-semibold text-mpMuted hover:text-white transition">Portfolio</button>
-        <button onclick="switchTab('tools')" id="nav-desktop-tools" class="px-4 py-1.5 rounded-full text-xs font-semibold text-mpMuted hover:text-white transition">Backup / Sync</button>
+        <button id="nav-desktop-home" onclick="switchTab('home')" class="px-4 py-1.5 rounded-full text-xs font-bold bg-mpGold text-black transition">Home</button>
+        <button id="nav-desktop-collection" onclick="switchTab('collection')" class="px-4 py-1.5 rounded-full text-xs font-semibold text-mpMuted hover:text-white transition">Collection</button>
+        <button id="nav-desktop-portfolio" onclick="switchTab('portfolio')" class="px-4 py-1.5 rounded-full text-xs font-semibold text-mpMuted hover:text-white transition">Portfolio</button>
+        <button id="nav-desktop-tools" onclick="switchTab('tools')" class="px-4 py-1.5 rounded-full text-xs font-semibold text-mpMuted hover:text-white transition">Backup / Sync</button>
       </nav>
 
-      <!-- Search + Sync Button -->
-      <div class="flex items-center gap-2 flex-1 max-w-md justify-end">
-        <div class="relative flex-1">
-          <svg class="w-4 h-4 text-mpMuted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <circle cx="11" cy="11" r="8" /><path d="M21 21l-4.35-4.35" />
+      <!-- Global Search & Quick Sync -->
+      <div class="flex items-center gap-2 flex-1 max-w-xs sm:max-w-sm justify-end">
+        <div class="relative w-full">
+          <svg class="w-4 h-4 text-mpMuted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8" />
+            <path d="M21 21l-4.35-4.35" />
           </svg>
-          <input id="globalSearchInput" type="text" oninput="handleGlobalSearch(this.value)"
-            placeholder="Search cards or sets..."
-            class="w-full bg-mpCard border border-mpBorder focus:border-mpGold rounded-full pl-9 pr-8 py-2 text-xs sm:text-sm text-white placeholder-mpMuted outline-none transition" />
+          <input id="globalSearchInput" type="text" oninput="handleGlobalSearch(this.value)" placeholder="Search cards or sets..."
+            class="w-full bg-mpCard border border-mpBorder focus:border-mpGold rounded-full pl-9 pr-7 py-1.5 text-xs sm:text-sm text-white placeholder-mpMuted outline-none transition" />
           <button id="clearGlobalSearchBtn" onclick="clearGlobalSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-mpMuted hover:text-white text-xs">✕</button>
         </div>
 
-        <button onclick="syncAllSetsWithTCGdex()" title="Check TCGdex API for live Cardmarket prices"
-          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-mpCard hover:bg-mpElevated border border-mpBorder hover:border-mpGold/50 text-xs font-semibold text-mpGold transition shrink-0">
+        <button onclick="syncAllSetsWithTCGdex()" title="Sync live raw EUR prices from TCGdex API"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-mpGold hover:bg-mpGoldDark text-black font-bold text-xs shrink-0 transition">
           <span>↻</span>
           <span>Sync TCGdex</span>
         </button>
@@ -94,59 +92,64 @@
     </div>
   </header>
 
-  <!-- Toast / Status Bar -->
-  <div id="statusToast" class="hidden fixed top-20 right-4 z-50 max-w-sm bg-mpElevated border border-mpGold/40 text-white text-xs px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5">
+  <!-- Toast Status Banner -->
+  <div id="statusToast" class="hidden fixed bottom-20 md:bottom-6 right-4 z-50 max-w-sm bg-mpElevated border border-mpGold/50 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm">
     <span class="w-2 h-2 rounded-full bg-mpGold shrink-0"></span>
     <span id="statusToastText"></span>
   </div>
 
-  <!-- Main Content -->
-  <main id="appMain" class="max-w-7xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6"></main>
+  <!-- Main Content Container -->
+  <main id="appMain" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 pt-4 pb-24 md:pb-12"></main>
 
-  <!-- Floating Mobile Bottom Navigation (Monprice style) -->
-  <nav class="md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-md bg-[#222227]/95 backdrop-blur-xl border border-white/10 rounded-full px-3 py-1.5 shadow-2xl flex items-center justify-around">
-    <button onclick="switchTab('home')" id="nav-mobile-home" class="p-2.5 rounded-full text-mpGold transition" aria-label="Home">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
-      </svg>
-    </button>
-    <button onclick="switchTab('collection')" id="nav-mobile-collection" class="p-2.5 rounded-full text-mpMuted hover:text-white transition" aria-label="Collection">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z" />
-      </svg>
-    </button>
-    <button onclick="openQuickJumpModal()" id="nav-mobile-sets" class="p-2.5 rounded-full text-mpMuted hover:text-white transition" aria-label="Jump to Set">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <rect x="3" y="3" width="7" height="7" rx="1.5" />
-        <rect x="14" y="3" width="7" height="7" rx="1.5" />
-        <rect x="3" y="14" width="7" height="7" rx="1.5" />
-        <rect x="14" y="14" width="7" height="7" rx="1.5" />
-      </svg>
-    </button>
-    <button onclick="switchTab('portfolio')" id="nav-mobile-portfolio" class="p-2.5 rounded-full text-mpMuted hover:text-white transition" aria-label="Portfolio">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path d="M4 19h16M7 16V8m5 8V5m5 11v-6" />
-      </svg>
-    </button>
-    <button onclick="switchTab('tools')" id="nav-mobile-tools" class="p-2.5 rounded-full text-mpMuted hover:text-white transition" aria-label="Backup & Sync">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <circle cx="12" cy="8" r="4" />
-        <path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6" />
-      </svg>
-    </button>
+  <!-- Mobile Bottom Navigation -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-mpBg/95 backdrop-blur-xl border-t border-mpBorder">
+    <div class="grid grid-cols-5 h-16 items-center px-1">
+      <button id="nav-mobile-home" onclick="switchTab('home')" class="flex flex-col items-center justify-center gap-1 text-mpGold">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
+        </svg>
+        <span class="text-[10px] font-bold">Home</span>
+      </button>
+      <button id="nav-mobile-collection" onclick="switchTab('collection')" class="flex flex-col items-center justify-center gap-1 text-mpMuted">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z" />
+        </svg>
+        <span class="text-[10px] font-semibold">Collection</span>
+      </button>
+      <button onclick="openQuickJumpModal()" class="flex flex-col items-center justify-center -mt-4">
+        <div class="w-12 h-12 rounded-2xl bg-mpGold text-black shadow-lg shadow-mpGold/20 flex items-center justify-center font-black text-lg">
+          M
+        </div>
+        <span class="text-[10px] font-bold text-mpGold mt-0.5">Sets</span>
+      </button>
+      <button id="nav-mobile-portfolio" onclick="switchTab('portfolio')" class="flex flex-col items-center justify-center gap-1 text-mpMuted">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path d="M3 3v18h18" />
+          <path d="M18 9l-5 5-2-2-4 4" />
+        </svg>
+        <span class="text-[10px] font-semibold">Portfolio</span>
+      </button>
+      <button id="nav-mobile-tools" onclick="switchTab('tools')" class="flex flex-col items-center justify-center gap-1 text-mpMuted">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path d="M12 3v12m0 0l-4-4m4 4l4-4" />
+          <path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+        </svg>
+        <span class="text-[10px] font-semibold">Backup</span>
+      </button>
+    </div>
   </nav>
 
   <!-- Card Detail Modal -->
-  <div id="cardModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto" onclick="if(event.target===this)closeCardModal()">
-    <div id="cardModalContent" class="bg-mpElevated border border-mpBorder rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl my-auto"></div>
+  <div id="cardModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto" onclick="if(event.target===this) closeCardModal()">
+    <div id="cardModalContent" class="bg-mpElevated border border-mpBorder rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl"></div>
   </div>
 
-  <!-- Quick Set Jump Modal (Mobile & Fast Switch) -->
-  <div id="quickJumpModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-3 sm:p-6" onclick="if(event.target===this)closeQuickJumpModal()">
-    <div class="bg-mpElevated border border-mpBorder rounded-3xl w-full max-w-lg max-h-[82vh] overflow-y-auto p-5 shadow-2xl">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-base font-extrabold text-white">Jump to Japanese Mega Set</h3>
-        <button onclick="closeQuickJumpModal()" class="w-8 h-8 rounded-full bg-mpCard text-mpMuted hover:text-white flex items-center justify-center">✕</button>
+  <!-- Quick Set Switcher Modal (Mobile Center Button) -->
+  <div id="quickJumpModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-3" onclick="if(event.target===this) closeQuickJumpModal()">
+    <div class="bg-mpElevated border border-mpBorder rounded-3xl max-w-md w-full p-5 space-y-3 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-base text-white">Jump to Japanese Mega Set</h3>
+        <button onclick="closeQuickJumpModal()" class="text-mpMuted hover:text-white text-sm px-2 py-1">✕</button>
       </div>
       <div id="quickJumpList" class="space-y-2"></div>
     </div>
@@ -154,127 +157,127 @@
 
   <script>
     // =========================================================================
-    // 1. EMBEDDED JAPANESE MEGA SETS (ALL 9 SETS PROVIDED BY USER)
+    // 1. EMBEDDED POKELLECTOR & POKECARDEX CARD DATA (ALL 9 JP MEGA SETS)
     // =========================================================================
     const RAW_CARD_DATA = {
       M5: [
-        "001 | https://den-cards.pokellector.com/433/Tropius.M5.1.61482.thumb.png",
-        "002 | https://den-cards.pokellector.com/433/Grubbin.M5.2.61483.thumb.png",
-        "003 | https://den-cards.pokellector.com/433/Fomantis.M5.3.61484.thumb.png",
-        "004 | https://den-cards.pokellector.com/433/Lurantis-ex.M5.4.61485.thumb.png",
-        "005 | https://den-cards.pokellector.com/433/Poltchageist.M5.5.61486.thumb.png",
-        "006 | https://den-cards.pokellector.com/433/Sinistcha.M5.6.61487.thumb.png",
-        "007 | https://den-cards.pokellector.com/433/Heatran.M5.7.61488.thumb.png",
-        "008 | https://den-cards.pokellector.com/433/Sizzlipede.M5.8.61489.thumb.png",
-        "009 | https://den-cards.pokellector.com/433/Centiskorch.M5.9.61490.thumb.png",
-        "010 | https://den-cards.pokellector.com/433/Charcadet.M5.10.61491.thumb.png",
-        "011 | https://den-cards.pokellector.com/433/Armarouge.M5.11.61492.thumb.png",
-        "012 | https://den-cards.pokellector.com/433/Goldeen.M5.12.61493.thumb.png",
-        "013 | https://den-cards.pokellector.com/433/Seaking.M5.13.61494.thumb.png",
-        "014 | https://den-cards.pokellector.com/433/Wailmer.M5.14.61495.thumb.png",
-        "015 | https://den-cards.pokellector.com/433/Wailord-ex.M5.15.61496.thumb.png",
-        "016 | https://den-cards.pokellector.com/433/Relicanth.M5.16.61302.thumb.png",
-        "017 | https://den-cards.pokellector.com/433/Popplio.M5.17.61497.thumb.png",
-        "018 | https://den-cards.pokellector.com/433/Brionne.M5.18.61498.thumb.png",
-        "019 | https://den-cards.pokellector.com/433/Primarina.M5.19.61499.thumb.png",
-        "020 | https://den-cards.pokellector.com/433/Finizen.M5.20.61500.thumb.png",
-        "021 | https://den-cards.pokellector.com/433/Palafin.M5.21.61501.thumb.png",
-        "022 | https://den-cards.pokellector.com/433/Electrike.M5.22.61502.thumb.png",
-        "023 | https://den-cards.pokellector.com/433/Manectric.M5.23.61503.thumb.png",
-        "024 | https://den-cards.pokellector.com/433/Charjabug.M5.24.61504.thumb.png",
-        "025 | https://den-cards.pokellector.com/433/Vikavolt.M5.25.61505.thumb.png",
-        "026 | https://den-cards.pokellector.com/433/Mega-Zeraora-ex.M5.26.61506.thumb.png",
-        "027 | https://den-cards.pokellector.com/433/Miraidon.M5.27.61507.thumb.png",
-        "028 | https://den-cards.pokellector.com/433/Slowpoke.M5.28.61292.thumb.png",
-        "029 | https://den-cards.pokellector.com/433/Slowbro.M5.29.61293.thumb.png",
-        "030 | https://den-cards.pokellector.com/433/Jynx.M5.30.61508.thumb.png",
-        "031 | https://den-cards.pokellector.com/433/Shuppet.M5.31.61509.thumb.png",
-        "032 | https://den-cards.pokellector.com/433/Banette.M5.32.61510.thumb.png",
-        "033 | https://den-cards.pokellector.com/433/Spiritomb.M5.33.61511.thumb.png",
-        "034 | https://den-cards.pokellector.com/433/Litwick.M5.34.61512.thumb.png",
-        "035 | https://den-cards.pokellector.com/433/Lampent.M5.35.61513.thumb.png",
-        "036 | https://den-cards.pokellector.com/433/Mega-Chandelure-ex.M5.36.61514.thumb.png",
-        "037 | https://den-cards.pokellector.com/433/Dhelmise.M5.37.61515.thumb.png",
-        "038 | https://den-cards.pokellector.com/433/Marshadow.M5.38.61516.thumb.png",
-        "039 | https://den-cards.pokellector.com/433/Annihilape.M5.39.61517.thumb.png",
-        "040 | https://den-cards.pokellector.com/433/Mankey.M5.40.61518.thumb.png",
-        "041 | https://den-cards.pokellector.com/433/Primeape.M5.41.61519.thumb.png",
-        "042 | https://den-cards.pokellector.com/433/Cranidos.M5.42.61297.thumb.png",
-        "043 | https://den-cards.pokellector.com/433/Rampardos.M5.43.61296.thumb.png",
-        "044 | https://den-cards.pokellector.com/433/Drillbur.M5.44.61286.thumb.png",
-        "045 | https://den-cards.pokellector.com/433/Koraidon.M5.45.61520.thumb.png",
-        "046 | https://den-cards.pokellector.com/433/Mega-Darkrai-ex.M5.46.61283.thumb.png",
-        "047 | https://den-cards.pokellector.com/433/Vullaby.M5.47.61521.thumb.png",
-        "048 | https://den-cards.pokellector.com/433/Mandibuzz.M5.48.61522.thumb.png",
-        "049 | https://den-cards.pokellector.com/433/Inkay.M5.49.61287.thumb.png",
-        "050 | https://den-cards.pokellector.com/433/Malamar.M5.50.61284.thumb.png",
-        "051 | https://den-cards.pokellector.com/433/Nickit.M5.51.61294.thumb.png",
-        "052 | https://den-cards.pokellector.com/433/Thievul.M5.52.61295.thumb.png",
-        "053 | https://den-cards.pokellector.com/433/Morpeko-ex.M5.53.61523.thumb.png",
-        "054 | https://den-cards.pokellector.com/433/Zarude.M5.54.61288.thumb.png",
-        "055 | https://den-cards.pokellector.com/433/Maschiff.M5.55.61524.thumb.png",
-        "056 | https://den-cards.pokellector.com/433/Mabosstiff.M5.56.61525.thumb.png",
-        "057 | https://den-cards.pokellector.com/433/Chi-Yu.M5.57.61289.thumb.png",
-        "058 | https://den-cards.pokellector.com/433/Skarmory.M5.58.61526.thumb.png",
-        "059 | https://den-cards.pokellector.com/433/Shieldon.M5.59.61300.thumb.png",
-        "060 | https://den-cards.pokellector.com/433/Bastiodon.M5.60.61301.thumb.png",
-        "061 | https://den-cards.pokellector.com/433/Bronzor.M5.61.61527.thumb.png",
-        "062 | https://den-cards.pokellector.com/433/Bronzong.M5.62.61528.thumb.png",
-        "063 | https://den-cards.pokellector.com/433/Mega-Excadrill-ex.M5.63.61290.thumb.png",
-        "064 | https://den-cards.pokellector.com/433/Pikipek.M5.64.61529.thumb.png",
-        "065 | https://den-cards.pokellector.com/433/Trumbeak.M5.65.61530.thumb.png",
-        "066 | https://den-cards.pokellector.com/433/Toucannon.M5.66.61531.thumb.png",
-        "067 | https://den-cards.pokellector.com/433/Type-Null.M5.67.61532.thumb.png",
-        "068 | https://den-cards.pokellector.com/433/Silvally.M5.68.61533.thumb.png",
-        "069 | https://den-cards.pokellector.com/433/Bombirdier.M5.69.61534.thumb.png",
-        "070 | https://den-cards.pokellector.com/433/Dark-Bell.M5.70.61285.thumb.png",
-        "071 | https://den-cards.pokellector.com/433/Antique-Skull-Fossil.M5.71.61298.thumb.png",
-        "072 | https://den-cards.pokellector.com/433/Antique-Armor-Fossil.M5.72.61299.thumb.png",
-        "073 | https://den-cards.pokellector.com/433/Terrific-Bomb.M5.73.61535.thumb.png",
-        "074 | https://den-cards.pokellector.com/433/Retry-Badge.M5.74.61536.thumb.png",
-        "075 | https://den-cards.pokellector.com/433/Mistys-Spirit.M5.75.61537.thumb.png",
-        "076 | https://den-cards.pokellector.com/433/Gladions-Showdown.M5.76.61538.thumb.png",
-        "077 | https://den-cards.pokellector.com/433/Rust-Syndicate-Grunt.M5.77.61539.thumb.png",
-        "078 | https://den-cards.pokellector.com/433/Gwynn.M5.78.61540.thumb.png",
-        "079 | https://den-cards.pokellector.com/433/Fossil-Excavation-Site.M5.79.61303.thumb.png",
-        "080 | https://den-cards.pokellector.com/433/Volt-Energy.M5.80.61541.thumb.png",
-        "081 | https://den-cards.pokellector.com/433/Shadow-Energy.M5.81.61291.thumb.png",
-        "082 | https://den-cards.pokellector.com/433/Fomantis.M5.82.61544.thumb.png",
-        "083 | https://den-cards.pokellector.com/433/Armarouge.M5.82.61545.thumb.png",
-        "084 | https://den-cards.pokellector.com/433/Goldeen.M5.84.61546.thumb.png",
-        "085 | https://den-cards.pokellector.com/433/Primarina.M5.85.61547.thumb.png",
-        "086 | https://den-cards.pokellector.com/433/Manectric.M5.86.61548.thumb.png",
-        "087 | https://den-cards.pokellector.com/433/Slowbro.M5.87.61549.thumb.png",
-        "088 | https://den-cards.pokellector.com/433/Dhelmise.M5.88.61551.thumb.png",
-        "089 | https://den-cards.pokellector.com/433/Thievul.M5.89.61552.thumb.png",
-        "090 | https://den-cards.pokellector.com/433/Zarude.M5.90.61553.thumb.png",
-        "091 | https://den-cards.pokellector.com/433/Bastiodon.M5.91.61554.thumb.png",
-        "092 | https://den-cards.pokellector.com/433/Toucannon.M5.92.61555.thumb.png",
-        "093 | https://den-cards.pokellector.com/433/Silvally.M5.93.61556.thumb.png",
-        "094 | https://den-cards.pokellector.com/433/Lurantis-ex.M5.94.61557.thumb.png",
-        "095 | https://den-cards.pokellector.com/433/Wailord-ex.M5.95.61558.thumb.png",
-        "096 | https://den-cards.pokellector.com/433/Mega-Zeraora-ex.M5.96.61559.thumb.png",
-        "097 | https://den-cards.pokellector.com/433/Mega-Chandelure-ex.M5.97.61560.thumb.png",
-        "098 | https://den-cards.pokellector.com/433/Rampardos-ex.M5.98.61561.thumb.png",
-        "099 | https://den-cards.pokellector.com/433/Mega-Darkrai-ex.M5.99.61562.thumb.png",
-        "100 | https://den-cards.pokellector.com/433/Morpeko-ex.M5.100.61563.thumb.png",
-        "101 | https://den-cards.pokellector.com/433/Mega-Excadrill-ex.M5.101.61564.thumb.png",
-        "102 | https://den-cards.pokellector.com/433/Iron-Defender.M5.102.61565.thumb.png",
-        "103 | https://den-cards.pokellector.com/433/Energy-Switch.M5.103.61566.thumb.png",
-        "104 | https://den-cards.pokellector.com/433/Crushing-Hammer.M5.104.61567.thumb.png",
-        "105 | https://den-cards.pokellector.com/433/Dark-Bell.M5.105.61568.thumb.png",
-        "106 | https://den-cards.pokellector.com/433/Terrific-Bomb.M5.106.61569.thumb.png",
-        "107 | https://den-cards.pokellector.com/433/Brave-Bangle.M5.107.61570.thumb.png",
-        "108 | https://den-cards.pokellector.com/433/Mistys-Spirit.M5.108.61571.thumb.png",
-        "109 | https://den-cards.pokellector.com/433/Gladions-Showdown.M5.109.61572.thumb.png",
-        "110 | https://den-cards.pokellector.com/433/Rust-Syndicate-Grunt.M5.110.61573.thumb.png",
-        "111 | https://den-cards.pokellector.com/433/Gwynn.M5.111.61574.thumb.png",
-        "112 | https://den-cards.pokellector.com/433/Mega-Zeraora-ex.M5.112.61575.thumb.png",
-        "113 | https://www.pokellector.com/images/card-placeholder-small.jpg",
-        "114 | https://den-cards.pokellector.com/433/Mega-Darkrai-ex.M5.114.61576.thumb.png",
-        "115 | https://den-cards.pokellector.com/433/Morpeko-ex.M5.115.61577.thumb.png",
-        "116 | https://den-cards.pokellector.com/433/Gladions-Showdown.M5.116.61578.thumb.png",
-        "117 | https://www.pokellector.com/images/card-placeholder-small.jpg",
+        "001 | https://den-cards.pokellector.com/433/Tropius.M5.1.61462.thumb.png",
+        "002 | https://den-cards.pokellector.com/433/Charjabug.M5.2.61463.thumb.png",
+        "003 | https://den-cards.pokellector.com/433/Fomantis.M5.3.61464.thumb.png",
+        "004 | https://den-cards.pokellector.com/433/Lurantis-ex.M5.4.61465.thumb.png",
+        "005 | https://den-cards.pokellector.com/433/Tadbulb.M5.5.61466.thumb.png",
+        "006 | https://den-cards.pokellector.com/433/Sinistcha-ex.M5.6.61467.thumb.png",
+        "007 | https://den-cards.pokellector.com/433/Heatran.M5.7.61468.thumb.png",
+        "008 | https://den-cards.pokellector.com/433/Sizzlipede.M5.8.61469.thumb.png",
+        "009 | https://den-cards.pokellector.com/433/Centiskorch.M5.9.61470.thumb.png",
+        "010 | https://den-cards.pokellector.com/433/Charcadet.M5.10.61471.thumb.png",
+        "011 | https://den-cards.pokellector.com/433/Armarouge.M5.11.61472.thumb.png",
+        "012 | https://den-cards.pokellector.com/433/Goldeen.M5.12.61473.thumb.png",
+        "013 | https://den-cards.pokellector.com/433/Seaking.M5.13.61474.thumb.png",
+        "014 | https://den-cards.pokellector.com/433/Spheal.M5.14.61475.thumb.png",
+        "015 | https://den-cards.pokellector.com/433/Sealeo.M5.15.61476.thumb.png",
+        "016 | https://den-cards.pokellector.com/433/Walrein.M5.16.61477.thumb.png",
+        "017 | https://den-cards.pokellector.com/433/Finneon.M5.17.61478.thumb.png",
+        "018 | https://den-cards.pokellector.com/433/Lumineon.M5.18.61479.thumb.png",
+        "019 | https://den-cards.pokellector.com/433/Clobbopus.M5.19.61480.thumb.png",
+        "020 | https://den-cards.pokellector.com/433/Grapploct.M5.20.61481.thumb.png",
+        "021 | https://den-cards.pokellector.com/433/Zeraora.M5.21.61482.thumb.png",
+        "022 | https://den-cards.pokellector.com/433/Bellibolt.M5.22.61483.thumb.png",
+        "023 | https://den-cards.pokellector.com/433/Chinchou.M5.23.61484.thumb.png",
+        "024 | https://den-cards.pokellector.com/433/Lanturn.M5.24.61485.thumb.png",
+        "025 | https://den-cards.pokellector.com/433/Spinarak.M5.25.61486.thumb.png",
+        "026 | https://den-cards.pokellector.com/433/Ariados.M5.26.61487.thumb.png",
+        "027 | https://den-cards.pokellector.com/433/Chandelure.M5.27.61488.thumb.png",
+        "028 | https://den-cards.pokellector.com/433/Pumpkaboo.M5.28.61489.thumb.png",
+        "029 | https://den-cards.pokellector.com/433/Gourgeist.M5.29.61490.thumb.png",
+        "030 | https://den-cards.pokellector.com/433/Sandygast.M5.30.61491.thumb.png",
+        "031 | https://den-cards.pokellector.com/433/Palossand.M5.31.61492.thumb.png",
+        "032 | https://den-cards.pokellector.com/433/Poltchageist.M5.32.61493.thumb.png",
+        "033 | https://den-cards.pokellector.com/433/Sinistcha.M5.33.61494.thumb.png",
+        "034 | https://den-cards.pokellector.com/433/Geodude.M5.34.61495.thumb.png",
+        "035 | https://den-cards.pokellector.com/433/Graveler.M5.35.61496.thumb.png",
+        "036 | https://den-cards.pokellector.com/433/Golem.M5.36.61497.thumb.png",
+        "037 | https://den-cards.pokellector.com/433/Gligar.M5.37.61498.thumb.png",
+        "038 | https://den-cards.pokellector.com/433/Gliscor.M5.38.61499.thumb.png",
+        "039 | https://den-cards.pokellector.com/433/Silicobra.M5.39.61500.thumb.png",
+        "040 | https://den-cards.pokellector.com/433/Sandaconda.M5.40.61501.thumb.png",
+        "041 | https://den-cards.pokellector.com/433/Umbreon.M5.41.61502.thumb.png",
+        "042 | https://den-cards.pokellector.com/433/Sableye.M5.42.61503.thumb.png",
+        "043 | https://den-cards.pokellector.com/433/Shuppet.M5.43.61504.thumb.png",
+        "044 | https://den-cards.pokellector.com/433/Banette.M5.44.61505.thumb.png",
+        "045 | https://den-cards.pokellector.com/433/Stunky.M5.45.61506.thumb.png",
+        "046 | https://den-cards.pokellector.com/433/Skuntank.M5.46.61507.thumb.png",
+        "047 | https://den-cards.pokellector.com/433/Darkrai.M5.47.61508.thumb.png",
+        "048 | https://den-cards.pokellector.com/433/Mega-Darkrai-ex.M5.48.61509.thumb.png",
+        "049 | https://den-cards.pokellector.com/433/Skrelp.M5.49.61510.thumb.png",
+        "050 | https://den-cards.pokellector.com/433/Mega-Dragalge-ex.M5.50.61511.thumb.png",
+        "051 | https://den-cards.pokellector.com/433/Marek.M5.51.61512.thumb.png",
+        "052 | https://den-cards.pokellector.com/433/Galarian-Meowth.M5.52.61513.thumb.png",
+        "053 | https://den-cards.pokellector.com/433/Galarian-Perrserker.M5.53.61514.thumb.png",
+        "054 | https://den-cards.pokellector.com/433/Cufant.M5.54.61515.thumb.png",
+        "055 | https://den-cards.pokellector.com/433/Copperajah.M5.55.61516.thumb.png",
+        "056 | https://den-cards.pokellector.com/433/Gimmighoul.M5.56.61517.thumb.png",
+        "057 | https://den-cards.pokellector.com/433/Gholdengo.M5.57.61518.thumb.png",
+        "058 | https://den-cards.pokellector.com/433/Nidoran.M5.58.61519.thumb.png",
+        "059 | https://den-cards.pokellector.com/433/Nidorino.M5.59.61520.thumb.png",
+        "060 | https://den-cards.pokellector.com/433/Nidoking.M5.60.61521.thumb.png",
+        "061 | https://den-cards.pokellector.com/433/Cleffa.M5.61.61522.thumb.png",
+        "062 | https://den-cards.pokellector.com/433/Audino.M5.62.61523.thumb.png",
+        "063 | https://den-cards.pokellector.com/433/Mega-Audino-ex.M5.63.61524.thumb.png",
+        "064 | https://den-cards.pokellector.com/433/Fletchling.M5.64.61525.thumb.png",
+        "065 | https://den-cards.pokellector.com/433/Litleo.M5.65.61526.thumb.png",
+        "066 | https://den-cards.pokellector.com/433/Skwovet.M5.66.61527.thumb.png",
+        "067 | https://den-cards.pokellector.com/433/Greedent.M5.67.61528.thumb.png",
+        "068 | https://den-cards.pokellector.com/433/Heavy-Baton.M5.68.61529.thumb.png",
+        "069 | https://den-cards.pokellector.com/433/Earthen-Vessel.M5.69.61530.thumb.png",
+        "070 | https://den-cards.pokellector.com/433/Rescue-Board.M5.70.61531.thumb.png",
+        "071 | https://den-cards.pokellector.com/433/Dusk-Ball.M5.71.61532.thumb.png",
+        "072 | https://den-cards.pokellector.com/433/Mistys-Gyarados.M5.72.61533.thumb.png",
+        "073 | https://den-cards.pokellector.com/433/Gladions-Umbreon.M5.73.61534.thumb.png",
+        "074 | https://den-cards.pokellector.com/433/Dark-Orb.M5.74.61535.thumb.png",
+        "075 | https://den-cards.pokellector.com/433/Dark-Patch.M5.75.61536.thumb.png",
+        "076 | https://den-cards.pokellector.com/433/Tera-Orb.M5.76.61537.thumb.png",
+        "077 | https://den-cards.pokellector.com/433/Spiky-Cape.M5.77.61538.thumb.png",
+        "078 | https://den-cards.pokellector.com/433/Grimsleys-Plan.M5.78.61539.thumb.png",
+        "079 | https://den-cards.pokellector.com/433/Night-Academy.M5.79.61540.thumb.png",
+        "080 | https://den-cards.pokellector.com/433/Shadow-Cave.M5.80.61541.thumb.png",
+        "081 | https://den-cards.pokellector.com/433/Full-Moon-Island.M5.81.61542.thumb.png",
+        "082 | https://den-cards.pokellector.com/433/Tropius.M5.82.61543.thumb.png",
+        "083 | https://den-cards.pokellector.com/433/Fomantis.M5.83.61544.thumb.png",
+        "084 | https://den-cards.pokellector.com/433/Charcadet.M5.84.61545.thumb.png",
+        "085 | https://den-cards.pokellector.com/433/Spheal.M5.85.61546.thumb.png",
+        "086 | https://den-cards.pokellector.com/433/Zeraora.M5.86.61547.thumb.png",
+        "087 | https://den-cards.pokellector.com/433/Chandelure.M5.87.61548.thumb.png",
+        "088 | https://den-cards.pokellector.com/433/Sinistcha.M5.88.61549.thumb.png",
+        "089 | https://den-cards.pokellector.com/433/Gliscor.M5.89.61550.thumb.png",
+        "090 | https://den-cards.pokellector.com/433/Umbreon.M5.90.61551.thumb.png",
+        "091 | https://den-cards.pokellector.com/433/Sableye.M5.91.61552.thumb.png",
+        "092 | https://den-cards.pokellector.com/433/Banette.M5.92.61553.thumb.png",
+        "093 | https://den-cards.pokellector.com/433/Darkrai.M5.93.61554.thumb.png",
+        "094 | https://den-cards.pokellector.com/433/Nidoking.M5.94.61555.thumb.png",
+        "095 | https://den-cards.pokellector.com/433/Cleffa.M5.95.61556.thumb.png",
+        "096 | https://den-cards.pokellector.com/433/Lurantis-ex.M5.96.61557.thumb.png",
+        "097 | https://den-cards.pokellector.com/433/Sinistcha-ex.M5.97.61558.thumb.png",
+        "098 | https://den-cards.pokellector.com/433/Mega-Darkrai-ex.M5.98.61559.thumb.png",
+        "099 | https://den-cards.pokellector.com/433/Mega-Dragalge-ex.M5.99.61560.thumb.png",
+        "100 | https://den-cards.pokellector.com/433/Mega-Audino-ex.M5.100.61561.thumb.png",
+        "101 | https://den-cards.pokellector.com/433/Mistys-Gyarados.M5.101.61562.thumb.png",
+        "102 | https://den-cards.pokellector.com/433/Gladions-Umbreon.M5.102.61563.thumb.png",
+        "103 | https://den-cards.pokellector.com/433/Dark-Patch.M5.103.61564.thumb.png",
+        "104 | https://den-cards.pokellector.com/433/Tera-Orb.M5.104.61565.thumb.png",
+        "105 | https://den-cards.pokellector.com/433/Spiky-Cape.M5.105.61566.thumb.png",
+        "106 | https://den-cards.pokellector.com/433/Grimsleys-Plan.M5.106.61567.thumb.png",
+        "107 | https://den-cards.pokellector.com/433/Night-Academy.M5.107.61568.thumb.png",
+        "108 | https://den-cards.pokellector.com/433/Shadow-Cave.M5.108.61569.thumb.png",
+        "109 | https://den-cards.pokellector.com/433/Full-Moon-Island.M5.109.61570.thumb.png",
+        "110 | https://den-cards.pokellector.com/433/Sinistcha-ex.M5.110.61571.thumb.png",
+        "111 | https://den-cards.pokellector.com/433/Mega-Darkrai-ex.M5.111.61572.thumb.png",
+        "112 | https://den-cards.pokellector.com/433/Mega-Dragalge-ex.M5.112.61573.thumb.png",
+        "113 | https://den-cards.pokellector.com/433/Mega-Audino-ex.M5.113.61574.thumb.png",
+        "114 | https://den-cards.pokellector.com/433/Mistys-Gyarados.M5.114.61575.thumb.png",
+        "115 | https://den-cards.pokellector.com/433/Gladions-Umbreon.M5.115.61576.thumb.png",
+        "116 | https://den-cards.pokellector.com/433/Grimsleys-Plan.M5.116.61577.thumb.png",
+        "117 | https://den-cards.pokellector.com/433/Mega-Darkrai-ex.M5.117.61578.thumb.png",
         "118 | https://den-cards.pokellector.com/433/Mega-Darkrai-ex.M5.118.61579.thumb.png"
       ],
       M6: [
@@ -1222,67 +1225,130 @@
 
     const MEGA_SETS = [
       {
-        id: 'M2', code: 'M2', name: 'Inferno X', jpName: 'インフェルノX',
-        regularCount: 80, totalCards: 116, releaseDate: 'Sep 26, 2025',
-        accent: '#EF4444', badgeBg: 'from-red-600/30 to-orange-500/20',
+        id: 'M2',
+        code: 'M2',
+        name: 'Inferno X',
+        jpName: 'インフェルノX',
+        regularCount: 80,
+        totalCards: 116,
+        releaseDate: 'Sep 26, 2025',
+        accent: '#EF4444',
+        badgeBg: 'from-red-600/30 to-orange-500/20',
         galleryUrl: 'https://jp.pokellector.com/Inferno-X-Expansion/',
-        tcgdexCandidates: ['M2', 'm2'], cards: []
+        tcgdexCandidates: ['M2', 'm2'],
+        cards: []
       },
       {
-        id: 'M6', code: 'M6', name: 'Storm Emeralda', jpName: 'ストームエメラルダ',
-        regularCount: 76, totalCards: 113, releaseDate: 'Jul 18, 2026',
-        accent: '#10B981', badgeBg: 'from-emerald-600/30 to-teal-500/20',
+        id: 'M6',
+        code: 'M6',
+        name: 'Storm Emeralda',
+        jpName: 'ストームエメラルダ',
+        regularCount: 76,
+        totalCards: 113,
+        releaseDate: 'Jul 18, 2026',
+        accent: '#10B981',
+        badgeBg: 'from-emerald-600/30 to-teal-500/20',
         galleryUrl: 'https://jp.pokellector.com/Storm-Emeralda-Expansion/',
-        tcgdexCandidates: ['M6', 'm6'], cards: []
+        tcgdexCandidates: ['M6', 'm6'],
+        cards: []
       },
       {
-        id: 'M5', code: 'M5', name: 'Abyss Eye', jpName: 'アビスアイ',
-        regularCount: 81, totalCards: 118, releaseDate: 'May 22, 2026',
-        accent: '#8B5CF6', badgeBg: 'from-violet-600/30 to-indigo-500/20',
+        id: 'M5',
+        code: 'M5',
+        name: 'Abyss Eye',
+        jpName: 'アビスアイ',
+        regularCount: 81,
+        totalCards: 118,
+        releaseDate: 'May 22, 2026',
+        accent: '#8B5CF6',
+        badgeBg: 'from-violet-600/30 to-indigo-500/20',
         galleryUrl: 'https://jp.pokellector.com/Abyss-Eye-Expansion/',
-        tcgdexCandidates: ['M5', 'm5'], cards: []
+        tcgdexCandidates: ['M5', 'm5'],
+        cards: []
       },
       {
-        id: 'M4', code: 'M4', name: 'Ninja Spinner', jpName: 'ニンジャスピナー',
-        regularCount: 83, totalCards: 120, releaseDate: 'Mar 20, 2026',
-        accent: '#06B6D4', badgeBg: 'from-cyan-600/30 to-blue-500/20',
+        id: 'M4',
+        code: 'M4',
+        name: 'Ninja Spinner',
+        jpName: 'ニンジャスピナー',
+        regularCount: 83,
+        totalCards: 120,
+        releaseDate: 'Mar 20, 2026',
+        accent: '#06B6D4',
+        badgeBg: 'from-cyan-600/30 to-blue-500/20',
         galleryUrl: 'https://jp.pokellector.com/Ninja-Spinner-Expansion/',
-        tcgdexCandidates: ['M4', 'm4'], cards: []
+        tcgdexCandidates: ['M4', 'm4'],
+        cards: []
       },
       {
-        id: 'M3', code: 'M3', name: 'Nihil Zero', jpName: 'ムニキスゼロ',
-        regularCount: 80, totalCards: 117, releaseDate: 'Jan 23, 2026',
-        accent: '#22C55E', badgeBg: 'from-green-600/30 to-lime-500/20',
+        id: 'M3',
+        code: 'M3',
+        name: 'Nihil Zero',
+        jpName: 'ムニキスゼロ',
+        regularCount: 80,
+        totalCards: 117,
+        releaseDate: 'Jan 23, 2026',
+        accent: '#22C55E',
+        badgeBg: 'from-green-600/30 to-lime-500/20',
         galleryUrl: 'https://jp.pokellector.com/Munikis-Zero-Expansion/',
-        tcgdexCandidates: ['M3', 'm3'], cards: []
+        tcgdexCandidates: ['M3', 'm3'],
+        cards: []
       },
       {
-        id: 'M2a', code: 'M2a', name: 'MEGA Dream ex', jpName: 'MEGAドリームex',
-        regularCount: 193, totalCards: 250, releaseDate: 'Nov 28, 2025',
-        accent: '#F59E0B', badgeBg: 'from-amber-600/30 to-yellow-500/20',
+        id: 'M2a',
+        code: 'M2a',
+        name: 'MEGA Dream ex',
+        jpName: 'MEGAドリームex',
+        regularCount: 193,
+        totalCards: 250,
+        releaseDate: 'Nov 28, 2025',
+        accent: '#F59E0B',
+        badgeBg: 'from-amber-600/30 to-yellow-500/20',
         galleryUrl: 'https://jp.pokellector.com/MEGA-Dream-ex-Expansion/',
-        tcgdexCandidates: ['M2a', 'm2a', 'M2A'], cards: []
+        tcgdexCandidates: ['M2a', 'm2a', 'M2A'],
+        cards: []
       },
       {
-        id: 'M1L', code: 'M1L', name: 'Mega Brave', jpName: 'メガブレイブ',
-        regularCount: 63, totalCards: 92, releaseDate: 'Aug 01, 2025',
-        accent: '#F97316', badgeBg: 'from-orange-600/30 to-amber-500/20',
+        id: 'M1L',
+        code: 'M1L',
+        name: 'Mega Brave',
+        jpName: 'メガブレイブ',
+        regularCount: 63,
+        totalCards: 92,
+        releaseDate: 'Aug 01, 2025',
+        accent: '#F97316',
+        badgeBg: 'from-orange-600/30 to-amber-500/20',
         galleryUrl: 'https://jp.pokellector.com/Mega-Brave-Expansion/',
-        tcgdexCandidates: ['M1L', 'm1L', 'm1l'], cards: []
+        tcgdexCandidates: ['M1L', 'm1L', 'm1l'],
+        cards: []
       },
       {
-        id: 'M1S', code: 'M1S', name: 'Mega Symphonia', jpName: 'メガシンフォニア',
-        regularCount: 63, totalCards: 92, releaseDate: 'Aug 01, 2025',
-        accent: '#EC4899', badgeBg: 'from-pink-600/30 to-rose-500/20',
+        id: 'M1S',
+        code: 'M1S',
+        name: 'Mega Symphonia',
+        jpName: 'メガシンフォニア',
+        regularCount: 63,
+        totalCards: 92,
+        releaseDate: 'Aug 01, 2025',
+        accent: '#EC4899',
+        badgeBg: 'from-pink-600/30 to-rose-500/20',
         galleryUrl: 'https://jp.pokellector.com/Mega-Symphonia-Expansion/',
-        tcgdexCandidates: ['M1S', 'm1S', 'm1s'], cards: []
+        tcgdexCandidates: ['M1S', 'm1S', 'm1s'],
+        cards: []
       },
       {
-        id: 'M7', code: 'M7', name: 'Aura Seeker', jpName: 'ハドウシーカー',
-        regularCount: 78, totalCards: 114, releaseDate: 'Sep 18, 2026',
-        accent: '#38BDF8', badgeBg: 'from-sky-500/30 to-fuchsia-500/20',
+        id: 'M7',
+        code: 'M7',
+        name: 'Aura Seeker',
+        jpName: 'ハドウシーカー',
+        regularCount: 78,
+        totalCards: 114,
+        releaseDate: 'Sep 18, 2026',
+        accent: '#38BDF8',
+        badgeBg: 'from-sky-500/30 to-fuchsia-500/20',
         galleryUrl: 'https://www.pokecardex.com/en/series/jp/M7',
-        tcgdexCandidates: ['M7', 'm7'], cards: []
+        tcgdexCandidates: ['M7', 'm7'],
+        cards: []
       }
     ];
 
@@ -1424,7 +1490,16 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          state = { ...state, ...parsed };
+          if (parsed && typeof parsed === 'object') {
+            state = {
+              ...state,
+              owned: parsed.owned && typeof parsed.owned === 'object' ? parsed.owned : {},
+              priceOverrides: parsed.priceOverrides && typeof parsed.priceOverrides === 'object' ? parsed.priceOverrides : {},
+              imageOverrides: parsed.imageOverrides && typeof parsed.imageOverrides === 'object' ? parsed.imageOverrides : {},
+              priceBadgeMode: parsed.priceBadgeMode === 'psa10' ? 'psa10' : 'raw',
+              gridCols: [2, 3, 6].includes(parsed.gridCols) ? parsed.gridCols : 6
+            };
+          }
         }
       } catch (e) {
         console.warn('Could not load saved state:', e);
@@ -1453,6 +1528,7 @@
     function showToast(msg) {
       const el = document.getElementById('statusToast');
       const txt = document.getElementById('statusToastText');
+      if (!el || !txt) return;
       txt.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(window.__toastTimer);
@@ -1565,7 +1641,9 @@
               if (!silent) showToast(`Synced ${updatedCount} live Cardmarket prices for ${set.name}!`);
               return true;
             }
-          } catch (_) {}
+          } catch (_) {
+            // Continue fallback
+          }
         }
       }
 
@@ -1590,7 +1668,7 @@
     }
 
     // =========================================================================
-    // 5. ACTIONS
+    // 5. ACTIONS (BOOKMARK, GRADE, PRICE EDIT, NAVIGATION)
     // =========================================================================
     function toggleBookmark(cardId, event) {
       if (event) event.stopPropagation();
@@ -1767,7 +1845,7 @@
     }
 
     // =========================================================================
-    // 7. MODALS
+    // 7. MODALS (CARD DETAIL + QUICK JUMP)
     // =========================================================================
     function openCardModal(cardId) {
       let foundCard = null;
@@ -1969,8 +2047,8 @@
         }
         if (mEl) {
           mEl.className = active
-            ? 'p-2.5 rounded-full bg-mpGold/15 text-mpGold transition'
-            : 'p-2.5 rounded-full text-mpMuted hover:text-white transition';
+            ? 'flex flex-col items-center justify-center gap-1 text-mpGold'
+            : 'flex flex-col items-center justify-center gap-1 text-mpMuted';
         }
       });
     }
@@ -1979,4 +2057,543 @@
       const pct = total > 0 ? Math.min(100, Math.round((owned / total) * 100)) : 0;
       const r = 9;
       const circ = 2 * Math.PI * r;
-      const offset = circ - (pct / 10
+      const offset = circ - (pct / 100) * circ;
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 24 24" class="-rotate-90 shrink-0">
+          <circle cx="12" cy="12" r="${r}" stroke="#2C2C32" stroke-width="3" fill="none" />
+          <circle cx="12" cy="12" r="${r}" stroke="#F5A623" stroke-width="3" fill="none"
+            stroke-dasharray="${circ}" stroke-dashoffset="${offset}" stroke-linecap="round" />
+        </svg>
+      `;
+    }
+
+    function renderCardTile(rawCard, showSetBadge = false) {
+      const card = getCardEffective(rawCard);
+      const ownedEntry = getOwnedEntry(card.id);
+      const isOwned = !!ownedEntry;
+      const priceLabel = state.priceBadgeMode === 'psa10'
+        ? formatUsd(card.psa10Usd)
+        : formatEur(card.rawEur);
+
+      return `
+        <div onclick="openCardModal('${card.id}')"
+          class="group relative rounded-2xl overflow-hidden bg-mpCard border ${isOwned ? 'border-mpGold/70 shadow-[0_0_0_1px_rgba(245,166,35,0.25)]' : 'border-mpBorder hover:border-white/25'} cursor-pointer transition-all duration-150 flex flex-col">
+          <div class="relative w-full card-aspect bg-[#19191D] overflow-hidden">
+            <img src="${card.imageUrl}"
+                 loading="lazy"
+                 onerror="if(this.src!=='${card.fallbackImageUrl}'){this.src='${card.fallbackImageUrl}';}else{this.style.opacity='0.15';}"
+                 alt="${card.name}"
+                 class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200" />
+
+            <div class="absolute top-1.5 left-1.5 flex items-center gap-1">
+              ${showSetBadge ? `<span class="px-1.5 py-0.5 rounded bg-black/75 backdrop-blur-md text-[9px] font-extrabold text-mpGold border border-white/10">${card.setId}</span>` : ''}
+              <span class="px-1.5 py-0.5 rounded bg-black/75 backdrop-blur-md text-[9px] font-bold text-white/90 border border-white/10">${card.rarity}</span>
+            </div>
+
+            ${ownedEntry && ownedEntry.grade !== 'raw' ? `
+              <div class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-mpGold text-black text-[9px] font-black uppercase shadow">
+                ${ownedEntry.grade}
+              </div>
+            ` : ''}
+
+            <button onclick="toggleBookmark('${card.id}', event)"
+              title="${isOwned ? 'Remove from collection' : 'Mark as owned'}"
+              class="absolute bottom-1.5 right-1.5 w-7 h-7 rounded-lg flex items-center justify-center shadow-lg transition ${isOwned ? 'bg-mpGold text-black' : 'bg-black/75 text-white/80 hover:bg-mpGold hover:text-black border border-white/15'}">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="${isOwned ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.4">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="p-2 flex items-center justify-between gap-1 bg-mpCard">
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold text-white truncate leading-tight">${card.name}</div>
+              <div class="text-[10px] font-mono text-mpMuted leading-tight mt-0.5">${card.num}</div>
+            </div>
+            <div class="shrink-0 text-right">
+              <div class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md ${state.priceBadgeMode === 'psa10' ? 'bg-mpGold/15 text-mpGold' : 'bg-sky-500/15 text-sky-300'} text-[10px] font-extrabold">
+                ${card.isLive && state.priceBadgeMode === 'raw' ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>' : ''}
+                <span>${priceLabel}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHomeView() {
+      const totalCardsAll = MEGA_SETS.reduce((acc, s) => acc + s.cards.length, 0);
+      const totalOwnedAll = Object.keys(state.owned).length;
+      const totalValueDkk = MEGA_SETS.reduce((acc, s) => {
+        return acc + s.cards.reduce((sum, c) => sum + getOwnedCardValueDkk(c), 0);
+      }, 0);
+
+      if (state.globalSearch.length >= 2) {
+        const q = state.globalSearch.toLowerCase();
+        const matchingCards = [];
+        MEGA_SETS.forEach(s => {
+          s.cards.forEach(c => {
+            if (c.name.toLowerCase().includes(q) || c.num.toLowerCase().includes(q) || s.name.toLowerCase().includes(q) || s.code.toLowerCase().includes(q)) {
+              matchingCards.push(c);
+            }
+          });
+        });
+
+        return `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div>
+                <h1 class="text-lg sm:text-xl font-extrabold text-white">Search Results for "${state.globalSearch}"</h1>
+                <p class="text-xs text-mpMuted">${matchingCards.length} matching cards across all 9 Japanese Mega sets</p>
+              </div>
+              <div class="flex items-center gap-1.5 bg-mpCard p-1 rounded-xl border border-mpBorder">
+                <button onclick="setPriceBadgeMode('raw')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${state.priceBadgeMode === 'raw' ? 'bg-mpGold text-black' : 'text-mpMuted hover:text-white'}">Raw €</button>
+                <button onclick="setPriceBadgeMode('psa10')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${state.priceBadgeMode === 'psa10' ? 'bg-mpGold text-black' : 'text-mpMuted hover:text-white'}">PSA 10 $</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-2.5 sm:gap-3.5">
+              ${matchingCards.slice(0, 120).map(c => renderCardTile(c, true)).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="space-y-6">
+          <div class="bg-mpCard border border-mpBorder rounded-3xl p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-mpGold">Japanese Mega Evolution Era</span>
+                <span class="text-xs text-mpMuted">• 9 Master Sets</span>
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight mt-1">Mega Sets</h1>
+              <p class="text-xs sm:text-sm text-mpMuted mt-1">Track owned vs. missing cards, Cardmarket Raw (€) and PriceCharting / eBay PSA prices.</p>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
+              <div class="bg-mpBg border border-mpBorder rounded-2xl px-3.5 py-2.5">
+                <div class="text-[11px] text-mpMuted">Owned</div>
+                <div class="text-base sm:text-lg font-extrabold text-white mt-0.5">${totalOwnedAll} <span class="text-xs font-normal text-mpMuted">/ ${totalCardsAll}</span></div>
+              </div>
+              <div class="bg-mpBg border border-mpBorder rounded-2xl px-3.5 py-2.5">
+                <div class="text-[11px] text-mpMuted">Completion</div>
+                <div class="text-base sm:text-lg font-extrabold text-mpGold mt-0.5">${totalCardsAll ? ((totalOwnedAll / totalCardsAll) * 100).toFixed(1) : 0}%</div>
+              </div>
+              <div class="bg-mpBg border border-mpBorder rounded-2xl px-3.5 py-2.5">
+                <div class="text-[11px] text-mpMuted">Owned Value</div>
+                <div class="text-base sm:text-lg font-extrabold text-emerald-400 mt-0.5">${formatDkk(totalValueDkk)}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-extrabold text-white">Mega</h2>
+            <span class="text-xs font-semibold text-mpMuted">Total <strong class="text-white">${totalCardsAll}</strong></span>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
+            ${MEGA_SETS.map(set => {
+              const ownedCount = set.cards.filter(c => !!state.owned[c.id]).length;
+              const total = set.cards.length;
+              const coverCard = set.cards[total - 1] || set.cards[0];
+              const setMasterEur = set.cards.reduce((sum, c) => sum + getCardEffective(c).rawEur, 0);
+
+              return `
+                <div onclick="openSet('${set.id}')"
+                  class="group bg-mpCard hover:bg-mpElevated border border-mpBorder hover:border-mpGold/60 rounded-3xl p-4 cursor-pointer transition-all flex flex-col justify-between relative overflow-hidden">
+                  <div class="flex items-center justify-between gap-2 z-10">
+                    <span class="px-2.5 py-1 rounded-lg bg-[#2A2A30] text-xs font-extrabold text-white tracking-wide">${set.code}</span>
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-bold text-mpMuted">${ownedCount} / ${total}</span>
+                      ${renderProgressRing(ownedCount, total, 22)}
+                    </div>
+                  </div>
+
+                  <div class="my-5 flex flex-col items-center text-center z-10">
+                    <div class="w-16 h-22 rounded-xl overflow-hidden border border-white/10 shadow-lg mb-3 bg-mpBg group-hover:scale-105 transition-transform">
+                      <img src="${coverCard.imageUrl}"
+                           onerror="this.src='${coverCard.fallbackImageUrl}'"
+                           alt="${set.name}"
+                           class="w-full h-full object-cover" />
+                    </div>
+                    <div class="font-jp text-xs sm:text-sm font-black tracking-tight" style="color: ${set.accent}">${set.jpName}</div>
+                    <h3 class="text-base sm:text-lg font-extrabold text-white mt-0.5 leading-snug">${set.name}</h3>
+                    <div class="text-xs text-mpMuted mt-1">${total} cards • Master ${formatEur(setMasterEur)}</div>
+                  </div>
+
+                  <div class="absolute inset-0 bg-gradient-to-br ${set.badgeBg} opacity-25 group-hover:opacity-45 transition pointer-events-none"></div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSetView() {
+      const set = MEGA_SETS.find(s => s.id === state.activeSetId) || MEGA_SETS[0];
+      const ownedCount = set.cards.filter(c => !!state.owned[c.id]).length;
+      const totalCount = set.cards.length;
+      const masterRawEur = set.cards.reduce((sum, c) => sum + getCardEffective(c).rawEur, 0);
+      const ownedDkk = set.cards.reduce((sum, c) => sum + getOwnedCardValueDkk(c), 0);
+
+      let filtered = set.cards.map(getCardEffective);
+      if (state.ownershipFilter === 'owned') {
+        filtered = filtered.filter(c => !!state.owned[c.id]);
+      } else if (state.ownershipFilter === 'missing') {
+        filtered = filtered.filter(c => !state.owned[c.id]);
+      }
+
+      if (state.rarityFilter !== 'ALL') {
+        filtered = filtered.filter(c => c.rarity === state.rarityFilter);
+      }
+
+      if (state.setSearch.trim()) {
+        const q = state.setSearch.trim().toLowerCase();
+        filtered = filtered.filter(c => c.name.toLowerCase().includes(q) || c.num.toLowerCase().includes(q));
+      }
+
+      if (state.sortBy === 'price-desc') {
+        filtered.sort((a, b) => (state.priceBadgeMode === 'psa10' ? b.psa10Usd - a.psa10Usd : b.rawEur - a.rawEur));
+      } else if (state.sortBy === 'price-asc') {
+        filtered.sort((a, b) => (state.priceBadgeMode === 'psa10' ? a.psa10Usd - b.psa10Usd : a.rawEur - b.rawEur));
+      } else if (state.sortBy === 'name') {
+        filtered.sort((a, b) => a.name.localeCompare(b.name));
+      } else {
+        filtered.sort((a, b) => a.index - b.index);
+      }
+
+      const gridClass = state.gridCols === 2
+        ? 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4'
+        : state.gridCols === 3
+          ? 'grid-cols-3 sm:grid-cols-4 md:grid-cols-5'
+          : 'grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6';
+
+      return `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <button onclick="navigateHome()" class="inline-flex items-center gap-2 text-white hover:text-mpGold font-bold text-base sm:text-lg transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+              </svg>
+              <span>${set.name}</span>
+              <span class="font-jp text-xs text-mpMuted hidden sm:inline">(${set.jpName})</span>
+            </button>
+
+            <div class="flex items-center gap-2">
+              <button onclick="syncSetWithTCGdex('${set.id}')"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-mpCard hover:bg-mpElevated border border-mpBorder hover:border-emerald-400/50 text-xs font-semibold text-emerald-400 transition">
+                <span>↻ Sync TCGdex</span>
+              </button>
+              <button onclick="setOwnershipFilter(state.ownershipFilter === 'owned' ? 'all' : 'owned')"
+                title="Toggle Owned Filter"
+                class="w-9 h-9 rounded-full flex items-center justify-center border transition ${state.ownershipFilter === 'owned' ? 'bg-mpGold text-black border-mpGold' : 'bg-mpCard text-mpGold border-mpBorder hover:border-mpGold'}">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-mpCard border border-mpBorder rounded-3xl p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="text-xs font-semibold text-mpMuted">Set</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-mpElevated text-xs font-extrabold text-white">${set.code}</span>
+                <span class="text-sm" title="Japanese Edition">🇯🇵</span>
+                <span class="text-xs text-mpMuted">• Released ${set.releaseDate}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-extrabold text-white">${ownedCount} / ${totalCount}</span>
+                ${renderProgressRing(ownedCount, totalCount, 24)}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="bg-mpBg border border-mpBorder rounded-2xl p-3.5 flex items-center justify-between">
+                <div>
+                  <div class="text-xs text-mpMuted">Master Set Value (Raw €)</div>
+                  <div class="text-[11px] text-mpMuted/70 mt-0.5">All ${totalCount} cards combined</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-lg font-extrabold text-white">${formatEur(masterRawEur)}</div>
+                  <div class="text-[11px] text-mpMuted">${formatDkk(masterRawEur * EUR_TO_DKK)}</div>
+                </div>
+              </div>
+              <div class="bg-mpBg border border-mpBorder rounded-2xl p-3.5 flex items-center justify-between">
+                <div>
+                  <div class="text-xs text-mpMuted">Your Owned Value in ${set.code}</div>
+                  <div class="text-[11px] text-mpMuted/70 mt-0.5">Based on Raw / PSA 9 / PSA 10</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-lg font-extrabold text-mpGold">${formatDkk(ownedDkk)}</div>
+                  <div class="text-[11px] text-mpMuted">${ownedCount} cards owned</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="flex flex-col sm:flex-row gap-2">
+              <div class="relative flex-1">
+                <svg class="w-4 h-4 text-mpMuted absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="M21 21l-4.35-4.35" />
+                </svg>
+                <input type="text" value="${state.setSearch}" oninput="state.setSearch = this.value; render();"
+                  placeholder="Search ${set.name} by Pokémon name or #..."
+                  class="w-full bg-mpCard border border-mpBorder focus:border-mpGold rounded-full pl-9 pr-4 py-2 text-xs sm:text-sm text-white placeholder-mpMuted outline-none transition" />
+              </div>
+
+              <div class="flex items-center gap-2 justify-between sm:justify-end">
+                <div class="flex items-center bg-mpCard p-1 rounded-full border border-mpBorder">
+                  <button onclick="setPriceBadgeMode('raw')"
+                    class="px-3 py-1 rounded-full text-xs font-bold transition ${state.priceBadgeMode === 'raw' ? 'bg-mpGold text-black' : 'text-mpMuted hover:text-white'}">
+                    Raw €
+                  </button>
+                  <button onclick="setPriceBadgeMode('psa10')"
+                    class="px-3 py-1 rounded-full text-xs font-bold transition ${state.priceBadgeMode === 'psa10' ? 'bg-mpGold text-black' : 'text-mpMuted hover:text-white'}">
+                    PSA 10 $
+                  </button>
+                </div>
+
+                <div class="flex items-center bg-mpCard p-1 rounded-full border border-mpBorder">
+                  ${[2, 3, 6].map(cols => `
+                    <button onclick="setGridCols(${cols})"
+                      class="px-2.5 py-1 rounded-full text-xs font-bold transition ${state.gridCols === cols ? 'bg-mpElevated text-white' : 'text-mpMuted hover:text-white'}">
+                      ${cols}x
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 overflow-x-auto no-scrollbar pb-1">
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="setOwnershipFilter('all')" class="px-3 py-1.5 rounded-full text-xs font-bold border transition ${state.ownershipFilter === 'all' ? 'bg-mpGold text-black border-mpGold' : 'bg-mpCard text-mpMuted border-mpBorder hover:text-white'}">
+                  All (${totalCount})
+                </button>
+                <button onclick="setOwnershipFilter('owned')" class="px-3 py-1.5 rounded-full text-xs font-bold border transition ${state.ownershipFilter === 'owned' ? 'bg-mpGold text-black border-mpGold' : 'bg-mpCard text-mpMuted border-mpBorder hover:text-white'}">
+                  Owned (${ownedCount})
+                </button>
+                <button onclick="setOwnershipFilter('missing')" class="px-3 py-1.5 rounded-full text-xs font-bold border transition ${state.ownershipFilter === 'missing' ? 'bg-mpGold text-black border-mpGold' : 'bg-mpCard text-mpMuted border-mpBorder hover:text-white'}">
+                  Missing (${totalCount - ownedCount})
+                </button>
+
+                <select onchange="state.rarityFilter = this.value; render();"
+                  class="bg-mpCard border border-mpBorder rounded-full px-3 py-1.5 text-xs font-semibold text-white outline-none">
+                  <option value="ALL" ${state.rarityFilter === 'ALL' ? 'selected' : ''}>All Rarities</option>
+                  ${['C', 'U', 'R', 'RR', 'AR', 'SR', 'SAR', 'UR', 'MUR'].map(r => `
+                    <option value="${r}" ${state.rarityFilter === r ? 'selected' : ''}>${r}</option>
+                  `).join('')}
+                </select>
+
+                <select onchange="state.sortBy = this.value; render();"
+                  class="bg-mpCard border border-mpBorder rounded-full px-3 py-1.5 text-xs font-semibold text-white outline-none">
+                  <option value="num" ${state.sortBy === 'num' ? 'selected' : ''}>Sort: # Number</option>
+                  <option value="price-desc" ${state.sortBy === 'price-desc' ? 'selected' : ''}>Price: High → Low</option>
+                  <option value="price-asc" ${state.sortBy === 'price-asc' ? 'selected' : ''}>Price: Low → High</option>
+                  <option value="name" ${state.sortBy === 'name' ? 'selected' : ''}>Name: A → Z</option>
+                </select>
+              </div>
+
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="markAllInSet('${set.id}', true)" class="px-2.5 py-1.5 rounded-full bg-mpCard hover:bg-mpElevated border border-mpBorder text-[11px] font-semibold text-mpText transition">
+                  Mark All Owned
+                </button>
+                ${ownedCount > 0 ? `
+                  <button onclick="markAllInSet('${set.id}', false)" class="px-2.5 py-1.5 rounded-full bg-mpCard hover:bg-red-500/15 border border-mpBorder hover:border-red-500/40 text-[11px] font-semibold text-red-400 transition">
+                    Clear Set
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+          </div>
+
+          ${filtered.length === 0 ? `
+            <div class="bg-mpCard border border-mpBorder rounded-3xl p-10 text-center space-y-2">
+              <div class="text-sm font-bold text-white">No cards match your current filter</div>
+              <p class="text-xs text-mpMuted">Try clearing your search or switching back to "All".</p>
+            </div>
+          ` : `
+            <div class="grid ${gridClass} gap-2.5 sm:gap-3.5">
+              ${filtered.map(c => renderCardTile(c, false)).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderCollectionView() {
+      const ownedCards = [];
+      MEGA_SETS.forEach(s => {
+        s.cards.forEach(c => {
+          if (state.owned[c.id]) ownedCards.push(c);
+        });
+      });
+
+      const totalValueDkk = ownedCards.reduce((sum, c) => sum + getOwnedCardValueDkk(c), 0);
+
+      return `
+        <div class="space-y-5">
+          <div class="bg-mpCard border border-mpBorder rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h1 class="text-xl sm:text-2xl font-black text-white">Your Owned Collection</h1>
+              <p class="text-xs sm:text-sm text-mpMuted mt-0.5">${ownedCards.length} bookmarked cards across all 9 Japanese Mega sets</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="bg-mpBg border border-mpBorder rounded-2xl px-4 py-2.5 text-right">
+                <div class="text-[11px] text-mpMuted">Collection Value</div>
+                <div class="text-lg font-extrabold text-mpGold">${formatDkk(totalValueDkk)}</div>
+              </div>
+              <div class="flex items-center bg-mpBg p-1 rounded-xl border border-mpBorder">
+                <button onclick="setPriceBadgeMode('raw')" class="px-2.5 py-1 rounded-lg text-xs font-bold ${state.priceBadgeMode === 'raw' ? 'bg-mpGold text-black' : 'text-mpMuted'}">Raw €</button>
+                <button onclick="setPriceBadgeMode('psa10')" class="px-2.5 py-1 rounded-lg text-xs font-bold ${state.priceBadgeMode === 'psa10' ? 'bg-mpGold text-black' : 'text-mpMuted'}">PSA 10 $</button>
+              </div>
+            </div>
+          </div>
+
+          ${ownedCards.length === 0 ? `
+            <div class="bg-mpCard border border-mpBorder rounded-3xl p-10 text-center space-y-3">
+              <div class="text-base font-extrabold text-white">Your collection is empty</div>
+              <p class="text-xs text-mpMuted max-w-md mx-auto">Tap the bookmark icon on any card in a set to add it to your owned collection and calculate your portfolio value.</p>
+              <button onclick="navigateHome()" class="px-4 py-2 rounded-full bg-mpGold text-black font-bold text-xs">Browse Mega Sets</button>
+            </div>
+          ` : `
+            <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-2.5 sm:gap-3.5">
+              ${ownedCards.map(c => renderCardTile(c, true)).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderPortfolioView() {
+      const allCards = MEGA_SETS.flatMap(s => s.cards);
+      const ownedCards = allCards.filter(c => !!state.owned[c.id]);
+      const totalValueDkk = ownedCards.reduce((sum, c) => sum + getOwnedCardValueDkk(c), 0);
+
+      const topCards = [...ownedCards]
+        .sort((a, b) => getOwnedCardValueDkk(b) - getOwnedCardValueDkk(a))
+        .slice(0, 8);
+
+      return `
+        <div class="space-y-6">
+          <div class="bg-mpCard border border-mpBorder rounded-3xl p-5 sm:p-6">
+            <div class="text-xs font-bold uppercase tracking-wider text-mpGold">Portfolio Overview</div>
+            <div class="text-3xl sm:text-4xl font-black text-white mt-1">${formatDkk(totalValueDkk)}</div>
+            <div class="text-xs text-mpMuted mt-1">
+              ${ownedCards.length} of ${allCards.length} total cards owned (${((ownedCards.length / allCards.length) * 100).toFixed(1)}% completion) • Rates: 1 EUR = ${EUR_TO_DKK} DKK, 1 USD = ${USD_TO_DKK} DKK
+            </div>
+          </div>
+
+          <div class="bg-mpCard border border-mpBorder rounded-3xl p-5 space-y-3">
+            <h2 class="text-base font-extrabold text-white">Set Progress & Value Breakdown</h2>
+            <div class="space-y-2.5">
+              ${MEGA_SETS.map(set => {
+                const o = set.cards.filter(c => !!state.owned[c.id]).length;
+                const t = set.cards.length;
+                const pct = t ? Math.round((o / t) * 100) : 0;
+                const valDkk = set.cards.reduce((sum, c) => sum + getOwnedCardValueDkk(c), 0);
+                return `
+                  <div onclick="openSet('${set.id}')" class="p-3 rounded-2xl bg-mpBg hover:bg-mpElevated border border-mpBorder cursor-pointer transition">
+                    <div class="flex items-center justify-between text-xs mb-1.5">
+                      <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded bg-mpCard font-extrabold text-mpGold">${set.code}</span>
+                        <span class="font-bold text-white">${set.name}</span>
+                      </div>
+                      <div class="flex items-center gap-3">
+                        <span class="text-mpMuted font-semibold">${o}/${t} (${pct}%)</span>
+                        <span class="font-extrabold text-emerald-400">${formatDkk(valDkk)}</span>
+                      </div>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-mpCard overflow-hidden">
+                      <div class="h-full bg-mpGold rounded-full transition-all" style="width: ${pct}%"></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          ${topCards.length > 0 ? `
+            <div class="bg-mpCard border border-mpBorder rounded-3xl p-5 space-y-3">
+              <h2 class="text-base font-extrabold text-white">Top Valued Owned Cards</h2>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                ${topCards.map(raw => {
+                  const c = getCardEffective(raw);
+                  const val = getOwnedCardValueDkk(raw);
+                  return `
+                    <div onclick="openCardModal('${c.id}')" class="bg-mpBg border border-mpBorder hover:border-mpGold/50 rounded-2xl p-2.5 cursor-pointer flex items-center gap-2.5 transition">
+                      <img src="${c.imageUrl}" onerror="this.src='${c.fallbackImageUrl}'" class="w-11 h-15 rounded-lg object-cover shrink-0 bg-mpCard" />
+                      <div class="min-w-0">
+                        <div class="text-xs font-bold text-white truncate">${c.name}</div>
+                        <div class="text-[10px] text-mpMuted">${c.setId} • ${c.num}</div>
+                        <div class="text-xs font-extrabold text-mpGold mt-1">${formatDkk(val)}</div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderToolsView() {
+      const totalCardsAll = MEGA_SETS.reduce((acc, s) => acc + s.cards.length, 0);
+      return `
+        <div class="space-y-5 max-w-2xl">
+          <div class="bg-mpCard border border-mpBorder rounded-3xl p-5 space-y-3">
+            <h1 class="text-xl font-black text-white">Backup, Restore & TCGdex Live Sync</h1>
+            <p class="text-xs sm:text-sm text-mpMuted">
+              All owned cards, grades (Raw / PSA 9 / PSA 10), custom image URLs, and 1:1 price overrides are saved automatically in your browser (<code class="text-mpGold">localStorage</code>). You can export a JSON backup anytime.
+            </p>
+            <div class="flex flex-wrap gap-2.5 pt-2">
+              <button onclick="exportBackupJson()" class="px-4 py-2.5 rounded-xl bg-mpGold hover:bg-mpGoldDark text-black font-bold text-xs transition">
+                ⬇ Export Backup (.json)
+              </button>
+              <label class="px-4 py-2.5 rounded-xl bg-mpElevated hover:bg-white/10 border border-mpBorder text-white font-bold text-xs cursor-pointer transition">
+                ⬆ Import Backup (.json)
+                <input type="file" accept="application/json" onchange="importBackupJson(event)" class="hidden" />
+              </label>
+              <button onclick="syncAllSetsWithTCGdex()" class="px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-bold text-xs transition">
+                ↻ Sync All Sets with TCGdex
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-mpCard border border-mpBorder rounded-3xl p-5 space-y-2">
+            <h2 class="text-sm font-extrabold text-white">Embedded Dataset Summary</h2>
+            <p class="text-xs text-mpMuted">
+              ${MEGA_SETS.length} Japanese Mega Evolution sets loaded with <strong class="text-white">${totalCardsAll}</strong> total cards, hi-res scan URLs + thumbnail fallbacks, inferred rarities, and direct Cardmarket, PriceCharting & eBay PSA links.
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      updateNavHighlights();
+      const main = document.getElementById('appMain');
+      if (!main) return;
+
+      if (state.tab === 'set') {
+        main.innerHTML = renderSetView();
+      } else if (state.tab === 'collection') {
+        main.innerHTML = renderCollectionView();
+      } else if (state.tab === 'portfolio') {
+        main.innerHTML = renderPortfolioView();
+      } else if (state.tab === 'tools') {
+        main.innerHTML = renderToolsView();
+      } else {
+        main.innerHTML = renderHomeView();
+      }
+    }
+
+    // Initial render
+    render();
+  </script>
+</body>
+</html>
