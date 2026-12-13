@@ -53,7 +53,6 @@
   <!-- Top Navigation -->
   <header class="sticky top-0 z-30 bg-mpBg/90 backdrop-blur-md border-b border-mpBorder">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <!-- Brand -->
       <button onclick="navigateHome()" class="flex items-center gap-2.5 shrink-0 text-left">
         <div class="w-9 h-9 rounded-full bg-mpCard border border-mpGold/40 flex items-center justify-center text-mpGold font-black text-sm">
           MP
@@ -66,7 +65,6 @@
         </div>
       </button>
 
-      <!-- Desktop Nav -->
       <nav class="hidden md:flex items-center gap-1 bg-mpCard p-1 rounded-full border border-mpBorder">
         <button id="nav-desktop-home" onclick="switchTab('home')" class="px-4 py-1.5 rounded-full text-xs font-bold bg-mpGold text-black transition">Home</button>
         <button id="nav-desktop-collection" onclick="switchTab('collection')" class="px-4 py-1.5 rounded-full text-xs font-semibold text-mpMuted hover:text-white transition">Collection</button>
@@ -74,7 +72,6 @@
         <button id="nav-desktop-tools" onclick="switchTab('tools')" class="px-4 py-1.5 rounded-full text-xs font-semibold text-mpMuted hover:text-white transition">Backup / Sync</button>
       </nav>
 
-      <!-- Global Search + Sync -->
       <div class="flex items-center gap-2 flex-1 max-w-md justify-end">
         <div class="relative flex-1">
           <input id="globalSearchInput" type="text" oninput="handleGlobalSearch(this.value)"
@@ -90,15 +87,12 @@
     </div>
   </header>
 
-  <!-- Toast Banner -->
   <div id="statusToast" class="hidden fixed top-20 right-4 z-50 max-w-sm bg-mpElevated border border-mpGold/50 text-white px-4 py-3 rounded-2xl shadow-2xl text-xs font-semibold">
     <span id="statusToastText"></span>
   </div>
 
-  <!-- Main Content -->
   <main id="appMain" class="max-w-7xl mx-auto px-3 sm:px-6 pt-5"></main>
 
-  <!-- Mobile Bottom Bar -->
   <nav class="md:hidden fixed bottom-3 left-3 right-3 z-30 bg-mpCard/95 backdrop-blur-md border border-mpBorder rounded-full px-4 py-2 flex items-center justify-around shadow-2xl">
     <button id="nav-mobile-home" onclick="switchTab('home')" class="p-2.5 rounded-full text-mpGold transition" title="Home">🏠</button>
     <button id="nav-mobile-collection" onclick="switchTab('collection')" class="p-2.5 rounded-full text-mpMuted transition" title="Collection">🔖</button>
@@ -107,12 +101,10 @@
     <button id="nav-mobile-tools" onclick="switchTab('tools')" class="p-2.5 rounded-full text-mpMuted transition" title="Backup & Sync">⚙️</button>
   </nav>
 
-  <!-- Card Detail Modal -->
   <div id="cardModal" onclick="if(event.target===this) closeCardModal()" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
     <div id="cardModalContent" class="w-full max-w-3xl bg-mpBg border border-mpBorder rounded-3xl shadow-2xl my-auto"></div>
   </div>
 
-  <!-- Quick Jump Set Modal -->
   <div id="quickJumpModal" onclick="if(event.target===this) closeQuickJumpModal()" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="w-full max-w-md bg-mpBg border border-mpBorder rounded-3xl p-5 space-y-3 max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between">
@@ -124,9 +116,6 @@
   </div>
 
   <script>
-    // =========================================================================
-    // 1. JAPANESE MEGA EVOLUTION SETS (9 SETS)
-    // =========================================================================
     const MEGA_SETS = [
       {
         id: 'M2',
@@ -312,8 +301,10 @@
           const num = `${String(i).padStart(3, '0')}/${String(set.regularCount).padStart(3, '0')}`;
           const scanUrl = set.id === 'M7'
             ? `https://pokecardex-scans.b-cdn.net/sets_jp/M7/${i}.jpg?class=md`
-            : `https://images.pokemontcg.io/sv8pt5/${((i - 1) % 131) + 1}_hires.png`;
-          const fallbackUrl = `https://images.pokemontcg.io/sv8pt5/${((i - 1) % 131) + 1}.png`;
+            : '';
+          const fallbackUrl = set.id === 'M7'
+            ? `https://pokecardex-scans.b-cdn.net/sets_jp/M7/${i}.jpg`
+            : '';
 
           cards.push({
             id: `${set.id}-${i}`,
@@ -333,10 +324,7 @@
 
     buildSets();
 
-    // =========================================================================
-    // 2. STATE & LOCALSTORAGE
-    // =========================================================================
-    const STORAGE_KEY = 'monprice_jp_mega_clean_v1';
+    const STORAGE_KEY = 'monprice_jp_mega_clean_v2';
     const EUR_TO_DKK = 7.46;
     const USD_TO_DKK = 6.95;
 
@@ -383,9 +371,6 @@
 
     loadState();
 
-    // =========================================================================
-    // 3. HELPERS
-    // =========================================================================
     function showToast(msg) {
       const el = document.getElementById('statusToast');
       const txt = document.getElementById('statusToastText');
@@ -457,9 +442,31 @@
       }
     }
 
-    // =========================================================================
-    // 4. TCGDEX SYNC
-    // =========================================================================
+    function renderCardArtwork(card, set) {
+      if (card.imageUrl) {
+        return `
+          <img src="${card.imageUrl}" loading="lazy"
+            onerror="if('${card.fallbackImageUrl}' && this.src!=='${card.fallbackImageUrl}'){this.src='${card.fallbackImageUrl}';}else{this.style.display='none';}"
+            alt="${card.name}"
+            class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200" />
+        `;
+      }
+      const accent = set ? set.accent : '#F5A623';
+      return `
+        <div class="w-full h-full p-2.5 flex flex-col justify-between bg-gradient-to-b from-[#25252B] to-[#17171B] border-b border-mpBorder/60">
+          <div class="flex items-center justify-between text-[9px] font-mono text-mpMuted">
+            <span>${card.num}</span>
+            <span style="color:${accent}" class="font-bold">${card.setId}</span>
+          </div>
+          <div class="text-center px-1 my-auto">
+            <div class="text-[11px] font-extrabold text-white leading-tight line-clamp-2">${card.name}</div>
+            <div class="text-[9px] text-mpMuted mt-1">No scan linked</div>
+          </div>
+          <div class="text-center text-[9px] font-semibold text-mpMuted/80">JP Mega</div>
+        </div>
+      `;
+    }
+
     async function syncSetWithTCGdex(setId, silent = false) {
       const set = MEGA_SETS.find(s => s.id === setId);
       if (!set) return false;
@@ -518,9 +525,6 @@
         : 'New JP Mega sets (M1–M7) are not in TCGdex yet — direct Cardmarket/PSA links & 1:1 price editor are active.');
     }
 
-    // =========================================================================
-    // 5. ACTIONS & NAVIGATION
-    // =========================================================================
     function toggleBookmark(cardId, event) {
       if (event) event.stopPropagation();
       if (state.owned[cardId]) delete state.owned[cardId];
@@ -643,9 +647,6 @@
       showToast(ownedBool ? `Marked all cards in ${set.name} as owned.` : `Cleared owned cards in ${set.name}.`);
     }
 
-    // =========================================================================
-    // 6. BACKUP JSON
-    // =========================================================================
     function exportBackupJson() {
       const blob = new Blob([JSON.stringify({
         app: 'Monprice-JP-Mega',
@@ -683,9 +684,6 @@
       reader.readAsText(file);
     }
 
-    // =========================================================================
-    // 7. MODALS
-    // =========================================================================
     function openCardModal(cardId) {
       let foundCard = null, foundSet = null;
       for (const s of MEGA_SETS) {
@@ -720,10 +718,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-5">
             <div class="sm:col-span-5 flex flex-col items-center">
               <div class="w-52 sm:w-full max-w-[230px] card-aspect rounded-2xl overflow-hidden bg-mpCard border border-mpBorder shadow-2xl">
-                <img src="${card.imageUrl}"
-                     onerror="if(this.src!=='${card.fallbackImageUrl}'){this.src='${card.fallbackImageUrl}';}"
-                     alt="${card.name}"
-                     class="w-full h-full object-cover" />
+                ${renderCardArtwork(card, foundSet)}
               </div>
 
               <div class="w-full grid grid-cols-2 gap-2 mt-3">
@@ -826,9 +821,6 @@
       document.getElementById('quickJumpModal').classList.add('hidden');
     }
 
-    // =========================================================================
-    // 8. RENDERING
-    // =========================================================================
     function updateNavHighlights() {
       ['home', 'collection', 'portfolio', 'tools'].forEach(t => {
         const active = (state.tab === t) || (t === 'home' && state.tab === 'set');
@@ -854,6 +846,7 @@
 
     function renderCardTile(rawCard, showSetBadge = false) {
       const card = getCardEffective(rawCard);
+      const set = MEGA_SETS.find(s => s.id === card.setId);
       const ownedEntry = getOwnedEntry(card.id);
       const isOwned = !!ownedEntry;
       const priceLabel = state.priceBadgeMode === 'psa10' ? formatUsd(card.psa10Usd) : formatEur(card.rawEur);
@@ -861,7 +854,7 @@
       return `
         <div onclick="openCardModal('${card.id}')" class="group relative rounded-2xl overflow-hidden bg-mpCard border ${isOwned ? 'border-mpGold/70' : 'border-mpBorder hover:border-white/25'} cursor-pointer transition flex flex-col">
           <div class="relative w-full card-aspect bg-[#19191D] overflow-hidden">
-            <img src="${card.imageUrl}" loading="lazy" onerror="if(this.src!=='${card.fallbackImageUrl}'){this.src='${card.fallbackImageUrl}';}" alt="${card.name}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200" />
+            ${renderCardArtwork(card, set)}
             <div class="absolute top-1.5 left-1.5 flex items-center gap-1">
               ${showSetBadge ? `<span class="px-1.5 py-0.5 rounded bg-black/75 text-[9px] font-extrabold text-mpGold border border-white/10">${card.setId}</span>` : ''}
               <span class="px-1.5 py-0.5 rounded bg-black/75 text-[9px] font-bold text-white/90 border border-white/10">${card.rarity}</span>
@@ -948,7 +941,7 @@
             ${MEGA_SETS.map(set => {
               const ownedCount = set.cards.filter(c => !!state.owned[c.id]).length;
               const total = set.cards.length;
-              const cover = set.cards[total - 1] || set.cards[0];
+              const cover = getCardEffective(set.cards[total - 1] || set.cards[0]);
               const masterEur = set.cards.reduce((sum, c) => sum + getCardEffective(c).rawEur, 0);
 
               return `
@@ -962,7 +955,10 @@
                   </div>
                   <div class="my-5 flex flex-col items-center text-center z-10 relative">
                     <div class="w-16 h-22 rounded-xl overflow-hidden border border-white/10 shadow-lg mb-3 bg-mpBg">
-                      <img src="${cover.imageUrl}" onerror="this.src='${cover.fallbackImageUrl}'" alt="${set.name}" class="w-full h-full object-cover" />
+                      ${cover.imageUrl
+                        ? `<img src="${cover.imageUrl}" onerror="this.style.display='none'" alt="${set.name}" class="w-full h-full object-cover" />`
+                        : `<div class="w-full h-full flex items-center justify-center font-black text-xs" style="color:${set.accent}">${set.code}</div>`
+                      }
                     </div>
                     <div class="font-jp text-xs sm:text-sm font-black" style="color: ${set.accent}">${set.jpName}</div>
                     <h3 class="text-base sm:text-lg font-extrabold text-white mt-0.5">${set.name}</h3>
