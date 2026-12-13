@@ -376,21 +376,17 @@
       72: ['Antique Shield Fossil', 'C'], 73: ['Tremendous Bomb', 'U'], 74: ['Backtrack Badge', 'U'],
       75: ["Misty's Vitality", 'U'], 76: ["Gladion's Final Battle", 'U'], 80: ['Voltaic Lightning Energy', 'R'],
       81: ['Shadowy Darkness Energy', 'R'],
-      // 12 Art Rares (082–093)
       82: ['Fomantis', 'AR'], 83: ['Armarouge', 'AR'], 84: ['Goldeen', 'AR'], 85: ['Primarina', 'AR'],
       86: ['Manectric', 'AR'], 87: ['Slowbro', 'AR'], 88: ['Dhelmise', 'AR'], 89: ['Thievul', 'AR'],
       90: ['Zarude', 'AR'], 91: ['Bastiodon', 'AR'], 92: ['Toucannon', 'AR'], 93: ['Silvally', 'AR'],
-      // 18 Super Rares (094–111)
       94: ['Lurantis ex', 'SR'], 95: ['Wailord ex', 'SR'], 96: ['Mega Zeraora ex', 'SR'],
       97: ['Mega Chandelure ex', 'SR'], 98: ['Rampardos ex', 'SR'], 99: ['Mega Darkrai ex', 'SR'],
       100: ['Morpeko ex', 'SR'], 101: ['Mega Excadrill ex', 'SR'], 102: ['Iron Defender', 'SR'],
       103: ['Energy Switch', 'SR'], 104: ['Crushing Hammer', 'SR'], 105: ['Dark Bell', 'SR'],
       106: ['Tremendous Bomb', 'SR'], 107: ['Brave Bangle', 'SR'], 108: ["Misty's Vitality", 'SR'],
       109: ["Gladion's Final Battle", 'SR'], 110: ['Rust Syndicate Grunt', 'SR'], 111: ['Gwynn', 'SR'],
-      // 6 Special Art Rares (112–117)
       112: ['Mega Zeraora ex', 'SAR'], 113: ['Mega Chandelure ex', 'SAR'], 114: ['Mega Darkrai ex', 'SAR'],
       115: ['Morpeko ex', 'SAR'], 116: ["Gladion's Final Battle", 'SAR'], 117: ['Gwynn', 'SAR'],
-      // 1 Mega Ultra Rare (118)
       118: ['Mega Darkrai ex', 'MUR']
     };
 
@@ -438,7 +434,6 @@
     }
 
     function buildSets() {
-      const SETS_WITH_SCANS = new Set();
       MEGA_SETS.forEach(set => {
         const chasers = FEATURED_CHASERS[set.id] || ['Mega ex'];
         const cards = [];
@@ -465,9 +460,16 @@
 
           const prices = customPrices || basePricesForRarity(rarity);
           const num = `${String(i).padStart(3, '0')}/${String(set.regularCount).padStart(3, '0')}`;
-          const hasScan = SETS_WITH_SCANS.has(set.id);
-          const scanUrl = hasScan ? `https://pokecardex-scans.b-cdn.net/sets_jp/${set.code}/${i}.jpg?class=md` : '';
-          const fallbackUrl = hasScan ? `https://pokecardex-scans.b-cdn.net/sets_jp/${set.code}/${i}.jpg` : '';
+
+          let scanUrl = '';
+          let fallbackUrl = '';
+          if (set.id === 'M7') {
+            scanUrl = `https://pokecardex-scans.b-cdn.net/sets_jp/M7/${i}.jpg?class=md`;
+            fallbackUrl = `https://pokecardex-scans.b-cdn.net/sets_jp/M7/${i}.jpg`;
+          } else if (set.id === 'M2a') {
+            scanUrl = `https://pokecardex-scans.b-cdn.net/sets_jp/M2A/${i}.jpg?class=hd`;
+            fallbackUrl = `https://pokecardex-scans.b-cdn.net/sets_jp/M2A/${i}.jpg?class=md`;
+          }
 
           cards.push({
             id: `${set.id}-${i}`,
@@ -493,7 +495,7 @@
 
     let state = {
       tab: 'home',
-      activeSetId: 'M5',
+      activeSetId: 'M2a',
       globalSearch: '',
       setSearch: '',
       ownershipFilter: 'all',
