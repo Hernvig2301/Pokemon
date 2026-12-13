@@ -390,21 +390,8 @@
       118: ['Mega Darkrai ex', 'MUR']
     };
 
-    const FEATURED_CHASERS = {
-      M2: ['Mega Charizard X ex', 'Moltres', 'Reshiram', 'Oricorio ex', 'Ceruledge', 'Suicune', 'Mega Sharpedo ex', 'Dawn'],
-      M6: ['Mega Rayquaza', 'Mega Golisopod', 'Kyogre', 'Raikou', 'Giratina', 'Mega Golurk', 'Groudon', "Zinnia's Trust"],
-      M5: ['Mega Darkrai ex', 'Mega Zeraora ex', 'Mega Chandelure ex', 'Morpeko ex', 'Mega Excadrill ex', "Misty's Vitality", "Gladion's Final Battle", 'Gwynn'],
-      M4: ['Mega Greninja ex', 'Mega Floette ex', 'Deoxys', 'Gourgeist ex', 'Cobalion ex', 'Mega Dragalge ex', "AZ's Relaxation", 'Emma'],
-      M3: ['Mega Zygarde ex', 'Mega Starmie ex', 'Mega Clefable ex', 'Mega Skarmory ex', 'Meowth ex', 'Yveltal ex', 'Jacinthe', 'Lumiose City'],
-      M2a: ['Mega Dragonite ex', 'Mega Gengar ex', 'Mega Charizard X ex', 'Pikachu ex', "Team Rocket's Mewtwo ex", "Lillie's Clefairy ex", 'Reshiram ex', 'Zekrom ex'],
-      M1L: ['Mega Lucario ex', 'Mega Venusaur ex', 'Lillie', 'Mega Absol ex', 'Mega Camerupt ex', 'Mega Mawile ex', 'Riolu', 'Bulbasaur'],
-      M1S: ['Mega Gardevoir ex', 'Mega Latias ex', "Acerola's Mischief", 'Wally', 'Mega Kangaskhan ex', 'Mega Manectric ex', 'Mega Abomasnow ex', 'Latios'],
-      M7: ['Mega Lucario Z ex', 'Mega Garchomp Z ex', 'Mega Absol Z ex', 'Mega Glimmora ex', 'Sceptile ex', 'Blastoise', 'Ninetales', 'Riolu']
-    };
-
-    function inferRarity(indexOneBased, regularCount, totalCards, name) {
+    function inferRarity(indexOneBased, regularCount, totalCards) {
       if (indexOneBased <= regularCount) {
-        if (name.includes('ex') || name.startsWith('Mega ')) return 'RR';
         if (indexOneBased % 5 === 0) return 'R';
         if (indexOneBased % 2 === 0) return 'U';
         return 'C';
@@ -435,7 +422,6 @@
 
     function buildSets() {
       MEGA_SETS.forEach(set => {
-        const chasers = FEATURED_CHASERS[set.id] || ['Mega ex'];
         const cdnFolder = set.code.toUpperCase();
         const cards = [];
         for (let i = 1; i <= set.totalCards; i++) {
@@ -452,11 +438,8 @@
             name = M5_KNOWN[i][0];
             rarity = M5_KNOWN[i][1];
           } else {
-            const isHigh = i > set.regularCount;
-            name = isHigh
-              ? `${chasers[(i - set.regularCount - 1) % chasers.length]} (${set.code})`
-              : ((set.id === 'M2a' || set.id === 'M5') ? `${set.code} #${i}` : `${chasers[(i - 1) % chasers.length]} #${i}`);
-            rarity = inferRarity(i, set.regularCount, set.totalCards, name);
+            name = `${set.code} #${i}`;
+            rarity = inferRarity(i, set.regularCount, set.totalCards);
           }
 
           const prices = customPrices || basePricesForRarity(rarity);
