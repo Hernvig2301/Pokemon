@@ -61,6 +61,7 @@
           <div class="flex items-center gap-1.5">
             <span class="font-extrabold text-base sm:text-lg tracking-tight text-white">Monprice</span>
             <span class="px-1.5 py-0.5 rounded bg-mpGold/15 text-mpGold border border-mpGold/30 text-[10px] font-extrabold">JP MEGA</span>
+            <span id="cloudSyncBadge" class="px-1.5 py-0.5 rounded bg-white/5 text-mpMuted border border-white/10 text-[10px] font-bold">Local</span>
           </div>
         </div>
       </button>
@@ -114,6 +115,10 @@
       <div id="quickJumpList" class="space-y-2"></div>
     </div>
   </div>
+
+  <!-- Firebase Realtime Database SDK (compat for single-file HTML) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
   <script>
     const MEGA_SETS = [
@@ -583,8 +588,20 @@
     buildSets();
 
     const STORAGE_KEY = 'monprice_jp_mega_clean_v4';
+    const SYNC_CONFIG_KEY = 'monprice_jp_mega_sync_v1';
     const EUR_TO_DKK = 7.46;
     const USD_TO_DKK = 6.95;
+
+    const DEFAULT_SYNC_CONFIG = {
+      apiKey: 'AIzaSyBTcqre7b9gbxHVWAnWd3GjrCDNOI7E7wg',
+      databaseURL: 'https://pokemon-fc2bb-default-rtdb.europe-west1.firebasedatabase.app',
+      roomId: 'rasmus-monprice-main'
+    };
+
+    let syncConfig = { ...DEFAULT_SYNC_CONFIG };
+    let dbRef = null;
+    let isApplyingRemoteState = false;
+    let lastUpdatedAt = 0;
 
     let state = {
       tab: 'home',
@@ -602,6 +619,33 @@
       imageOverrides: {}
     };
 
+    function loadSyncConfig() {
+      try {
+        const raw = localStorage.getItem(SYNC_CONFIG_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          syncConfig = {
+            apiKey: (parsed.apiKey && parsed.apiKey.trim()) || DEFAULT_SYNC_CONFIG.apiKey,
+            databaseURL: (parsed.databaseURL && parsed.databaseURL.trim()) || DEFAULT_SYNC_CONFIG.databaseURL,
+            roomId: (parsed.roomId && parsed.roomId.trim()) || DEFAULT_SYNC_CONFIG.roomId
+          };
+        } else {
+          syncConfig = { ...DEFAULT_SYNC_CONFIG };
+        }
+      } catch (e) {
+        console.warn('Sync config load error:', e);
+        syncConfig = { ...DEFAULT_SYNC_CONFIG };
+      }
+    }
+
+    function saveSyncConfigToStorage() {
+      try {
+        localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(syncConfig));
+      } catch (e) {
+        console.warn('Sync config save error:', e);
+      }
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY)
@@ -610,26 +654,137 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           state = { ...state, ...parsed, globalSearch: '', setSearch: '' };
+          if (typeof parsed.updatedAt === 'number') lastUpdatedAt = parsed.updatedAt;
         }
       } catch (e) {
         console.warn('Storage load error:', e);
       }
     }
 
-    function saveState() {
+    function updateSyncBadge(statusText, active = false) {
+      const badge = document.getElementById('cloudSyncBadge');
+      if (!badge) return;
+      badge.textContent = statusText;
+      badge.className = active
+        ? 'px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold'
+        : 'px-1.5 py-0.5 rounded bg-white/5 text-mpMuted border border-white/10 text-[10px] font-bold';
+    }
+
+    function getSyncPayload() {
+      return {
+        owned: state.owned || {},
+        nameOverrides: state.nameOverrides || {},
+        priceOverrides: state.priceOverrides || {},
+        imageOverrides: state.imageOverrides || {},
+        priceBadgeMode: state.priceBadgeMode,
+        gridCols: state.gridCols,
+        activeSetId: state.activeSetId,
+        updatedAt: lastUpdatedAt || Date.now()
+      };
+    }
+
+    function saveState(options = { pushCloud: true }) {
+      if (!isApplyingRemoteState) {
+        lastUpdatedAt = Date.now();
+      }
+      const payload = getSyncPayload();
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          owned: state.owned,
-          nameOverrides: state.nameOverrides,
-          priceOverrides: state.priceOverrides,
-          imageOverrides: state.imageOverrides,
-          priceBadgeMode: state.priceBadgeMode,
-          gridCols: state.gridCols,
-          activeSetId: state.activeSetId
-        }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
       } catch (e) {
         console.warn('Storage save error:', e);
       }
+      if (options.pushCloud && !isApplyingRemoteState && dbRef) {
+        dbRef.set(payload).catch(err => {
+          console.warn('Cloud push error:', err);
+          updateSyncBadge('Sync Error', false);
+        });
+      }
+    }
+
+    function initCloudSync(showFeedback = false) {
+      loadSyncConfig();
+      const apiKey = (syncConfig.apiKey || '').trim();
+      const databaseURL = (syncConfig.databaseURL || '').trim();
+      const roomId = (syncConfig.roomId || 'rasmus-monprice-main').trim() || 'rasmus-monprice-main';
+
+      if (!apiKey || !databaseURL || typeof firebase === 'undefined') {
+        dbRef = null;
+        updateSyncBadge('Local', false);
+        return;
+      }
+
+      try {
+        const appName = 'monprice-sync-app';
+        let app = firebase.apps.find(a => a.name === appName);
+        if (!app) {
+          app = firebase.initializeApp({ apiKey, databaseURL }, appName);
+        }
+        const db = firebase.database(app);
+        const nextRef = db.ref(`monpriceRooms/${roomId}/collectionState`);
+
+        if (dbRef) {
+          dbRef.off();
+        }
+        dbRef = nextRef;
+        updateSyncBadge('Live Sync', true);
+
+        dbRef.on('value', snap => {
+          const remote = snap.val();
+          if (!remote) {
+            if (Object.keys(state.owned || {}).length > 0 || Object.keys(state.nameOverrides || {}).length > 0 || Object.keys(state.priceOverrides || {}).length > 0 || Object.keys(state.imageOverrides || {}).length > 0) {
+              saveState({ pushCloud: true });
+            }
+            return;
+          }
+          const remoteTs = typeof remote.updatedAt === 'number' ? remote.updatedAt : 0;
+          if (remoteTs >= lastUpdatedAt) {
+            isApplyingRemoteState = true;
+            lastUpdatedAt = remoteTs;
+            state.owned = remote.owned || {};
+            state.nameOverrides = remote.nameOverrides || {};
+            state.priceOverrides = remote.priceOverrides || {};
+            state.imageOverrides = remote.imageOverrides || {};
+            if (remote.priceBadgeMode) state.priceBadgeMode = remote.priceBadgeMode;
+            if (remote.gridCols) state.gridCols = remote.gridCols;
+            saveState({ pushCloud: false });
+            isApplyingRemoteState = false;
+            render();
+            updateSyncBadge('Live Sync', true);
+          }
+        }, err => {
+          console.warn('Cloud listener error:', err);
+          updateSyncBadge('Sync Error', false);
+        });
+
+        if (showFeedback) showToast('Live cloud sync aktiv på denne enhed.');
+      } catch (e) {
+        console.warn('Firebase init error:', e);
+        updateSyncBadge('Sync Error', false);
+        if (showFeedback) showToast('Kunne ikke starte cloud sync — tjek Firebase-oplysningerne.');
+      }
+    }
+
+    function saveCloudSyncSettings() {
+      const apiKey = document.getElementById('syncApiKeyInput')?.value.trim() || '';
+      const databaseURL = document.getElementById('syncDbUrlInput')?.value.trim() || '';
+      const roomId = document.getElementById('syncRoomIdInput')?.value.trim() || 'rasmus-monprice-main';
+
+      syncConfig = { apiKey, databaseURL, roomId };
+      saveSyncConfigToStorage();
+      initCloudSync(true);
+      render();
+    }
+
+    function clearCloudSyncSettings() {
+      if (dbRef) {
+        dbRef.off();
+        dbRef = null;
+      }
+      syncConfig = { apiKey: '', databaseURL: '', roomId: 'rasmus-monprice-main' };
+      saveSyncConfigToStorage();
+      updateSyncBadge('Local', false);
+      render();
+      showToast('Cloud sync slået fra — kører lokalt.');
     }
 
     loadState();
@@ -1553,12 +1708,45 @@
         ...Object.keys(state.priceOverrides),
         ...Object.keys(state.imageOverrides)
       ]).size;
+      const isCloudActive = !!dbRef;
+
       return `
         <div class="max-w-2xl mx-auto space-y-5">
           <div>
             <h1 class="text-2xl font-black text-white">Backup & Sync</h1>
             <p class="text-xs sm:text-sm text-mpMuted">${ownedCount} owned cards • ${editedCount} 1:1 card overrides saved locally.</p>
           </div>
+
+          <div class="bg-mpCard border border-mpBorder rounded-3xl p-5 space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-bold text-white">Live Sync mellem PC og Telefon</h2>
+                <p class="text-xs text-mpMuted mt-0.5">Brug samme Room ID og Firebase Realtime Database på begge enheder.</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${isCloudActive ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-white/5 text-mpMuted border border-white/10'}">${isCloudActive ? 'Live Sync Aktiv' : 'Kun Lokal'}</span>
+            </div>
+
+            <div>
+              <label class="block text-[11px] text-mpMuted mb-1">Firebase API Key</label>
+              <input id="syncApiKeyInput" type="text" value="${escapeAttr(syncConfig.apiKey || '')}" placeholder="AIzaSy..." class="w-full bg-mpBg border border-mpBorder focus:border-mpGold rounded-xl px-3 py-2 text-xs text-white placeholder-mpMuted/60 outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-[11px] text-mpMuted mb-1">Firebase Database URL</label>
+              <input id="syncDbUrlInput" type="url" value="${escapeAttr(syncConfig.databaseURL || '')}" placeholder="https://pokemon-fc2bb-default-rtdb.europe-west1.firebasedatabase.app" class="w-full bg-mpBg border border-mpBorder focus:border-mpGold rounded-xl px-3 py-2 text-xs text-white placeholder-mpMuted/60 outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-[11px] text-mpMuted mb-1">Sync Room / Profil-ID</label>
+              <input id="syncRoomIdInput" type="text" value="${escapeAttr(syncConfig.roomId || 'rasmus-monprice-main')}" placeholder="rasmus-monprice-main" class="w-full bg-mpBg border border-mpBorder focus:border-mpGold rounded-xl px-3 py-2 text-xs text-white placeholder-mpMuted/60 outline-none" />
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button onclick="saveCloudSyncSettings()" class="flex-1 py-2.5 px-4 rounded-2xl bg-mpGold hover:bg-mpGoldDark text-black font-bold text-xs sm:text-sm transition">Gem & Start Live Sync</button>
+              <button onclick="clearCloudSyncSettings()" class="py-2.5 px-4 rounded-2xl bg-mpBg hover:bg-mpElevated border border-mpBorder text-mpMuted hover:text-white font-semibold text-xs sm:text-sm transition">Frakobl</button>
+            </div>
+          </div>
+
           <div class="bg-mpCard border border-mpBorder rounded-3xl p-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
             <button onclick="exportBackupJson()" class="py-3 px-4 rounded-2xl bg-mpGold hover:bg-mpGoldDark text-black font-bold text-xs sm:text-sm">⬇ Export JSON Backup</button>
             <label class="py-3 px-4 rounded-2xl bg-mpBg hover:bg-mpElevated border border-mpBorder text-white font-bold text-xs sm:text-sm text-center cursor-pointer">
@@ -1586,6 +1774,7 @@
     }
 
     render();
+    initCloudSync(false);
   </script>
 </body>
 </html>
