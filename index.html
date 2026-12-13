@@ -1137,4 +1137,415 @@
       document.getElementById('quickJumpModal').classList.remove('hidden');
     }
 
-    function closeQuickJumpModal
+    function closeQuickJumpModal() {
+      document.getElementById('quickJumpModal').classList.add('hidden');
+    }
+
+    function updateNavHighlights() {
+      ['home', 'collection', 'portfolio', 'tools'].forEach(t => {
+        const active = (state.tab === t) || (t === 'home' && state.tab === 'set');
+        const dEl = document.getElementById(`nav-desktop-${t}`);
+        const mEl = document.getElementById(`nav-mobile-${t}`);
+        if (dEl) dEl.className = active ? 'px-4 py-1.5 rounded-full text-xs font-bold bg-mpGold text-black transition' : 'px-4 py-1.5 rounded-full text-xs font-semibold text-mpMuted hover:text-white transition';
+        if (mEl) mEl.className = active ? 'p-2.5 rounded-full bg-mpGold/15 text-mpGold transition' : 'p-2.5 rounded-full text-mpMuted hover:text-white transition';
+      });
+    }
+
+    function renderProgressRing(owned, total, size = 22) {
+      const pct = total > 0 ? Math.min(100, Math.round((owned / total) * 100)) : 0;
+      const r = 9;
+      const circ = 2 * Math.PI * r;
+      const offset = circ - (pct / 100) * circ;
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 24 24" class="-rotate-90 shrink-0">
+          <circle cx="12" cy="12" r="${r}" stroke="#2C2C32" stroke-width="3" fill="none" />
+          <circle cx="12" cy="12" r="${r}" stroke="#F5A623" stroke-width="3" fill="none" stroke-dasharray="${circ}" stroke-dashoffset="${offset}" stroke-linecap="round" />
+        </svg>
+      `;
+    }
+
+    function renderCardTile(rawCard, showSetBadge = false) {
+      const card = getCardEffective(rawCard);
+      const set = MEGA_SETS.find(s => s.id === card.setId);
+      const ownedEntry = getOwnedEntry(card.id);
+      const isOwned = !!ownedEntry;
+      const priceLabel = state.priceBadgeMode === 'psa10' ? formatUsd(card.psa10Usd) : formatEur(card.rawEur);
+
+      return `
+        <div onclick="openCardModal('${card.id}')" class="group relative rounded-2xl overflow-hidden bg-mpCard border ${isOwned ? 'border-mpGold/70' : 'border-mpBorder hover:border-white/25'} cursor-pointer transition flex flex-col">
+          <div class="relative w-full card-aspect bg-[#19191D] overflow-hidden">
+            ${renderCardArtwork(card, set)}
+            <div class="absolute top-1.5 left-1.5 flex items-center gap-1">
+              ${showSetBadge ? `<span class="px-1.5 py-0.5 rounded bg-black/75 text-[9px] font-extrabold text-mpGold border border-white/10">${card.setId}</span>` : ''}
+              <span class="px-1.5 py-0.5 rounded bg-black/75 text-[9px] font-bold text-white/90 border border-white/10">${card.rarity}</span>
+            </div>
+            ${ownedEntry && ownedEntry.grade !== 'raw' ? `<div class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-mpGold text-black text-[9px] font-black uppercase">${ownedEntry.grade}</div>` : ''}
+            <button onclick="toggleBookmark('${card.id}', event)" class="absolute bottom-1.5 right-1.5 w-7 h-7 rounded-lg flex items-center justify-center shadow-lg ${isOwned ? 'bg-mpGold text-black' : 'bg-black/75 text-white/80 hover:bg-mpGold hover:text-black border border-white/15'}">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="${isOwned ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.4">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/>
+              </svg>
+            </button>
+          </div>
+          <div class="p-2 flex items-center justify-between gap-1 bg-mpCard">
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold text-white truncate">${card.name}</div>
+              <div class="text-[10px] font-mono text-mpMuted">${card.num}</div>
+            </div>
+            <div class="shrink-0">
+              <span class="inline-block px-1.5 py-0.5 rounded-md ${state.priceBadgeMode === 'psa10' ? 'bg-mpGold/15 text-mpGold' : 'bg-sky-500/15 text-sky-300'} text-[10px] font-extrabold">${priceLabel}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHomeView() {
+      const totalCardsAll = MEGA_SETS.reduce((acc, s) => acc + s.cards.length, 0);
+      const totalOwnedAll = Object.keys(state.owned).length;
+      const totalValueDkk = MEGA_SETS.reduce((acc, s) => acc + s.cards.reduce((sum, c) => sum + getOwnedCardValueDkk(c), 0), 0);
+
+      const trimmedSearch = state.globalSearch.trim();
+      if (trimmedSearch.length >= 2) {
+        const matching = getGlobalSearchMatches(trimmedSearch);
+        return `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h1 id="globalSearchCount" class="text-lg font-extrabold text-white">Results for "${trimmedSearch}" (${matching.length})</h1>
+              <div class="flex items-center gap-1 bg-mpCard p-1 rounded-xl border border-mpBorder">
+                <button onclick="setPriceBadgeMode('raw')" class="px-2.5 py-1 rounded-lg text-xs font-bold ${state.priceBadgeMode === 'raw' ? 'bg-mpGold text-black' : 'text-mpMuted'}">Raw €</button>
+                <button onclick="setPriceBadgeMode('psa10')" class="px-2.5 py-1 rounded-lg text-xs font-bold ${state.priceBadgeMode === 'psa10' ? 'bg-mpGold text-black' : 'text-mpMuted'}">PSA 10 $</button>
+              </div>
+            </div>
+            <div id="globalSearchResultsGrid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-2.5 sm:gap-3.5">
+              ${matching.slice(0, 120).map(c => renderCardTile(c, true)).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="space-y-6">
+          <div class="bg-mpCard border border-mpBorder rounded-3xl p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-mpGold">Japanese Mega Evolution Era • 9 Sets</div>
+              <h1 class="text-2xl sm:text-3xl font-black text-white mt-1">Mega Sets</h1>
+              <p class="text-xs sm:text-sm text-mpMuted mt-1">Track owned vs. missing cards, Cardmarket Raw (€) and PriceCharting / eBay PSA prices.</p>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5 shrink-0">
+              <div class="bg-mpBg border border-mpBorder rounded-2xl px-3.5 py-2.5">
+                <div class="text-[11px] text-mpMuted">Owned</div>
+                <div class="text-base sm:text-lg font-extrabold text-white mt-0.5">${totalOwnedAll}/${totalCardsAll}</div>
+              </div>
+              <div class="bg-mpBg border border-mpBorder rounded-2xl px-3.5 py-2.5">
+                <div class="text-[11px] text-mpMuted">Completion</div>
+                <div class="text-base sm:text-lg font-extrabold text-mpGold mt-0.5">${totalCardsAll ? ((totalOwnedAll / totalCardsAll) * 100).toFixed(1) : 0}%</div>
+              </div>
+              <div class="bg-mpBg border border-mpBorder rounded-2xl px-3.5 py-2.5">
+                <div class="text-[11px] text-mpMuted">Owned Value</div>
+                <div class="text-base sm:text-lg font-extrabold text-emerald-400 mt-0.5">${formatDkk(totalValueDkk)}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-extrabold text-white">Mega</h2>
+            <span class="text-xs font-semibold text-mpMuted">Total <strong class="text-white">${totalCardsAll}</strong></span>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
+            ${MEGA_SETS.map(set => {
+              const ownedCount = set.cards.filter(c => !!state.owned[c.id]).length;
+              const total = set.cards.length;
+              const cover = getCardEffective(set.cards[total - 1] || set.cards[0]);
+              const masterEur = set.cards.reduce((sum, c) => sum + getCardEffective(c).rawEur, 0);
+
+              return `
+                <div onclick="openSet('${set.id}')" class="group bg-mpCard hover:bg-mpElevated border border-mpBorder hover:border-mpGold/60 rounded-3xl p-4 cursor-pointer transition relative overflow-hidden">
+                  <div class="flex items-center justify-between gap-2 z-10 relative">
+                    <span class="px-2.5 py-1 rounded-lg bg-[#2A2A30] text-xs font-extrabold text-white">${set.code}</span>
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-bold text-mpMuted">${ownedCount} / ${total}</span>
+                      ${renderProgressRing(ownedCount, total, 22)}
+                    </div>
+                  </div>
+                  <div class="my-5 flex flex-col items-center text-center z-10 relative">
+                    <div class="w-16 h-22 rounded-xl overflow-hidden border border-white/10 shadow-lg mb-3 bg-mpBg">
+                      ${cover.imageUrl
+                        ? `<img src="${cover.imageUrl}" onerror="if('${cover.fallbackImageUrl}' && this.src!=='${cover.fallbackImageUrl}'){this.src='${cover.fallbackImageUrl}';}else{this.remove();}" alt="${set.name}" class="w-full h-full object-cover" />`
+                        : `<div class="w-full h-full flex items-center justify-center font-black text-xs" style="color:${set.accent}">${set.code}</div>`
+                      }
+                    </div>
+                    <div class="font-jp text-xs sm:text-sm font-black" style="color: ${set.accent}">${set.jpName}</div>
+                    <h3 class="text-base sm:text-lg font-extrabold text-white mt-0.5">${set.name}</h3>
+                    <div class="text-xs text-mpMuted mt-1">${total} cards • Master ${formatEur(masterEur)}</div>
+                  </div>
+                  <div class="absolute inset-0 bg-gradient-to-br ${set.badgeBg} opacity-25 group-hover:opacity-40 transition pointer-events-none"></div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function getFilteredSetCards(set) {
+      let filtered = set.cards.map(getCardEffective);
+      if (state.ownershipFilter === 'owned') filtered = filtered.filter(c => !!state.owned[c.id]);
+      else if (state.ownershipFilter === 'missing') filtered = filtered.filter(c => !state.owned[c.id]);
+
+      if (state.rarityFilter !== 'ALL') filtered = filtered.filter(c => c.rarity === state.rarityFilter);
+
+      if (state.setSearch.trim()) {
+        const q = state.setSearch.trim().toLowerCase();
+        filtered = filtered.filter(c =>
+          c.name.toLowerCase().includes(q) ||
+          c.num.toLowerCase().includes(q) ||
+          c.rarity.toLowerCase().includes(q)
+        );
+      }
+
+      if (state.sortBy === 'price-desc') filtered.sort((a, b) => (state.priceBadgeMode === 'psa10' ? b.psa10Usd - a.psa10Usd : b.rawEur - a.rawEur));
+      else if (state.sortBy === 'price-asc') filtered.sort((a, b) => (state.priceBadgeMode === 'psa10' ? a.psa10Usd - b.psa10Usd : a.rawEur - b.rawEur));
+      else if (state.sortBy === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name));
+      else filtered.sort((a, b) => a.index - b.index);
+
+      return filtered;
+    }
+
+    function renderSetView() {
+      const set = MEGA_SETS.find(s => s.id === state.activeSetId) || MEGA_SETS[0];
+      const ownedCount = set.cards.filter(c => !!state.owned[c.id]).length;
+      const totalCount = set.cards.length;
+      const masterRawEur = set.cards.reduce((sum, c) => sum + getCardEffective(c).rawEur, 0);
+      const ownedDkk = set.cards.reduce((sum, c) => sum + getOwnedCardValueDkk(c), 0);
+      const filtered = getFilteredSetCards(set);
+
+      const gridClass = state.gridCols === 2
+        ? 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4'
+        : state.gridCols === 3
+          ? 'grid-cols-3 sm:grid-cols-4 md:grid-cols-5'
+          : 'grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6';
+
+      return `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <button onclick="navigateHome()" class="inline-flex items-center gap-2 text-white hover:text-mpGold font-bold text-base sm:text-lg">
+              <span>←</span>
+              <span>${set.name}</span>
+              <span class="font-jp text-xs text-mpMuted hidden sm:inline">(${set.jpName})</span>
+            </button>
+            <div class="flex items-center gap-2">
+              <button onclick="syncSetWithTCGdex('${set.id}')" class="px-3 py-1.5 rounded-full bg-mpCard hover:bg-mpElevated border border-mpBorder text-xs font-semibold text-emerald-400">↻ Sync TCGdex</button>
+              <button onclick="setOwnershipFilter(state.ownershipFilter === 'owned' ? 'all' : 'owned')" class="px-3 py-1.5 rounded-full text-xs font-bold border ${state.ownershipFilter === 'owned' ? 'bg-mpGold text-black border-mpGold' : 'bg-mpCard text-mpGold border-mpBorder'}">Owned</button>
+            </div>
+          </div>
+
+          <div class="bg-mpCard border border-mpBorder rounded-3xl p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-mpMuted">Set</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-mpElevated text-xs font-extrabold text-white">${set.code}</span>
+                <span>🇯🇵</span>
+                <span class="text-xs text-mpMuted">• ${set.releaseDate}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-extrabold text-white">${ownedCount} / ${totalCount}</span>
+                ${renderProgressRing(ownedCount, totalCount, 24)}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="bg-mpBg border border-mpBorder rounded-2xl p-3.5 flex items-center justify-between">
+                <div>
+                  <div class="text-xs text-mpMuted">Master Set Value (Raw €)</div>
+                  <div class="text-[11px] text-mpMuted/70">All ${totalCount} cards</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-lg font-extrabold text-white">${formatEur(masterRawEur)}</div>
+                  <div class="text-[11px] text-mpMuted">${formatDkk(masterRawEur * EUR_TO_DKK)}</div>
+                </div>
+              </div>
+              <div class="bg-mpBg border border-mpBorder rounded-2xl p-3.5 flex items-center justify-between">
+                <div>
+                  <div class="text-xs text-mpMuted">Your Owned Value (${set.code})</div>
+                  <div class="text-[11px] text-mpMuted/70">Raw / PSA 9 / PSA 10</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-lg font-extrabold text-mpGold">${formatDkk(ownedDkk)}</div>
+                  <div class="text-[11px] text-mpMuted">${ownedCount} owned</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="setSearchInput" type="text" value="${state.setSearch}" oninput="handleSetSearch(this.value)" placeholder="Search ${set.name} by name or #..." class="flex-1 bg-mpCard border border-mpBorder focus:border-mpGold rounded-full px-4 py-2 text-xs sm:text-sm text-white placeholder-mpMuted outline-none" />
+            <div class="flex items-center gap-2 justify-between sm:justify-end">
+              <div class="flex items-center bg-mpCard p-1 rounded-full border border-mpBorder">
+                <button onclick="setPriceBadgeMode('raw')" class="px-3 py-1 rounded-full text-xs font-bold ${state.priceBadgeMode === 'raw' ? 'bg-mpGold text-black' : 'text-mpMuted'}">Raw €</button>
+                <button onclick="setPriceBadgeMode('psa10')" class="px-3 py-1 rounded-full text-xs font-bold ${state.priceBadgeMode === 'psa10' ? 'bg-mpGold text-black' : 'text-mpMuted'}">PSA 10 $</button>
+              </div>
+              <div class="flex items-center bg-mpCard p-1 rounded-full border border-mpBorder">
+                ${[2, 3, 6].map(cols => `<button onclick="setGridCols(${cols})" class="px-2.5 py-1 rounded-full text-xs font-bold ${state.gridCols === cols ? 'bg-mpElevated text-white' : 'text-mpMuted'}">${cols}x</button>`).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 overflow-x-auto no-scrollbar pb-1">
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="setOwnershipFilter('all')" class="px-3 py-1.5 rounded-full text-xs font-bold border ${state.ownershipFilter === 'all' ? 'bg-white text-black border-white' : 'bg-mpCard text-mpMuted border-mpBorder'}">All (${totalCount})</button>
+              <button onclick="setOwnershipFilter('owned')" class="px-3 py-1.5 rounded-full text-xs font-bold border ${state.ownershipFilter === 'owned' ? 'bg-mpGold text-black border-mpGold' : 'bg-mpCard text-mpMuted border-mpBorder'}">Owned (${ownedCount})</button>
+              <button onclick="setOwnershipFilter('missing')" class="px-3 py-1.5 rounded-full text-xs font-bold border ${state.ownershipFilter === 'missing' ? 'bg-red-500/20 text-red-300 border-red-500/40' : 'bg-mpCard text-mpMuted border-mpBorder'}">Missing (${totalCount - ownedCount})</button>
+              <span id="setFilteredCount" class="text-[11px] font-mono text-mpMuted pl-1">${filtered.length} shown</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <select onchange="state.rarityFilter = this.value; render();" class="bg-mpCard border border-mpBorder rounded-full px-3 py-1.5 text-xs font-semibold text-white outline-none">
+                <option value="ALL" ${state.rarityFilter === 'ALL' ? 'selected' : ''}>All Rarities</option>
+                <option value="MUR" ${state.rarityFilter === 'MUR' ? 'selected' : ''}>MUR</option>
+                <option value="SAR" ${state.rarityFilter === 'SAR' ? 'selected' : ''}>SAR</option>
+                <option value="MA" ${state.rarityFilter === 'MA' ? 'selected' : ''}>MA</option>
+                <option value="UR" ${state.rarityFilter === 'UR' ? 'selected' : ''}>UR</option>
+                <option value="SR" ${state.rarityFilter === 'SR' ? 'selected' : ''}>SR</option>
+                <option value="AR" ${state.rarityFilter === 'AR' ? 'selected' : ''}>AR</option>
+                <option value="RR" ${state.rarityFilter === 'RR' ? 'selected' : ''}>RR</option>
+              </select>
+              <select onchange="state.sortBy = this.value; render();" class="bg-mpCard border border-mpBorder rounded-full px-3 py-1.5 text-xs font-semibold text-white outline-none">
+                <option value="num" ${state.sortBy === 'num' ? 'selected' : ''}># Number</option>
+                <option value="price-desc" ${state.sortBy === 'price-desc' ? 'selected' : ''}>Price High→Low</option>
+                <option value="price-asc" ${state.sortBy === 'price-asc' ? 'selected' : ''}>Price Low→High</option>
+                <option value="name" ${state.sortBy === 'name' ? 'selected' : ''}>Name A–Z</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="setCardsGrid" class="grid ${gridClass} gap-2.5 sm:gap-3.5">
+            ${filtered.map(c => renderCardTile(c, false)).join('')}
+          </div>
+
+          <div class="pt-4 flex items-center justify-between flex-wrap gap-2 border-t border-mpBorder">
+            <a href="${set.galleryUrl}" target="_blank" rel="noopener" class="text-xs font-semibold text-mpMuted hover:text-mpGold">Open ${set.name} gallery ↗</a>
+            <div class="flex items-center gap-2">
+              <button onclick="markAllInSet('${set.id}', true)" class="px-3 py-1.5 rounded-full bg-mpCard hover:bg-mpElevated border border-mpBorder text-xs font-semibold text-white">Mark All Owned</button>
+              <button onclick="markAllInSet('${set.id}', false)" class="px-3 py-1.5 rounded-full bg-mpCard hover:bg-mpElevated border border-mpBorder text-xs font-semibold text-red-400">Clear Set</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCollectionView() {
+      const ownedCards = [];
+      MEGA_SETS.forEach(s => s.cards.forEach(c => { if (state.owned[c.id]) ownedCards.push(c); }));
+      ownedCards.sort((a, b) => getOwnedCardValueDkk(b) - getOwnedCardValueDkk(a));
+
+      return `
+        <div class="space-y-5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h1 class="text-2xl font-black text-white">My Collection</h1>
+              <p class="text-xs sm:text-sm text-mpMuted">${ownedCards.length} owned cards across your 9 Japanese Mega sets</p>
+            </div>
+            <div class="flex items-center bg-mpCard p-1 rounded-full border border-mpBorder">
+              <button onclick="setPriceBadgeMode('raw')" class="px-3 py-1 rounded-full text-xs font-bold ${state.priceBadgeMode === 'raw' ? 'bg-mpGold text-black' : 'text-mpMuted'}">Raw €</button>
+              <button onclick="setPriceBadgeMode('psa10')" class="px-3 py-1 rounded-full text-xs font-bold ${state.priceBadgeMode === 'psa10' ? 'bg-mpGold text-black' : 'text-mpMuted'}">PSA 10 $</button>
+            </div>
+          </div>
+          ${ownedCards.length === 0
+            ? `<div class="bg-mpCard border border-mpBorder rounded-3xl p-10 text-center space-y-3"><p class="text-sm font-bold text-white">No cards bookmarked yet</p><button onclick="navigateHome()" class="px-4 py-2 rounded-full bg-mpGold text-black text-xs font-bold">Browse Mega Sets</button></div>`
+            : `<div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-2.5 sm:gap-3.5">${ownedCards.map(c => renderCardTile(c, true)).join('')}</div>`
+          }
+        </div>
+      `;
+    }
+
+    function renderPortfolioView() {
+      let totalDkk = 0, rawCount = 0, psa9Count = 0, psa10Count = 0;
+      const allOwned = [];
+
+      MEGA_SETS.forEach(s => s.cards.forEach(c => {
+        const entry = state.owned[c.id];
+        if (entry) {
+          const valDkk = getOwnedCardValueDkk(c);
+          totalDkk += valDkk;
+          if (entry.grade === 'psa10') psa10Count++;
+          else if (entry.grade === 'psa9') psa9Count++;
+          else rawCount++;
+          allOwned.push({ card: getCardEffective(c), set: s, entry, valDkk });
+        }
+      }));
+
+      allOwned.sort((a, b) => b.valDkk - a.valDkk);
+
+      return `
+        <div class="space-y-6">
+          <div>
+            <h1 class="text-2xl font-black text-white">Portfolio & Set Progress</h1>
+            <p class="text-xs sm:text-sm text-mpMuted">Valuation in DKK (1 EUR = ${EUR_TO_DKK} DKK • 1 USD = ${USD_TO_DKK} DKK)</p>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-mpCard border border-mpGold/40 rounded-3xl p-4"><div class="text-xs text-mpMuted">Total Value</div><div class="text-2xl font-black text-mpGold mt-1">${formatDkk(totalDkk)}</div></div>
+            <div class="bg-mpCard border border-mpBorder rounded-3xl p-4"><div class="text-xs text-mpMuted">Raw Cards</div><div class="text-2xl font-black text-white mt-1">${rawCount}</div></div>
+            <div class="bg-mpCard border border-mpBorder rounded-3xl p-4"><div class="text-xs text-mpMuted">PSA 9</div><div class="text-2xl font-black text-white mt-1">${psa9Count}</div></div>
+            <div class="bg-mpCard border border-mpBorder rounded-3xl p-4"><div class="text-xs text-mpMuted">PSA 10</div><div class="text-2xl font-black text-emerald-400 mt-1">${psa10Count}</div></div>
+          </div>
+          <div class="bg-mpCard border border-mpBorder rounded-3xl p-4 sm:p-5 space-y-3">
+            <h2 class="text-base font-extrabold text-white">Set Completion Breakdown</h2>
+            ${MEGA_SETS.map(s => {
+              const owned = s.cards.filter(c => !!state.owned[c.id]).length;
+              const total = s.cards.length;
+              const pct = total ? Math.round((owned / total) * 100) : 0;
+              const setValDkk = s.cards.reduce((sum, c) => sum + getOwnedCardValueDkk(c), 0);
+              return `
+                <div onclick="openSet('${s.id}')" class="p-3 rounded-2xl bg-mpBg hover:bg-mpElevated border border-mpBorder cursor-pointer">
+                  <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                    <span><strong class="text-mpGold">${s.code}</strong> ${s.name}</span>
+                    <span><span class="text-emerald-400 mr-2">${formatDkk(setValDkk)}</span>${owned}/${total} (${pct}%)</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-mpCard overflow-hidden"><div class="h-full bg-mpGold" style="width:${pct}%"></div></div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderToolsView() {
+      const ownedCount = Object.keys(state.owned).length;
+      const editedCount = Object.keys(state.priceOverrides).length;
+      return `
+        <div class="max-w-2xl mx-auto space-y-5">
+          <div>
+            <h1 class="text-2xl font-black text-white">Backup & Sync</h1>
+            <p class="text-xs sm:text-sm text-mpMuted">${ownedCount} owned cards • ${editedCount} 1:1 price overrides saved locally.</p>
+          </div>
+          <div class="bg-mpCard border border-mpBorder rounded-3xl p-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button onclick="exportBackupJson()" class="py-3 px-4 rounded-2xl bg-mpGold hover:bg-mpGoldDark text-black font-bold text-xs sm:text-sm">⬇ Export JSON Backup</button>
+            <label class="py-3 px-4 rounded-2xl bg-mpBg hover:bg-mpElevated border border-mpBorder text-white font-bold text-xs sm:text-sm text-center cursor-pointer">
+              ⬆ Import JSON Backup
+              <input type="file" accept=".json" onchange="importBackupJson(event)" class="hidden" />
+            </label>
+          </div>
+          <div class="bg-mpCard border border-mpBorder rounded-3xl p-5 space-y-3">
+            <h2 class="text-base font-bold text-white">TCGdex API Sync</h2>
+            <p class="text-xs text-mpMuted">Checks TCGdex for available set pricing and scan updates, while keeping your 1:1 manual edits and direct Cardmarket / PriceCharting / eBay links intact.</p>
+            <button onclick="syncAllSetsWithTCGdex()" class="w-full py-3 px-4 rounded-2xl bg-mpBg hover:bg-mpElevated border border-emerald-500/40 text-emerald-400 font-bold text-xs sm:text-sm">↻ Sync All 9 Mega Sets via TCGdex</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      updateNavHighlights();
+      const main = document.getElementById('appMain');
+      if (state.tab === 'set') main.innerHTML = renderSetView();
+      else if (state.tab === 'collection') main.innerHTML = renderCollectionView();
+      else if (state.tab === 'portfolio') main.innerHTML = renderPortfolioView();
+      else if (state.tab === 'tools') main.innerHTML = renderToolsView();
+      else main.innerHTML = renderHomeView();
+    }
+
+    render();
+  </script>
+</body>
+</html>
