@@ -197,7 +197,7 @@
         releaseDate: 'Nov 28, 2025',
         accent: '#F59E0B',
         badgeBg: 'from-amber-600/30 to-yellow-500/20',
-        galleryUrl: 'https://jp.pokellector.com/MEGA-Dream-ex-Expansion/',
+        galleryUrl: 'https://www.pokecardex.com/en/series/jp/M2a',
         tcgdexCandidates: ['M2a', 'm2a', 'M2A'],
         cards: []
       },
@@ -275,15 +275,104 @@
       ['Mega Lucario Z ex', 'MUR']
     ];
 
+    // M2a (MEGA Dream ex) sparse verified map: index -> [name, rarity, optionalPriceOverride]
+    const M2A_KNOWN = {
+      1: ["Ethan's Pinsir", 'U'], 2: ['Yanma', 'C'], 3: ['Yanmega ex', 'RR'], 4: ['Wurmple', 'C'],
+      5: ['Silcoon', 'C'], 6: ['Beautifly', 'U'], 7: ['Cascoon', 'C'], 8: ['Dustox', 'U'],
+      9: ["Cynthia's Roselia", 'C'], 10: ["Cynthia's Roserade", 'R'], 13: ['Dwebble', 'C'], 14: ['Crustle', 'U'],
+      15: ["Team Rocket's Tarountula", 'C'], 16: ["Team Rocket's Spidops", 'U'], 17: ['Teal Mask Ogerpon ex', 'RR'],
+      18: ["Ethan's Slugma", 'C'], 19: ["Ethan's Magcargo", 'R'], 20: ['Entei', 'R'], 21: ["Ethan's Ho-Oh ex", 'RR'],
+      22: ['Numel', 'C'], 23: ['Camerupt', 'U'], 24: ['Tepig', 'C'], 28: ["N's Darmanitan", 'U'],
+      29: ['Reshiram ex', 'RR'], 31: ['Ceruledge ex', 'RR'], 32: ['Psyduck', 'C'], 33: ['Golduck', 'U'],
+      34: ["Team Rocket's Articuno", 'R'], 35: ['Snorunt', 'C'], 36: ['Mega Froslass ex', 'RR'],
+      39: ["N's Vanilluxe", 'U'], 41: ['Frosmoth', 'U'], 42: ['Glastrier', 'R'], 43: ['Chien-Pao', 'R'],
+      44: ['Pikachu ex', 'RR', { rawEur: 3.50, psa9Usd: 16, psa10Usd: 42 }],
+      49: ['Mega Eelektross ex', 'RR'], 50: ['Stunfisk', 'C'], 51: ['Zekrom ex', 'RR'], 52: ['Helioptile', 'C'],
+      53: ['Heliolisk', 'U'], 54: ['Tapu Koko', 'R'], 55: ['Zeraora', 'R'], 56: ["Iono's Tadbulb", 'C'],
+      57: ["Iono's Bellibolt ex", 'RR'], 58: ["Iono's Wattrel", 'C'], 59: ["Iono's Kilowattrel", 'U'],
+      60: ["Lillie's Clefairy ex", 'RR'], 61: ["Team Rocket's Exeggcute", 'C'], 62: ["Team Rocket's Exeggutor", 'U'],
+      63: ["Team Rocket's Mewtwo ex", 'RR'], 67: ['Misdreavus', 'C'], 68: ['Mismagius', 'U'],
+      74: ['Dusknoir', 'R'], 75: ['Latias ex', 'RR'], 76: ['Rotom', 'C'], 77: ["Hop's Phantump", 'C'],
+      78: ["Hop's Trevenant", 'U'], 79: ["Team Rocket's Mimikyu", 'R'], 80: ['Spectrier', 'R'],
+      81: ['Munkidori', 'R'], 82: ["Team Rocket's Diglett", 'C'], 83: ["Team Rocket's Dugtrio", 'U'],
+      85: ['Medicham', 'U'], 87: ['Solrock', 'C'], 88: ["Cynthia's Gible", 'C'], 89: ["Cynthia's Gabite", 'U'],
+      90: ["Cynthia's Garchomp ex", 'RR'], 92: ['Mega Lucario ex', 'RR'], 94: ['Mega Hawlucha ex', 'RR'],
+      104: ["Team Rocket's Sneasel", 'C'], 105: ['Galarian Zigzagoon', 'C'], 106: ['Galarian Linoone', 'U'],
+      107: ['Galarian Obstagoon', 'R'], 108: ["Cynthia's Spiritomb", 'R'], 109: ['Scraggy', 'C'],
+      110: ['Mega Scrafty ex', 'RR'], 111: ["N's Zorua", 'C'], 112: ["N's Zoroark ex", 'RR'],
+      113: ['Pangoro', 'U'], 114: ['Fezandipiti ex', 'RR'], 115: ['Pecharunt', 'R'], 116: ['Pawniard', 'C'],
+      118: ['Kingambit', 'R'], 119: ['Genesect ex', 'RR'], 120: ['Magearna', 'R'], 121: ['Duraludon', 'C'],
+      124: ['Dratini', 'C'], 125: ['Dragonair', 'U'], 126: ['Mega Dragonite ex', 'RR'],
+      127: ['Rayquaza', 'R'], 128: ["N's Reshiram", 'R'], 129: ["N's Zekrom", 'R'],
+      131: ['Noivern', 'U'], 134: ['Dragapult ex', 'RR'], 135: ['Tatsugiri', 'C'], 136: ["Hop's Snorlax", 'R'],
+      137: ['Hoothoot', 'C'], 138: ['Noctowl', 'U'], 139: ['Fan Rotom', 'C'], 140: ['Bouffalant', 'C'],
+      141: ["Hop's Wooloo", 'C'], 142: ["Hop's Dubwool", 'U'], 147: ['Energy Recycler', 'U'],
+      148: ['Enhanced Hammer', 'U'], 149: ['Glass Trumpet', 'U'], 150: ['Sacred Ash', 'U'],
+      151: ['Tool Scrapper', 'U'], 152: ['Tera Orb', 'U'], 154: ['Premium Power Pro', 'U'],
+      155: ['Fighting Gong', 'U'], 156: ["Hop's Bag", 'U'], 157: ['Bug Catching Set', 'U'],
+      158: ['Mega Signal', 'U'], 159: ['Night Stretcher', 'U'], 163: ['Light Ball', 'U'],
+      164: ['Thick Scales', 'U'], 165: ['Air Balloon', 'U'], 166: ['Brave Bangle', 'U'],
+      167: ["Hop's Choice Band", 'U'], 168: ["Iris's Fighting Spirit", 'U'], 169: ["Acerola's Mischief", 'U'],
+      170: ['Canari', 'U'], 171: ['Surfer', 'U'], 172: ['Hilda', 'U'], 173: ['Anthea & Concordia', 'U'],
+      174: ["Ethan's Adventure", 'U'], 175: ["Lillie's Determination", 'U'], 176: ["Team Rocket's Ariana", 'U'],
+      177: ["Team Rocket's Archer", 'U'], 181: ["N's Castle", 'U'], 182: ['Forest of Vitality', 'U'],
+      183: ['Gravity Mountain', 'U'], 184: ['Area Zero Underdepths', 'U'], 185: ['Levincia', 'U'],
+      186: ['Postwick', 'U'], 187: ['Mystery Garden', 'U'], 188: ['Mine at Night', 'U'],
+      190: ["Team Rocket's Factory", 'U'], 191: ['Ignition Energy', 'U'], 192: ['Prism Energy', 'U'],
+      193: ["Team Rocket's Energy", 'U'],
+      // 20 Art Rares (194–213)
+      194: ['Beautifly', 'AR'], 195: ['Dustox', 'AR'], 196: ['Budew', 'AR'], 197: ["Ethan's Magcargo", 'AR'],
+      198: ['Numel', 'AR'], 199: ['Psyduck', 'AR', { rawEur: 15.00, psa9Usd: 26, psa10Usd: 68 }],
+      200: ['Snorunt', 'AR'], 201: ['Heliolisk', 'AR'], 202: ['Misdreavus', 'AR'], 203: ['Togekiss', 'AR'],
+      204: ["Hop's Trevenant", 'AR'], 205: ["Team Rocket's Mimikyu", 'AR'], 206: ["Team Rocket's Dugtrio", 'AR'],
+      207: ['Medicham', 'AR'], 208: ["Cynthia's Spiritomb", 'AR'], 209: ['Galarian Obstagoon', 'AR'],
+      210: ["N's Zekrom", 'AR'], 211: ['Dratini', 'AR'], 212: ['Noibat', 'AR'], 213: ['Bouffalant', 'AR'],
+      // 9 Super Rares (214–222)
+      214: ["N's PP Up", 'SR'], 215: ['Ultra Ball', 'SR'], 216: ['Night Stretcher', 'SR'],
+      217: ['Mega Signal', 'SR'], 218: ['Power Protein', 'SR'], 219: ['Canari', 'SR'],
+      220: ['Surfer', 'SR'], 221: ['Anthea & Concordia', 'SR'], 222: ['Jamming Tower', 'SR'],
+      // 10 Mega Attack Rares (223–232)
+      223: ['Mega Charizard X ex', 'MA', { rawEur: 39.00, psa9Usd: 62, psa10Usd: 155 }],
+      224: ['Mega Froslass ex', 'MA', { rawEur: 8.50, psa9Usd: 20, psa10Usd: 48 }],
+      225: ['Mega Eelektross ex', 'MA', { rawEur: 8.50, psa9Usd: 20, psa10Usd: 48 }],
+      226: ['Mega Gardevoir ex', 'MA', { rawEur: 9.00, psa9Usd: 22, psa10Usd: 52 }],
+      227: ['Mega Diancie ex', 'MA', { rawEur: 7.50, psa9Usd: 18, psa10Usd: 44 }],
+      228: ['Mega Lucario ex', 'MA', { rawEur: 11.00, psa9Usd: 24, psa10Usd: 58 }],
+      229: ['Mega Hawlucha ex', 'MA', { rawEur: 7.50, psa9Usd: 18, psa10Usd: 44 }],
+      230: ['Mega Gengar ex', 'MA', { rawEur: 31.00, psa9Usd: 52, psa10Usd: 130 }],
+      231: ['Mega Scrafty ex', 'MA', { rawEur: 8.50, psa9Usd: 20, psa10Usd: 48 }],
+      232: ['Mega Dragonite ex', 'MA', { rawEur: 16.50, psa9Usd: 32, psa10Usd: 82 }],
+      // 17 Special Art Rares (233–249)
+      233: ['Mega Froslass ex', 'SAR', { rawEur: 25.00, psa9Usd: 42, psa10Usd: 98 }],
+      234: ['Pikachu ex', 'SAR', { rawEur: 215.00, psa9Usd: 280, psa10Usd: 640 }],
+      235: ['Mega Eelektross ex', 'SAR', { rawEur: 14.00, psa9Usd: 28, psa10Usd: 68 }],
+      236: ["Iono's Bellibolt ex", 'SAR', { rawEur: 36.00, psa9Usd: 55, psa10Usd: 135 }],
+      237: ["Team Rocket's Mewtwo ex", 'SAR', { rawEur: 105.00, psa9Usd: 145, psa10Usd: 340 }],
+      238: ['Mega Diancie ex', 'SAR', { rawEur: 26.00, psa9Usd: 44, psa10Usd: 105 }],
+      239: ['Mega Hawlucha ex', 'SAR', { rawEur: 18.00, psa9Usd: 34, psa10Usd: 80 }],
+      240: ['Mega Gengar ex', 'SAR', { rawEur: 350.00, psa9Usd: 430, psa10Usd: 980 }],
+      241: ['Mega Scrafty ex', 'SAR', { rawEur: 17.50, psa9Usd: 32, psa10Usd: 78 }],
+      242: ["N's Zoroark ex", 'SAR', { rawEur: 45.00, psa9Usd: 68, psa10Usd: 160 }],
+      243: ["Marnie's Grimmsnarl ex", 'SAR', { rawEur: 33.00, psa9Usd: 52, psa10Usd: 125 }],
+      244: ['Fezandipiti ex', 'SAR', { rawEur: 20.00, psa9Usd: 36, psa10Usd: 85 }],
+      245: ["Steven's Metagross ex", 'SAR', { rawEur: 34.00, psa9Usd: 54, psa10Usd: 130 }],
+      246: ['Mega Dragonite ex', 'SAR', { rawEur: 175.00, psa9Usd: 230, psa10Usd: 540 }],
+      247: ["Iris's Fighting Spirit", 'SAR', { rawEur: 21.00, psa9Usd: 38, psa10Usd: 90 }],
+      248: ['Canari', 'SAR', { rawEur: 32.00, psa9Usd: 50, psa10Usd: 120 }],
+      249: ['Surfer', 'SAR', { rawEur: 11.00, psa9Usd: 24, psa10Usd: 56 }],
+      // 1 Mega Ultra Rare (250)
+      250: ['Mega Dragonite ex', 'MUR', { rawEur: 225.00, psa9Usd: 290, psa10Usd: 680 }]
+    };
+
     const FEATURED_CHASERS = {
       M2: ['Mega Charizard X ex', 'Moltres', 'Reshiram', 'Oricorio ex', 'Ceruledge', 'Suicune', 'Mega Sharpedo ex', 'Dawn'],
-      M6: ['Mega Rayquaza', 'Mega Golisopod', 'Kyogre', 'Raikou', 'Giratina', 'Mega Golurk', 'Groudon', 'Zinnia\'s Trust'],
-      M5: ['Mega Darkrai ex', 'Mega Zeraora ex', 'Mega Chandelure ex', 'Morpeko ex', 'Mega Excadrill ex', 'Misty\'s Spirit', 'Gladion\'s Showdown', 'Gwynn'],
-      M4: ['Mega Greninja ex', 'Mega Floette ex', 'Deoxys', 'Gourgeist ex', 'Cobalion ex', 'Mega Dragalge ex', 'AZ\'s Relaxation', 'Emma'],
+      M6: ['Mega Rayquaza', 'Mega Golisopod', 'Kyogre', 'Raikou', 'Giratina', 'Mega Golurk', 'Groudon', "Zinnia's Trust"],
+      M5: ['Mega Darkrai ex', 'Mega Zeraora ex', 'Mega Chandelure ex', 'Morpeko ex', 'Mega Excadrill ex', "Misty's Spirit", "Gladion's Showdown", 'Gwynn'],
+      M4: ['Mega Greninja ex', 'Mega Floette ex', 'Deoxys', 'Gourgeist ex', 'Cobalion ex', 'Mega Dragalge ex', "AZ's Relaxation", 'Emma'],
       M3: ['Mega Zygarde ex', 'Mega Starmie ex', 'Mega Clefable ex', 'Mega Skarmory ex', 'Meowth ex', 'Yveltal ex', 'Jacinthe', 'Lumiose City'],
-      M2a: ['Mega Dragonite ex', 'Mega Gengar ex', 'Mega Charizard X ex', 'Pikachu ex', 'Team Rocket\'s Mewtwo ex', 'Lillie\'s Clefairy ex', 'Reshiram ex', 'Zekrom ex'],
+      M2a: ['Mega Dragonite ex', 'Mega Gengar ex', 'Mega Charizard X ex', 'Pikachu ex', "Team Rocket's Mewtwo ex", "Lillie's Clefairy ex", 'Reshiram ex', 'Zekrom ex'],
       M1L: ['Mega Lucario ex', 'Mega Venusaur ex', 'Lillie', 'Mega Absol ex', 'Mega Camerupt ex', 'Mega Mawile ex', 'Riolu', 'Bulbasaur'],
-      M1S: ['Mega Gardevoir ex', 'Mega Latias ex', 'Acerola\'s Mischief', 'Wally', 'Mega Kangaskhan ex', 'Mega Manectric ex', 'Mega Abomasnow ex', 'Latios'],
+      M1S: ['Mega Gardevoir ex', 'Mega Latias ex', "Acerola's Mischief", 'Wally', 'Mega Kangaskhan ex', 'Mega Manectric ex', 'Mega Abomasnow ex', 'Latios'],
       M7: ['Mega Lucario Z ex', 'Mega Garchomp Z ex', 'Mega Absol Z ex', 'Mega Glimmora ex', 'Sceptile ex', 'Blastoise', 'Ninetales', 'Riolu']
     };
 
@@ -308,6 +397,7 @@
         case 'MUR': return { rawEur: 165.00, psa9Usd: 210, psa10Usd: 480 };
         case 'UR':  return { rawEur: 48.00,  psa9Usd: 70,  psa10Usd: 165 };
         case 'SAR': return { rawEur: 75.00,  psa9Usd: 105, psa10Usd: 245 };
+        case 'MA':  return { rawEur: 11.00,  psa9Usd: 22,  psa10Usd: 52 };
         case 'SR':  return { rawEur: 12.50,  psa9Usd: 24,  psa10Usd: 55 };
         case 'AR':  return { rawEur: 5.50,   psa9Usd: 15,  psa10Usd: 38 };
         case 'RR':  return { rawEur: 2.20,   psa9Usd: 12,  psa10Usd: 28 };
@@ -318,28 +408,33 @@
     }
 
     function buildSets() {
+      const SETS_WITH_SCANS = new Set(['M7', 'M2a']);
       MEGA_SETS.forEach(set => {
         const chasers = FEATURED_CHASERS[set.id] || ['Mega ex'];
         const cards = [];
         for (let i = 1; i <= set.totalCards; i++) {
-          const catalogEntry = set.id === 'M7' ? M7_CATALOG[i - 1] : null;
-          const isHigh = i > set.regularCount;
-          const name = catalogEntry
-            ? catalogEntry[0]
-            : (isHigh
+          let name, rarity, customPrices = null;
+
+          if (set.id === 'M7' && M7_CATALOG[i - 1]) {
+            name = M7_CATALOG[i - 1][0];
+            rarity = M7_CATALOG[i - 1][1];
+          } else if (set.id === 'M2a' && M2A_KNOWN[i]) {
+            name = M2A_KNOWN[i][0];
+            rarity = M2A_KNOWN[i][1];
+            customPrices = M2A_KNOWN[i][2] || null;
+          } else {
+            const isHigh = i > set.regularCount;
+            name = isHigh
               ? `${chasers[(i - set.regularCount - 1) % chasers.length]} (${set.code})`
-              : `${chasers[(i - 1) % chasers.length]} #${i}`);
-          const rarity = catalogEntry
-            ? catalogEntry[1]
-            : inferRarity(i, set.regularCount, set.totalCards, name);
-          const prices = basePricesForRarity(rarity);
+              : (set.id === 'M2a' ? `M2a #${i}` : `${chasers[(i - 1) % chasers.length]} #${i}`);
+            rarity = inferRarity(i, set.regularCount, set.totalCards, name);
+          }
+
+          const prices = customPrices || basePricesForRarity(rarity);
           const num = `${String(i).padStart(3, '0')}/${String(set.regularCount).padStart(3, '0')}`;
-          const scanUrl = set.id === 'M7'
-            ? `https://pokecardex-scans.b-cdn.net/sets_jp/M7/${i}.jpg?class=md`
-            : '';
-          const fallbackUrl = set.id === 'M7'
-            ? `https://pokecardex-scans.b-cdn.net/sets_jp/M7/${i}.jpg`
-            : '';
+          const hasScan = SETS_WITH_SCANS.has(set.id);
+          const scanUrl = hasScan ? `https://pokecardex-scans.b-cdn.net/sets_jp/${set.code}/${i}.jpg?class=md` : '';
+          const fallbackUrl = hasScan ? `https://pokecardex-scans.b-cdn.net/sets_jp/${set.code}/${i}.jpg` : '';
 
           cards.push({
             id: `${set.id}-${i}`,
@@ -365,7 +460,7 @@
 
     let state = {
       tab: 'home',
-      activeSetId: 'M7',
+      activeSetId: 'M2a',
       globalSearch: '',
       setSearch: '',
       ownershipFilter: 'all',
@@ -471,6 +566,7 @@
         case 'MUR': return 'bg-amber-400/20 text-amber-300 border-amber-400/40';
         case 'UR':  return 'bg-yellow-500/20 text-yellow-300 border-yellow-500/40';
         case 'SAR': return 'bg-fuchsia-500/20 text-fuchsia-300 border-fuchsia-500/40';
+        case 'MA':  return 'bg-rose-500/20 text-rose-300 border-rose-500/40';
         case 'SR':  return 'bg-sky-500/20 text-sky-300 border-sky-500/40';
         case 'AR':  return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
         case 'RR':  return 'bg-purple-500/20 text-purple-300 border-purple-500/40';
@@ -1171,6 +1267,7 @@
                 <option value="ALL" ${state.rarityFilter === 'ALL' ? 'selected' : ''}>All Rarities</option>
                 <option value="MUR" ${state.rarityFilter === 'MUR' ? 'selected' : ''}>MUR</option>
                 <option value="SAR" ${state.rarityFilter === 'SAR' ? 'selected' : ''}>SAR</option>
+                <option value="MA" ${state.rarityFilter === 'MA' ? 'selected' : ''}>MA</option>
                 <option value="UR" ${state.rarityFilter === 'UR' ? 'selected' : ''}>UR</option>
                 <option value="SR" ${state.rarityFilter === 'SR' ? 'selected' : ''}>SR</option>
                 <option value="AR" ${state.rarityFilter === 'AR' ? 'selected' : ''}>AR</option>
