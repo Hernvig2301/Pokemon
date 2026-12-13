@@ -7,15 +7,15 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@700;900&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            jp: ['Noto Sans JP', 'Inter', 'sans-serif']
+            sans: ['Inter', 'sans-serif'],
+            jp: ['"Noto Sans JP"', 'sans-serif']
           },
           colors: {
             mpBg: '#141416',
@@ -23,9 +23,9 @@
             mpElevated: '#28282D',
             mpBorder: '#2C2C32',
             mpGold: '#F5A623',
-            mpGoldDark: '#D98E10',
-            mpText: '#F4F4F6',
-            mpMuted: '#9A9AA3'
+            mpGoldDark: '#D98A0C',
+            mpText: '#F5F5F7',
+            mpMuted: '#98989F'
           }
         }
       }
@@ -34,36 +34,39 @@
   <style>
     body {
       background-color: #141416;
-      color: #F4F4F6;
-      font-family: 'Inter', system-ui, sans-serif;
-      -webkit-tap-highlight-color: transparent;
+      color: #F5F5F7;
     }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .card-aspect { aspect-ratio: 5 / 7; }
+    .card-aspect {
+      aspect-ratio: 5 / 7;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
   </style>
 </head>
-<body class="bg-mpBg text-mpText min-h-screen flex flex-col">
+<body class="bg-mpBg text-mpText min-h-screen pb-24 md:pb-10">
 
-  <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-40 bg-mpBg/90 backdrop-blur-xl border-b border-mpBorder">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
-      <!-- Brand Logo -->
-      <button onclick="navigateHome()" class="flex items-center gap-2.5 shrink-0 group">
-        <div class="w-9 h-9 rounded-xl bg-mpCard border border-mpBorder group-hover:border-mpGold flex items-center justify-center transition">
-          <svg class="w-5 h-5 text-mpGold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <circle cx="12" cy="12" r="9" />
-            <circle cx="12" cy="12" r="3" />
-            <path d="M3 12h6M15 12h6" />
-          </svg>
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-mpBg/90 backdrop-blur-md border-b border-mpBorder">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <button onclick="navigateHome()" class="flex items-center gap-2.5 shrink-0 text-left">
+        <div class="w-9 h-9 rounded-full bg-mpCard border border-mpGold/40 flex items-center justify-center text-mpGold font-black text-sm">
+          MP
         </div>
-        <div class="flex items-center gap-1.5">
-          <span class="font-extrabold text-base sm:text-lg tracking-tight text-white">Monprice</span>
-          <span class="px-1.5 py-0.5 rounded bg-mpGold/15 text-mpGold border border-mpGold/30 text-[10px] font-extrabold tracking-wider">JP MEGA</span>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-extrabold text-base sm:text-lg tracking-tight text-white">Monprice</span>
+            <span class="px-1.5 py-0.5 rounded bg-mpGold/15 text-mpGold border border-mpGold/30 text-[10px] font-extrabold">JP MEGA</span>
+          </div>
         </div>
       </button>
 
-      <!-- Desktop Navigation Links -->
+      <!-- Desktop Nav -->
       <nav class="hidden md:flex items-center gap-1 bg-mpCard p-1 rounded-full border border-mpBorder">
         <button id="nav-desktop-home" onclick="switchTab('home')" class="px-4 py-1.5 rounded-full text-xs font-bold bg-mpGold text-black transition">Home</button>
         <button id="nav-desktop-collection" onclick="switchTab('collection')" class="px-4 py-1.5 rounded-full text-xs font-semibold text-mpMuted hover:text-white transition">Collection</button>
@@ -71,85 +74,50 @@
         <button id="nav-desktop-tools" onclick="switchTab('tools')" class="px-4 py-1.5 rounded-full text-xs font-semibold text-mpMuted hover:text-white transition">Backup / Sync</button>
       </nav>
 
-      <!-- Global Search & Quick Sync -->
-      <div class="flex items-center gap-2 flex-1 max-w-xs sm:max-w-sm justify-end">
-        <div class="relative w-full">
-          <svg class="w-4 h-4 text-mpMuted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <circle cx="11" cy="11" r="8" />
-            <path d="M21 21l-4.35-4.35" />
-          </svg>
-          <input id="globalSearchInput" type="text" oninput="handleGlobalSearch(this.value)" placeholder="Search cards or sets..."
-            class="w-full bg-mpCard border border-mpBorder focus:border-mpGold rounded-full pl-9 pr-7 py-1.5 text-xs sm:text-sm text-white placeholder-mpMuted outline-none transition" />
-          <button id="clearGlobalSearchBtn" onclick="clearGlobalSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-mpMuted hover:text-white text-xs">✕</button>
+      <!-- Global Search + Sync -->
+      <div class="flex items-center gap-2 flex-1 max-w-md justify-end">
+        <div class="relative flex-1">
+          <input id="globalSearchInput" type="text" oninput="handleGlobalSearch(this.value)"
+            placeholder="Search cards or sets..."
+            class="w-full bg-mpCard border border-mpBorder focus:border-mpGold rounded-full pl-3.5 pr-8 py-1.5 text-xs sm:text-sm text-white placeholder-mpMuted outline-none transition" />
+          <button id="clearGlobalSearchBtn" onclick="clearGlobalSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-mpMuted hover:text-white">✕</button>
         </div>
-
-        <button onclick="syncAllSetsWithTCGdex()" title="Sync live raw EUR prices from TCGdex API"
-          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-mpGold hover:bg-mpGoldDark text-black font-bold text-xs shrink-0 transition">
-          <span>↻</span>
-          <span>Sync TCGdex</span>
+        <button onclick="syncAllSetsWithTCGdex()"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-mpCard hover:bg-mpElevated border border-mpBorder text-xs font-bold text-mpGold transition shrink-0">
+          <span>↻ Sync TCGdex</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Toast Status Banner -->
-  <div id="statusToast" class="hidden fixed bottom-20 md:bottom-6 right-4 z-50 max-w-sm bg-mpElevated border border-mpGold/50 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm">
-    <span class="w-2 h-2 rounded-full bg-mpGold shrink-0"></span>
+  <!-- Toast Banner -->
+  <div id="statusToast" class="hidden fixed top-20 right-4 z-50 max-w-sm bg-mpElevated border border-mpGold/50 text-white px-4 py-3 rounded-2xl shadow-2xl text-xs font-semibold">
     <span id="statusToastText"></span>
   </div>
 
-  <!-- Main Content Container -->
-  <main id="appMain" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 pt-4 pb-24 md:pb-12"></main>
+  <!-- Main Content -->
+  <main id="appMain" class="max-w-7xl mx-auto px-3 sm:px-6 pt-5"></main>
 
-  <!-- Mobile Bottom Navigation -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-mpBg/95 backdrop-blur-xl border-t border-mpBorder">
-    <div class="grid grid-cols-5 h-16 items-center px-1">
-      <button id="nav-mobile-home" onclick="switchTab('home')" class="flex flex-col items-center justify-center gap-1 text-mpGold">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
-        </svg>
-        <span class="text-[10px] font-bold">Home</span>
-      </button>
-      <button id="nav-mobile-collection" onclick="switchTab('collection')" class="flex flex-col items-center justify-center gap-1 text-mpMuted">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z" />
-        </svg>
-        <span class="text-[10px] font-semibold">Collection</span>
-      </button>
-      <button onclick="openQuickJumpModal()" class="flex flex-col items-center justify-center -mt-4">
-        <div class="w-12 h-12 rounded-2xl bg-mpGold text-black shadow-lg shadow-mpGold/20 flex items-center justify-center font-black text-lg">
-          M
-        </div>
-        <span class="text-[10px] font-bold text-mpGold mt-0.5">Sets</span>
-      </button>
-      <button id="nav-mobile-portfolio" onclick="switchTab('portfolio')" class="flex flex-col items-center justify-center gap-1 text-mpMuted">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path d="M3 3v18h18" />
-          <path d="M18 9l-5 5-2-2-4 4" />
-        </svg>
-        <span class="text-[10px] font-semibold">Portfolio</span>
-      </button>
-      <button id="nav-mobile-tools" onclick="switchTab('tools')" class="flex flex-col items-center justify-center gap-1 text-mpMuted">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path d="M12 3v12m0 0l-4-4m4 4l4-4" />
-          <path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
-        </svg>
-        <span class="text-[10px] font-semibold">Backup</span>
-      </button>
-    </div>
+  <!-- Mobile Bottom Bar -->
+  <nav class="md:hidden fixed bottom-3 left-3 right-3 z-30 bg-mpCard/95 backdrop-blur-md border border-mpBorder rounded-full px-4 py-2 flex items-center justify-around shadow-2xl">
+    <button id="nav-mobile-home" onclick="switchTab('home')" class="p-2.5 rounded-full text-mpGold transition" title="Home">🏠</button>
+    <button id="nav-mobile-collection" onclick="switchTab('collection')" class="p-2.5 rounded-full text-mpMuted transition" title="Collection">🔖</button>
+    <button onclick="openQuickJumpModal()" class="p-2.5 rounded-full bg-mpGold text-black font-bold transition" title="Jump to Set">⚡</button>
+    <button id="nav-mobile-portfolio" onclick="switchTab('portfolio')" class="p-2.5 rounded-full text-mpMuted transition" title="Portfolio">📊</button>
+    <button id="nav-mobile-tools" onclick="switchTab('tools')" class="p-2.5 rounded-full text-mpMuted transition" title="Backup & Sync">⚙️</button>
   </nav>
 
   <!-- Card Detail Modal -->
-  <div id="cardModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto" onclick="if(event.target===this) closeCardModal()">
-    <div id="cardModalContent" class="bg-mpElevated border border-mpBorder rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl"></div>
+  <div id="cardModal" onclick="if(event.target===this) closeCardModal()" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div id="cardModalContent" class="w-full max-w-3xl bg-mpBg border border-mpBorder rounded-3xl shadow-2xl my-auto"></div>
   </div>
 
-  <!-- Quick Set Switcher Modal (Mobile Center Button) -->
-  <div id="quickJumpModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-3" onclick="if(event.target===this) closeQuickJumpModal()">
-    <div class="bg-mpElevated border border-mpBorder rounded-3xl max-w-md w-full p-5 space-y-3 max-h-[85vh] overflow-y-auto">
+  <!-- Quick Jump Set Modal -->
+  <div id="quickJumpModal" onclick="if(event.target===this) closeQuickJumpModal()" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-mpBg border border-mpBorder rounded-3xl p-5 space-y-3 max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-base text-white">Jump to Japanese Mega Set</h3>
-        <button onclick="closeQuickJumpModal()" class="text-mpMuted hover:text-white text-sm px-2 py-1">✕</button>
+        <h3 class="text-base font-extrabold text-white">Jump to Japanese Mega Set</h3>
+        <button onclick="closeQuickJumpModal()" class="w-8 h-8 rounded-full bg-mpCard text-mpMuted hover:text-white">✕</button>
       </div>
       <div id="quickJumpList" class="space-y-2"></div>
     </div>
@@ -157,1072 +125,8 @@
 
   <script>
     // =========================================================================
-    // 1. EMBEDDED POKELLECTOR & POKECARDEX CARD DATA (ALL 9 JP MEGA SETS)
+    // 1. JAPANESE MEGA EVOLUTION SETS (9 SETS)
     // =========================================================================
-    const RAW_CARD_DATA = {
-      M5: [
-        "001 | https://den-cards.pokellector.com/433/Tropius.M5.1.61462.thumb.png",
-        "002 | https://den-cards.pokellector.com/433/Charjabug.M5.2.61463.thumb.png",
-        "003 | https://den-cards.pokellector.com/433/Fomantis.M5.3.61464.thumb.png",
-        "004 | https://den-cards.pokellector.com/433/Lurantis-ex.M5.4.61465.thumb.png",
-        "005 | https://den-cards.pokellector.com/433/Tadbulb.M5.5.61466.thumb.png",
-        "006 | https://den-cards.pokellector.com/433/Sinistcha-ex.M5.6.61467.thumb.png",
-        "007 | https://den-cards.pokellector.com/433/Heatran.M5.7.61468.thumb.png",
-        "008 | https://den-cards.pokellector.com/433/Sizzlipede.M5.8.61469.thumb.png",
-        "009 | https://den-cards.pokellector.com/433/Centiskorch.M5.9.61470.thumb.png",
-        "010 | https://den-cards.pokellector.com/433/Charcadet.M5.10.61471.thumb.png",
-        "011 | https://den-cards.pokellector.com/433/Armarouge.M5.11.61472.thumb.png",
-        "012 | https://den-cards.pokellector.com/433/Goldeen.M5.12.61473.thumb.png",
-        "013 | https://den-cards.pokellector.com/433/Seaking.M5.13.61474.thumb.png",
-        "014 | https://den-cards.pokellector.com/433/Spheal.M5.14.61475.thumb.png",
-        "015 | https://den-cards.pokellector.com/433/Sealeo.M5.15.61476.thumb.png",
-        "016 | https://den-cards.pokellector.com/433/Walrein.M5.16.61477.thumb.png",
-        "017 | https://den-cards.pokellector.com/433/Finneon.M5.17.61478.thumb.png",
-        "018 | https://den-cards.pokellector.com/433/Lumineon.M5.18.61479.thumb.png",
-        "019 | https://den-cards.pokellector.com/433/Clobbopus.M5.19.61480.thumb.png",
-        "020 | https://den-cards.pokellector.com/433/Grapploct.M5.20.61481.thumb.png",
-        "021 | https://den-cards.pokellector.com/433/Zeraora.M5.21.61482.thumb.png",
-        "022 | https://den-cards.pokellector.com/433/Bellibolt.M5.22.61483.thumb.png",
-        "023 | https://den-cards.pokellector.com/433/Chinchou.M5.23.61484.thumb.png",
-        "024 | https://den-cards.pokellector.com/433/Lanturn.M5.24.61485.thumb.png",
-        "025 | https://den-cards.pokellector.com/433/Spinarak.M5.25.61486.thumb.png",
-        "026 | https://den-cards.pokellector.com/433/Ariados.M5.26.61487.thumb.png",
-        "027 | https://den-cards.pokellector.com/433/Chandelure.M5.27.61488.thumb.png",
-        "028 | https://den-cards.pokellector.com/433/Pumpkaboo.M5.28.61489.thumb.png",
-        "029 | https://den-cards.pokellector.com/433/Gourgeist.M5.29.61490.thumb.png",
-        "030 | https://den-cards.pokellector.com/433/Sandygast.M5.30.61491.thumb.png",
-        "031 | https://den-cards.pokellector.com/433/Palossand.M5.31.61492.thumb.png",
-        "032 | https://den-cards.pokellector.com/433/Poltchageist.M5.32.61493.thumb.png",
-        "033 | https://den-cards.pokellector.com/433/Sinistcha.M5.33.61494.thumb.png",
-        "034 | https://den-cards.pokellector.com/433/Geodude.M5.34.61495.thumb.png",
-        "035 | https://den-cards.pokellector.com/433/Graveler.M5.35.61496.thumb.png",
-        "036 | https://den-cards.pokellector.com/433/Golem.M5.36.61497.thumb.png",
-        "037 | https://den-cards.pokellector.com/433/Gligar.M5.37.61498.thumb.png",
-        "038 | https://den-cards.pokellector.com/433/Gliscor.M5.38.61499.thumb.png",
-        "039 | https://den-cards.pokellector.com/433/Silicobra.M5.39.61500.thumb.png",
-        "040 | https://den-cards.pokellector.com/433/Sandaconda.M5.40.61501.thumb.png",
-        "041 | https://den-cards.pokellector.com/433/Umbreon.M5.41.61502.thumb.png",
-        "042 | https://den-cards.pokellector.com/433/Sableye.M5.42.61503.thumb.png",
-        "043 | https://den-cards.pokellector.com/433/Shuppet.M5.43.61504.thumb.png",
-        "044 | https://den-cards.pokellector.com/433/Banette.M5.44.61505.thumb.png",
-        "045 | https://den-cards.pokellector.com/433/Stunky.M5.45.61506.thumb.png",
-        "046 | https://den-cards.pokellector.com/433/Skuntank.M5.46.61507.thumb.png",
-        "047 | https://den-cards.pokellector.com/433/Darkrai.M5.47.61508.thumb.png",
-        "048 | https://den-cards.pokellector.com/433/Mega-Darkrai-ex.M5.48.61509.thumb.png",
-        "049 | https://den-cards.pokellector.com/433/Skrelp.M5.49.61510.thumb.png",
-        "050 | https://den-cards.pokellector.com/433/Mega-Dragalge-ex.M5.50.61511.thumb.png",
-        "051 | https://den-cards.pokellector.com/433/Marek.M5.51.61512.thumb.png",
-        "052 | https://den-cards.pokellector.com/433/Galarian-Meowth.M5.52.61513.thumb.png",
-        "053 | https://den-cards.pokellector.com/433/Galarian-Perrserker.M5.53.61514.thumb.png",
-        "054 | https://den-cards.pokellector.com/433/Cufant.M5.54.61515.thumb.png",
-        "055 | https://den-cards.pokellector.com/433/Copperajah.M5.55.61516.thumb.png",
-        "056 | https://den-cards.pokellector.com/433/Gimmighoul.M5.56.61517.thumb.png",
-        "057 | https://den-cards.pokellector.com/433/Gholdengo.M5.57.61518.thumb.png",
-        "058 | https://den-cards.pokellector.com/433/Nidoran.M5.58.61519.thumb.png",
-        "059 | https://den-cards.pokellector.com/433/Nidorino.M5.59.61520.thumb.png",
-        "060 | https://den-cards.pokellector.com/433/Nidoking.M5.60.61521.thumb.png",
-        "061 | https://den-cards.pokellector.com/433/Cleffa.M5.61.61522.thumb.png",
-        "062 | https://den-cards.pokellector.com/433/Audino.M5.62.61523.thumb.png",
-        "063 | https://den-cards.pokellector.com/433/Mega-Audino-ex.M5.63.61524.thumb.png",
-        "064 | https://den-cards.pokellector.com/433/Fletchling.M5.64.61525.thumb.png",
-        "065 | https://den-cards.pokellector.com/433/Litleo.M5.65.61526.thumb.png",
-        "066 | https://den-cards.pokellector.com/433/Skwovet.M5.66.61527.thumb.png",
-        "067 | https://den-cards.pokellector.com/433/Greedent.M5.67.61528.thumb.png",
-        "068 | https://den-cards.pokellector.com/433/Heavy-Baton.M5.68.61529.thumb.png",
-        "069 | https://den-cards.pokellector.com/433/Earthen-Vessel.M5.69.61530.thumb.png",
-        "070 | https://den-cards.pokellector.com/433/Rescue-Board.M5.70.61531.thumb.png",
-        "071 | https://den-cards.pokellector.com/433/Dusk-Ball.M5.71.61532.thumb.png",
-        "072 | https://den-cards.pokellector.com/433/Mistys-Gyarados.M5.72.61533.thumb.png",
-        "073 | https://den-cards.pokellector.com/433/Gladions-Umbreon.M5.73.61534.thumb.png",
-        "074 | https://den-cards.pokellector.com/433/Dark-Orb.M5.74.61535.thumb.png",
-        "075 | https://den-cards.pokellector.com/433/Dark-Patch.M5.75.61536.thumb.png",
-        "076 | https://den-cards.pokellector.com/433/Tera-Orb.M5.76.61537.thumb.png",
-        "077 | https://den-cards.pokellector.com/433/Spiky-Cape.M5.77.61538.thumb.png",
-        "078 | https://den-cards.pokellector.com/433/Grimsleys-Plan.M5.78.61539.thumb.png",
-        "079 | https://den-cards.pokellector.com/433/Night-Academy.M5.79.61540.thumb.png",
-        "080 | https://den-cards.pokellector.com/433/Shadow-Cave.M5.80.61541.thumb.png",
-        "081 | https://den-cards.pokellector.com/433/Full-Moon-Island.M5.81.61542.thumb.png",
-        "082 | https://den-cards.pokellector.com/433/Tropius.M5.82.61543.thumb.png",
-        "083 | https://den-cards.pokellector.com/433/Fomantis.M5.83.61544.thumb.png",
-        "084 | https://den-cards.pokellector.com/433/Charcadet.M5.84.61545.thumb.png",
-        "085 | https://den-cards.pokellector.com/433/Spheal.M5.85.61546.thumb.png",
-        "086 | https://den-cards.pokellector.com/433/Zeraora.M5.86.61547.thumb.png",
-        "087 | https://den-cards.pokellector.com/433/Chandelure.M5.87.61548.thumb.png",
-        "088 | https://den-cards.pokellector.com/433/Sinistcha.M5.88.61549.thumb.png",
-        "089 | https://den-cards.pokellector.com/433/Gliscor.M5.89.61550.thumb.png",
-        "090 | https://den-cards.pokellector.com/433/Umbreon.M5.90.61551.thumb.png",
-        "091 | https://den-cards.pokellector.com/433/Sableye.M5.91.61552.thumb.png",
-        "092 | https://den-cards.pokellector.com/433/Banette.M5.92.61553.thumb.png",
-        "093 | https://den-cards.pokellector.com/433/Darkrai.M5.93.61554.thumb.png",
-        "094 | https://den-cards.pokellector.com/433/Nidoking.M5.94.61555.thumb.png",
-        "095 | https://den-cards.pokellector.com/433/Cleffa.M5.95.61556.thumb.png",
-        "096 | https://den-cards.pokellector.com/433/Lurantis-ex.M5.96.61557.thumb.png",
-        "097 | https://den-cards.pokellector.com/433/Sinistcha-ex.M5.97.61558.thumb.png",
-        "098 | https://den-cards.pokellector.com/433/Mega-Darkrai-ex.M5.98.61559.thumb.png",
-        "099 | https://den-cards.pokellector.com/433/Mega-Dragalge-ex.M5.99.61560.thumb.png",
-        "100 | https://den-cards.pokellector.com/433/Mega-Audino-ex.M5.100.61561.thumb.png",
-        "101 | https://den-cards.pokellector.com/433/Mistys-Gyarados.M5.101.61562.thumb.png",
-        "102 | https://den-cards.pokellector.com/433/Gladions-Umbreon.M5.102.61563.thumb.png",
-        "103 | https://den-cards.pokellector.com/433/Dark-Patch.M5.103.61564.thumb.png",
-        "104 | https://den-cards.pokellector.com/433/Tera-Orb.M5.104.61565.thumb.png",
-        "105 | https://den-cards.pokellector.com/433/Spiky-Cape.M5.105.61566.thumb.png",
-        "106 | https://den-cards.pokellector.com/433/Grimsleys-Plan.M5.106.61567.thumb.png",
-        "107 | https://den-cards.pokellector.com/433/Night-Academy.M5.107.61568.thumb.png",
-        "108 | https://den-cards.pokellector.com/433/Shadow-Cave.M5.108.61569.thumb.png",
-        "109 | https://den-cards.pokellector.com/433/Full-Moon-Island.M5.109.61570.thumb.png",
-        "110 | https://den-cards.pokellector.com/433/Sinistcha-ex.M5.110.61571.thumb.png",
-        "111 | https://den-cards.pokellector.com/433/Mega-Darkrai-ex.M5.111.61572.thumb.png",
-        "112 | https://den-cards.pokellector.com/433/Mega-Dragalge-ex.M5.112.61573.thumb.png",
-        "113 | https://den-cards.pokellector.com/433/Mega-Audino-ex.M5.113.61574.thumb.png",
-        "114 | https://den-cards.pokellector.com/433/Mistys-Gyarados.M5.114.61575.thumb.png",
-        "115 | https://den-cards.pokellector.com/433/Gladions-Umbreon.M5.115.61576.thumb.png",
-        "116 | https://den-cards.pokellector.com/433/Grimsleys-Plan.M5.116.61577.thumb.png",
-        "117 | https://den-cards.pokellector.com/433/Mega-Darkrai-ex.M5.117.61578.thumb.png",
-        "118 | https://den-cards.pokellector.com/433/Mega-Darkrai-ex.M5.118.61579.thumb.png"
-      ],
-      M6: [
-        "001 | https://den-cards.pokellector.com/437/Heracross.M6.1.61929.thumb.png",
-        "002 | https://den-cards.pokellector.com/437/Surskit.M6.2.61930.thumb.png",
-        "003 | https://den-cards.pokellector.com/437/Masquerain.M6.3.61931.thumb.png",
-        "004 | https://den-cards.pokellector.com/437/Cacnea.M6.4.61932.thumb.png",
-        "005 | https://den-cards.pokellector.com/437/Cacturne.M6.5.61933.thumb.png",
-        "006 | https://den-cards.pokellector.com/437/Combee.M6.6.61934.thumb.png",
-        "007 | https://den-cards.pokellector.com/437/Vespiquen.M6.7.61935.thumb.png",
-        "008 | https://den-cards.pokellector.com/437/Wimpod.M6.8.61936.thumb.png",
-        "009 | https://den-cards.pokellector.com/437/Mega-Golisopod.M6.9.61937.thumb.png",
-        "010 | https://den-cards.pokellector.com/437/Growlithe.M6.10.61938.thumb.png",
-        "011 | https://den-cards.pokellector.com/437/Arcanine.M6.11.61939.thumb.png",
-        "012 | https://den-cards.pokellector.com/437/Magmar.M6.12.61940.thumb.png",
-        "013 | https://den-cards.pokellector.com/437/Magmortar.M6.13.61941.thumb.png",
-        "014 | https://den-cards.pokellector.com/437/Torkoal.M6.14.61942.thumb.png",
-        "015 | https://den-cards.pokellector.com/437/Heat-Rotom.M6.15.61943.thumb.png",
-        "016 | https://den-cards.pokellector.com/437/Heatmor.M6.16.61944.thumb.png",
-        "017 | https://den-cards.pokellector.com/437/Mantine.M6.17.61945.thumb.png",
-        "018 | https://den-cards.pokellector.com/437/Kyogre.M6.18.61946.thumb.png",
-        "019 | https://den-cards.pokellector.com/437/Frillish.M6.19.61947.thumb.png",
-        "020 | https://den-cards.pokellector.com/437/Jellicent.M6.20.61948.thumb.png",
-        "021 | https://den-cards.pokellector.com/437/Wishiwashi.M6.21.61949.thumb.png",
-        "022 | https://den-cards.pokellector.com/437/Electabuzz.M6.22.61950.thumb.png",
-        "023 | https://den-cards.pokellector.com/437/Electivire.M6.23.61951.thumb.png",
-        "024 | https://den-cards.pokellector.com/437/Raikou.M6.24.61952.thumb.png",
-        "025 | https://den-cards.pokellector.com/437/Thundurus.M6.25.61953.thumb.png",
-        "026 | https://den-cards.pokellector.com/437/Pincurchin.M6.26.61954.thumb.png",
-        "027 | https://den-cards.pokellector.com/437/Wattrel.M6.27.61955.thumb.png",
-        "028 | https://den-cards.pokellector.com/437/Kilowattrel.M6.28.61956.thumb.png",
-        "029 | https://den-cards.pokellector.com/437/Drowzee.M6.29.61957.thumb.png",
-        "030 | https://den-cards.pokellector.com/437/Hypno.M6.30.61958.thumb.png",
-        "031 | https://den-cards.pokellector.com/437/Giratina.M6.31.61959.thumb.png",
-        "032 | https://den-cards.pokellector.com/437/Golett.M6.32.61960.thumb.png",
-        "033 | https://den-cards.pokellector.com/437/Mega-Golurk.M6.33.61961.thumb.png",
-        "034 | https://den-cards.pokellector.com/437/Enamorus.M6.34.61962.thumb.png",
-        "035 | https://den-cards.pokellector.com/437/Sandshrew.M6.35.61963.thumb.png",
-        "036 | https://den-cards.pokellector.com/437/Sandslash.M6.36.61964.thumb.png",
-        "037 | https://den-cards.pokellector.com/437/Onix.M6.37.61965.thumb.png",
-        "038 | https://den-cards.pokellector.com/437/Steelix.M6.38.61966.thumb.png",
-        "039 | https://den-cards.pokellector.com/437/Groudon.M6.39.61967.thumb.png",
-        "040 | https://den-cards.pokellector.com/437/Landorus.M6.40.61968.thumb.png",
-        "041 | https://den-cards.pokellector.com/437/Nidoran.M6.41.61969.thumb.png",
-        "042 | https://den-cards.pokellector.com/437/Nidorina.M6.42.61970.thumb.png",
-        "043 | https://den-cards.pokellector.com/437/Nidoqueen.M6.43.61971.thumb.png",
-        "044 | https://den-cards.pokellector.com/437/Spinarak.M6.44.61972.thumb.png",
-        "045 | https://den-cards.pokellector.com/437/Ariados.M6.45.61973.thumb.png",
-        "046 | https://den-cards.pokellector.com/437/Sableye.M6.46.61974.thumb.png",
-        "047 | https://den-cards.pokellector.com/437/Inkay.M6.47.61975.thumb.png",
-        "048 | https://den-cards.pokellector.com/437/Mega-Malamar.M6.48.61976.thumb.png",
-        "049 | https://den-cards.pokellector.com/437/Druddigon.M6.49.61977.thumb.png",
-        "050 | https://den-cards.pokellector.com/437/Jangmo-o.M6.50.61978.thumb.png",
-        "051 | https://den-cards.pokellector.com/437/Hakamo-o.M6.51.61979.thumb.png",
-        "052 | https://den-cards.pokellector.com/437/Kommo-o.M6.52.61980.thumb.png",
-        "053 | https://den-cards.pokellector.com/437/Cyclizar.M6.53.61981.thumb.png",
-        "054 | https://den-cards.pokellector.com/437/Azurill.M6.54.61982.thumb.png",
-        "055 | https://den-cards.pokellector.com/437/Swablu.M6.55.61983.thumb.png",
-        "056 | https://den-cards.pokellector.com/437/Altaria.M6.56.61984.thumb.png",
-        "057 | https://den-cards.pokellector.com/437/Kecleon.M6.57.61985.thumb.png",
-        "058 | https://den-cards.pokellector.com/437/Mega-Rayquaza.M6.58.61986.thumb.png",
-        "059 | https://den-cards.pokellector.com/437/Tornadus.M6.59.61987.thumb.png",
-        "060 | https://den-cards.pokellector.com/437/Fletchling.M6.60.61988.thumb.png",
-        "061 | https://den-cards.pokellector.com/437/Fletchinder.M6.61.61989.thumb.png",
-        "062 | https://den-cards.pokellector.com/437/Talonflame.M6.62.61990.thumb.png",
-        "063 | https://den-cards.pokellector.com/437/Delicious-Onigiri.M6.63.61991.thumb.png",
-        "064 | https://den-cards.pokellector.com/437/Adventuring-Lantern.M6.64.61992.thumb.png",
-        "065 | https://den-cards.pokellector.com/437/Custom-Vest.M6.65.61993.thumb.png",
-        "066 | https://den-cards.pokellector.com/437/Mega-Rayquaza-Cap.M6.66.61994.thumb.png",
-        "067 | https://den-cards.pokellector.com/437/Emcees-Hype.M6.67.61995.thumb.png",
-        "068 | https://den-cards.pokellector.com/437/Aarune.M6.68.61996.thumb.png",
-        "069 | https://den-cards.pokellector.com/437/Zinnias-Trust.M6.69.61997.thumb.png",
-        "070 | https://den-cards.pokellector.com/437/Tate-ampamp-Lizas-Training.M6.70.61998.thumb.png",
-        "071 | https://den-cards.pokellector.com/437/Legendary-Marine-Trench.M6.71.61999.thumb.png",
-        "072 | https://den-cards.pokellector.com/437/Legendary-Marine-Trench.M6.72.62000.thumb.png",
-        "073 | https://den-cards.pokellector.com/437/Legendary-Summit.M6.73.62001.thumb.png",
-        "074 | https://den-cards.pokellector.com/437/Legendary-Summit.M6.74.62002.thumb.png",
-        "075 | https://den-cards.pokellector.com/437/Legendary-Lava-Tube.M6.75.62003.thumb.png",
-        "076 | https://den-cards.pokellector.com/437/Legendary-Lava-Tube.M6.76.62004.thumb.png",
-        "077 | https://den-cards.pokellector.com/437/Masquerain.M6.77.62005.thumb.png",
-        "078 | https://den-cards.pokellector.com/437/Growlithe.M6.78.62006.thumb.png",
-        "079 | https://den-cards.pokellector.com/437/Magmortar.M6.79.62007.thumb.png",
-        "080 | https://den-cards.pokellector.com/437/Kyogre.M6.80.62008.thumb.png",
-        "081 | https://den-cards.pokellector.com/437/Electivire.M6.81.62009.thumb.png",
-        "082 | https://den-cards.pokellector.com/437/Pincurchin.M6.82.62010.thumb.png",
-        "083 | https://den-cards.pokellector.com/437/Enamorus.M6.83.62011.thumb.png",
-        "084 | https://den-cards.pokellector.com/437/Groudon.M6.84.62012.thumb.png",
-        "085 | https://den-cards.pokellector.com/437/Inkay.M6.85.62013.thumb.png",
-        "086 | https://den-cards.pokellector.com/437/Azurill.M6.86.62014.thumb.png",
-        "087 | https://den-cards.pokellector.com/437/Altaria.M6.87.62015.thumb.png",
-        "088 | https://den-cards.pokellector.com/437/Kecleon.M6.88.62016.thumb.png",
-        "089 | https://den-cards.pokellector.com/437/Mega-Golisopod.M6.89.62017.thumb.png",
-        "090 | https://den-cards.pokellector.com/437/Heat-Rotom.M6.90.62018.thumb.png",
-        "091 | https://den-cards.pokellector.com/437/Wishiwashi.M6.91.62019.thumb.png",
-        "092 | https://den-cards.pokellector.com/437/Raikou.M6.92.62020.thumb.png",
-        "093 | https://den-cards.pokellector.com/437/Mega-Golurk.M6.93.62021.thumb.png",
-        "094 | https://den-cards.pokellector.com/437/Mega-Malamar.M6.94.62022.thumb.png",
-        "095 | https://den-cards.pokellector.com/437/Mega-Rayquaza.M6.95.62023.thumb.png",
-        "096 | https://den-cards.pokellector.com/437/Talonflame.M6.96.62024.thumb.png",
-        "097 | https://den-cards.pokellector.com/437/Adventuring-Lantern.M6.97.62025.thumb.png",
-        "098 | https://den-cards.pokellector.com/437/Pokemon-Catcher.M6.98.62026.thumb.png",
-        "099 | https://den-cards.pokellector.com/437/Custom-Vest.M6.99.62027.thumb.png",
-        "100 | https://den-cards.pokellector.com/437/Emcees-Hype.M6.100.62028.thumb.png",
-        "101 | https://den-cards.pokellector.com/437/Aarune.M6.101.62029.thumb.png",
-        "102 | https://den-cards.pokellector.com/437/Zinnias-Trust.M6.102.62030.thumb.png",
-        "103 | https://den-cards.pokellector.com/437/Tate-Lizas-Training.M6.103.62031.thumb.png",
-        "104 | https://den-cards.pokellector.com/437/Growing-Energy.M6.104.62032.thumb.png",
-        "105 | https://den-cards.pokellector.com/437/Nitro-Energy.M6.105.62033.thumb.png",
-        "106 | https://den-cards.pokellector.com/437/Bubbly-Energy.M6.106.62034.thumb.png",
-        "107 | https://den-cards.pokellector.com/437/Mega-Golisopod.M6.107.62035.thumb.png",
-        "108 | https://den-cards.pokellector.com/437/Raikou.M6.108.62036.thumb.png",
-        "109 | https://den-cards.pokellector.com/437/Mega-Golurk.M6.109.62037.thumb.png",
-        "110 | https://den-cards.pokellector.com/437/Mega-Rayquaza.M6.110.62038.thumb.png",
-        "111 | https://den-cards.pokellector.com/437/Aarune.M6.111.62039.thumb.png",
-        "112 | https://den-cards.pokellector.com/437/Zinnias-Trust.M6.112.62040.thumb.png",
-        "113 | https://den-cards.pokellector.com/437/Mega-Rayquaza.M6.113.62041.thumb.png"
-      ],
-      M4: [
-        "001 | https://den-cards.pokellector.com/430/Weedle.M4.1.60948.thumb.png",
-        "002 | https://den-cards.pokellector.com/430/Kakuna.M4.2.60949.thumb.png",
-        "003 | https://den-cards.pokellector.com/430/Beedrill-ex.M4.3.60950.thumb.png",
-        "004 | https://den-cards.pokellector.com/430/Carnivine.M4.4.60954.thumb.png",
-        "005 | https://den-cards.pokellector.com/430/Chespin.M4.5.60922.thumb.png",
-        "006 | https://den-cards.pokellector.com/430/Quilladin.M4.6.60923.thumb.png",
-        "007 | https://den-cards.pokellector.com/430/Chesnaught.M4.7.60924.thumb.png",
-        "008 | https://den-cards.pokellector.com/430/Vulpix.M4.8.60955.thumb.png",
-        "009 | https://den-cards.pokellector.com/430/Ninetales.M4.9.60956.thumb.png",
-        "010 | https://den-cards.pokellector.com/430/Ho-Oh.M4.10.60957.thumb.png",
-        "011 | https://den-cards.pokellector.com/430/Fennekin.M4.11.60919.thumb.png",
-        "012 | https://den-cards.pokellector.com/430/Braixen.M4.12.60920.thumb.png",
-        "013 | https://den-cards.pokellector.com/430/Delphox.M4.13.60921.thumb.png",
-        "014 | https://den-cards.pokellector.com/430/Litleo.M4.14.60958.thumb.png",
-        "015 | https://den-cards.pokellector.com/430/Mega-Pyroar-ex.M4.15.60959.thumb.png",
-        "016 | https://den-cards.pokellector.com/430/Remoraid.M4.16.60960.thumb.png",
-        "017 | https://den-cards.pokellector.com/430/Octillery.M4.17.60961.thumb.png",
-        "018 | https://den-cards.pokellector.com/430/Delibird.M4.18.60962.thumb.png",
-        "019 | https://den-cards.pokellector.com/430/Keldeo.M4.19.60963.thumb.png",
-        "020 | https://den-cards.pokellector.com/430/Froakie.M4.20.60929.thumb.png",
-        "021 | https://den-cards.pokellector.com/430/Frogadier.M4.21.60930.thumb.png",
-        "022 | https://den-cards.pokellector.com/430/Mega-Greninja-ex.M4.22.60928.thumb.png",
-        "023 | https://den-cards.pokellector.com/430/Bergmite.M4.23.60964.thumb.png",
-        "024 | https://den-cards.pokellector.com/430/Avalugg.M4.24.60965.thumb.png",
-        "025 | https://den-cards.pokellector.com/430/Wimpod.M4.25.60966.thumb.png",
-        "026 | https://den-cards.pokellector.com/430/Golisopod.M4.26.60967.thumb.png",
-        "027 | https://den-cards.pokellector.com/430/Mareep.M4.27.60968.thumb.png",
-        "028 | https://den-cards.pokellector.com/430/Flaaffy.M4.28.60969.thumb.png",
-        "029 | https://den-cards.pokellector.com/430/Ampharos.M4.29.60970.thumb.png",
-        "030 | https://den-cards.pokellector.com/430/Emolga.M4.30.60971.thumb.png",
-        "031 | https://den-cards.pokellector.com/430/Deoxys.M4.31.60944.thumb.png",
-        "032 | https://den-cards.pokellector.com/430/Deoxys.M4.32.60945.thumb.png",
-        "033 | https://den-cards.pokellector.com/430/Deoxys.M4.33.60946.thumb.png",
-        "034 | https://den-cards.pokellector.com/430/Deoxys.M4.34.60947.thumb.png",
-        "035 | https://den-cards.pokellector.com/430/Mega-Floette-ex.M4.35.60926.thumb.png",
-        "036 | https://den-cards.pokellector.com/430/Espurr.M4.36.60972.thumb.png",
-        "037 | https://den-cards.pokellector.com/430/Meowstic.M4.37.60973.thumb.png",
-        "038 | https://den-cards.pokellector.com/430/Phantump.M4.38.60917.thumb.png",
-        "039 | https://den-cards.pokellector.com/430/Trevenant.M4.39.60918.thumb.png",
-        "040 | https://den-cards.pokellector.com/430/Pumpkaboo.M4.40.60974.thumb.png",
-        "041 | https://den-cards.pokellector.com/430/Gourgeist-ex.M4.41.60916.thumb.png",
-        "042 | https://den-cards.pokellector.com/430/Xerneas.M4.42.60927.thumb.png",
-        "043 | https://den-cards.pokellector.com/430/Sudowoodo.M4.43.60937.thumb.png",
-        "044 | https://den-cards.pokellector.com/430/Phanpy.M4.44.60975.thumb.png",
-        "045 | https://den-cards.pokellector.com/430/Donphan.M4.45.60976.thumb.png",
-        "046 | https://den-cards.pokellector.com/430/Baltoy.M4.46.60977.thumb.png",
-        "047 | https://den-cards.pokellector.com/430/Claydol.M4.47.60978.thumb.png",
-        "048 | https://den-cards.pokellector.com/430/Zubat.M4.48.60939.thumb.png",
-        "049 | https://den-cards.pokellector.com/430/Golbat.M4.49.60940.thumb.png",
-        "050 | https://den-cards.pokellector.com/430/Crobat.M4.50.60941.thumb.png",
-        "051 | https://den-cards.pokellector.com/430/Qwilfish.M4.51.60979.thumb.png",
-        "052 | https://den-cards.pokellector.com/430/Stunky.M4.52.60980.thumb.png",
-        "053 | https://den-cards.pokellector.com/430/Skuntank.M4.53.60981.thumb.png",
-        "054 | https://den-cards.pokellector.com/430/Trubbish.M4.54.60982.thumb.png",
-        "055 | https://den-cards.pokellector.com/430/Garbodor.M4.55.60983.thumb.png",
-        "056 | https://den-cards.pokellector.com/430/Skrelp.M4.56.60984.thumb.png",
-        "057 | https://den-cards.pokellector.com/430/Beldum.M4.57.60985.thumb.png",
-        "058 | https://den-cards.pokellector.com/430/Metang.M4.58.60986.thumb.png",
-        "059 | https://den-cards.pokellector.com/430/Metagross.M4.59.60987.thumb.png",
-        "060 | https://den-cards.pokellector.com/430/Ferroseed.M4.60.60988.thumb.png",
-        "061 | https://den-cards.pokellector.com/430/Ferrothorn.M4.61.60989.thumb.png",
-        "062 | https://den-cards.pokellector.com/430/Cobalion-ex.M4.62.60915.thumb.png",
-        "063 | https://den-cards.pokellector.com/430/Mega-Dragalge-ex.M4.63.60990.thumb.png",
-        "064 | https://den-cards.pokellector.com/430/Goomy.M4.64.60991.thumb.png",
-        "065 | https://den-cards.pokellector.com/430/Sliggoo.M4.65.60992.thumb.png",
-        "066 | https://den-cards.pokellector.com/430/Goodra.M4.66.60993.thumb.png",
-        "067 | https://den-cards.pokellector.com/430/Tauros.M4.67.60994.thumb.png",
-        "068 | https://den-cards.pokellector.com/430/Patrat.M4.68.60995.thumb.png",
-        "069 | https://den-cards.pokellector.com/430/Watchog.M4.69.60996.thumb.png",
-        "070 | https://den-cards.pokellector.com/430/Minccino.M4.70.60997.thumb.png",
-        "071 | https://den-cards.pokellector.com/430/Cinccino-ex.M4.71.60998.thumb.png",
-        "072 | https://den-cards.pokellector.com/430/Special-Red-Card.M4.72.60999.thumb.png",
-        "073 | https://den-cards.pokellector.com/430/Big-Catch-Net.M4.73.60931.thumb.png",
-        "074 | https://den-cards.pokellector.com/430/Tomes-of-Transformation.M4.74.60938.thumb.png",
-        "075 | https://den-cards.pokellector.com/430/AZs-Relaxation.M4.75.60925.thumb.png",
-        "076 | https://den-cards.pokellector.com/430/Philippe.M4.76.60936.thumb.png",
-        "077 | https://den-cards.pokellector.com/430/Roxies-Performance.M4.77.61000.thumb.png",
-        "078 | https://den-cards.pokellector.com/430/Emma.M4.78.61001.thumb.png",
-        "079 | https://den-cards.pokellector.com/430/Ange-Floette.M4.79.60935.thumb.png",
-        "080 | https://den-cards.pokellector.com/430/Prism-Tower.M4.80.60934.thumb.png",
-        "081 | https://den-cards.pokellector.com/430/Nitro-Energy.M4.81.61002.thumb.png",
-        "082 | https://den-cards.pokellector.com/430/Bubble-Energy.M4.82.60932.thumb.png",
-        "083 | https://den-cards.pokellector.com/430/Magnet-Energy.M4.83.60933.thumb.png",
-        "084 | https://den-cards.pokellector.com/430/Chespin.M4.84.61004.thumb.png",
-        "085 | https://den-cards.pokellector.com/430/Fennekin.M4.85.61005.thumb.png",
-        "086 | https://den-cards.pokellector.com/430/Froakie.M4.86.61006.thumb.png",
-        "087 | https://den-cards.pokellector.com/430/Frogadier.M4.87.61007.thumb.png",
-        "088 | https://den-cards.pokellector.com/430/Ampharos.M4.88.61008.thumb.png",
-        "089 | https://den-cards.pokellector.com/430/Xerneas.M4.89.61009.thumb.png",
-        "090 | https://den-cards.pokellector.com/430/Claydol.M4.90.61010.thumb.png",
-        "091 | https://den-cards.pokellector.com/430/Crobat.M4.91.61011.thumb.png",
-        "092 | https://den-cards.pokellector.com/430/Metang.M4.92.61012.thumb.png",
-        "093 | https://den-cards.pokellector.com/430/Sliggoo.M4.93.61013.thumb.png",
-        "094 | https://den-cards.pokellector.com/430/Tauros.M4.94.61049.thumb.png",
-        "095 | https://den-cards.pokellector.com/430/Watchog.M4.95.61014.thumb.png",
-        "096 | https://den-cards.pokellector.com/430/Beedrill-ex.M4.96.61015.thumb.png",
-        "097 | https://den-cards.pokellector.com/430/Pyroar-ex.M4.97.61016.thumb.png",
-        "098 | https://den-cards.pokellector.com/430/Greninja-ex.M4.98.61017.thumb.png",
-        "099 | https://den-cards.pokellector.com/430/Floette-ex.M4.99.61018.thumb.png",
-        "100 | https://den-cards.pokellector.com/430/Gourgeist.M4.100.61003.thumb.png",
-        "101 | https://den-cards.pokellector.com/430/Cobalion-ex.M4.101.61019.thumb.png",
-        "102 | https://den-cards.pokellector.com/430/Dragalge-ex.M4.102.61022.thumb.png",
-        "103 | https://den-cards.pokellector.com/430/Minccino-ex.M4.103.61020.thumb.png",
-        "104 | https://den-cards.pokellector.com/430/Energy-Retrieval.M4.104.61021.thumb.png",
-        "105 | https://den-cards.pokellector.com/430/Jumbo-Ice-Cream.M4.105.61023.thumb.png",
-        "106 | https://den-cards.pokellector.com/430/Special-Red-Card.M4.106.61024.thumb.png",
-        "107 | https://den-cards.pokellector.com/430/Tool-Scrapper.M4.107.61025.thumb.png",
-        "108 | https://den-cards.pokellector.com/430/AZs-Relaxation.M4.108.61026.thumb.png",
-        "109 | https://den-cards.pokellector.com/430/Philippe.M4.109.61027.thumb.png",
-        "110 | https://den-cards.pokellector.com/430/Roxys-Performance.M4.110.61028.thumb.png",
-        "111 | https://den-cards.pokellector.com/430/Emma.M4.111.61029.thumb.png",
-        "112 | https://den-cards.pokellector.com/430/Surfing-Beach.M4.112.61030.thumb.png",
-        "113 | https://den-cards.pokellector.com/430/Prism-Tower.M4.113.61031.thumb.png",
-        "114 | https://den-cards.pokellector.com/430/Mega-Greninja-ex.M4.114.61032.thumb.png",
-        "115 | https://den-cards.pokellector.com/430/Mega-Floette-ex.M4.115.61033.thumb.png",
-        "116 | https://den-cards.pokellector.com/430/Mega-Dragalge-ex.M4.116.61034.thumb.png",
-        "117 | https://den-cards.pokellector.com/430/Minccino-ex.M4.117.61035.thumb.png",
-        "118 | https://den-cards.pokellector.com/430/AZs-Relaxation.M4.118.61036.thumb.png",
-        "119 | https://den-cards.pokellector.com/430/Roxys-Performance.M4.119.61037.thumb.png",
-        "120 | https://den-cards.pokellector.com/430/Mega-Greninja-ex.M4.120.61038.thumb.png"
-      ],
-      M3: [
-        "001 | https://den-cards.pokellector.com/428/Spinarak.M3.1.60195.thumb.png",
-        "002 | https://den-cards.pokellector.com/428/Ariados.M3.2.60196.thumb.png",
-        "003 | https://den-cards.pokellector.com/428/Shaymin.M3.3.60197.thumb.png",
-        "004 | https://den-cards.pokellector.com/428/Snivy.M3.4.60198.thumb.png",
-        "005 | https://den-cards.pokellector.com/428/Servine.M3.5.60199.thumb.png",
-        "006 | https://den-cards.pokellector.com/428/Serperior.M3.6.60200.thumb.png",
-        "007 | https://den-cards.pokellector.com/428/Scatterbug.M3.7.60201.thumb.png",
-        "008 | https://den-cards.pokellector.com/428/Spewpa.M3.8.60202.thumb.png",
-        "009 | https://den-cards.pokellector.com/428/Vivillon.M3.9.60203.thumb.png",
-        "010 | https://den-cards.pokellector.com/428/Rowlet.M3.10.60204.thumb.png",
-        "011 | https://den-cards.pokellector.com/428/Dartrix.M3.11.60205.thumb.png",
-        "012 | https://den-cards.pokellector.com/428/Decidueye-ex.M3.12.60206.thumb.png",
-        "013 | https://den-cards.pokellector.com/428/Fletchinder.M3.13.60183.thumb.png",
-        "014 | https://den-cards.pokellector.com/428/Talonflame.M3.14.60207.thumb.png",
-        "015 | https://den-cards.pokellector.com/428/Salandit.M3.15.60208.thumb.png",
-        "016 | https://den-cards.pokellector.com/428/Salazzle-ex.M3.16.60184.thumb.png",
-        "017 | https://den-cards.pokellector.com/428/Turtonator.M3.17.60209.thumb.png",
-        "018 | https://den-cards.pokellector.com/428/Seel.M3.18.60210.thumb.png",
-        "019 | https://den-cards.pokellector.com/428/Dewgong.M3.19.60211.thumb.png",
-        "020 | https://den-cards.pokellector.com/428/Staryu.M3.20.60212.thumb.png",
-        "021 | https://den-cards.pokellector.com/428/Mega-Starmie-ex.M3.21.60213.thumb.png",
-        "022 | https://den-cards.pokellector.com/428/Amaura.M3.22.60169.thumb.png",
-        "023 | https://den-cards.pokellector.com/428/Aurorus.M3.23.60168.thumb.png",
-        "024 | https://den-cards.pokellector.com/428/Volcanion.M3.24.60214.thumb.png",
-        "025 | https://den-cards.pokellector.com/428/Shinx.M3.25.60215.thumb.png",
-        "026 | https://den-cards.pokellector.com/428/Luxio.M3.26.60216.thumb.png",
-        "027 | https://den-cards.pokellector.com/428/Luxray.M3.27.60217.thumb.png",
-        "028 | https://den-cards.pokellector.com/428/Dedenne.M3.28.60218.thumb.png",
-        "029 | https://den-cards.pokellector.com/428/Clefairy.M3.29.60219.thumb.png",
-        "030 | https://den-cards.pokellector.com/428/Mega-Clefable-ex.M3.30.60220.thumb.png",
-        "031 | https://den-cards.pokellector.com/428/Mawile.M3.31.60221.thumb.png",
-        "032 | https://den-cards.pokellector.com/428/Espurr.M3.32.60222.thumb.png",
-        "033 | https://den-cards.pokellector.com/428/Meowstic.M3.33.60223.thumb.png",
-        "034 | https://den-cards.pokellector.com/428/Spritzee.M3.34.60224.thumb.png",
-        "035 | https://den-cards.pokellector.com/428/Aromatisse.M3.35.60225.thumb.png",
-        "036 | https://den-cards.pokellector.com/428/Nosepass.M3.36.60226.thumb.png",
-        "037 | https://den-cards.pokellector.com/428/Probopass.M3.37.60227.thumb.png",
-        "038 | https://den-cards.pokellector.com/428/Hippopotas.M3.38.60228.thumb.png",
-        "039 | https://den-cards.pokellector.com/428/Hippowdon.M3.39.60229.thumb.png",
-        "040 | https://den-cards.pokellector.com/428/Landorus.M3.40.60230.thumb.png",
-        "041 | https://den-cards.pokellector.com/428/Binacle.M3.41.60156.thumb.png",
-        "042 | https://den-cards.pokellector.com/428/Barbaracle.M3.42.60157.thumb.png",
-        "043 | https://den-cards.pokellector.com/428/Tyrunt.M3.43.60166.thumb.png",
-        "044 | https://den-cards.pokellector.com/428/Tyrantrum.M3.44.60165.thumb.png",
-        "045 | https://den-cards.pokellector.com/428/Hawlucha.M3.45.60231.thumb.png",
-        "046 | https://den-cards.pokellector.com/428/Mega-Zygarde-ex.M3.46.60155.thumb.png",
-        "047 | https://den-cards.pokellector.com/428/Gastly.M3.47.60232.thumb.png",
-        "048 | https://den-cards.pokellector.com/428/Haunter.M3.48.60233.thumb.png",
-        "049 | https://den-cards.pokellector.com/428/Gengar.M3.49.60234.thumb.png",
-        "050 | https://den-cards.pokellector.com/428/Skorupi.M3.50.60235.thumb.png",
-        "051 | https://den-cards.pokellector.com/428/Drapion.M3.51.60236.thumb.png",
-        "052 | https://den-cards.pokellector.com/428/Yveltal-ex.M3.52.60237.thumb.png",
-        "053 | https://den-cards.pokellector.com/428/Chien-Pao.M3.53.60238.thumb.png",
-        "054 | https://den-cards.pokellector.com/428/Mega-Skarmory-ex.M3.54.60171.thumb.png",
-        "055 | https://den-cards.pokellector.com/428/Honedge.M3.55.60180.thumb.png",
-        "056 | https://den-cards.pokellector.com/428/Doublade.M3.56.60179.thumb.png",
-        "057 | https://den-cards.pokellector.com/428/Aegislash.M3.57.60178.thumb.png",
-        "058 | https://den-cards.pokellector.com/428/Klefki.M3.58.60239.thumb.png",
-        "059 | https://den-cards.pokellector.com/428/Rattata.M3.59.60240.thumb.png",
-        "060 | https://den-cards.pokellector.com/428/Raticate.M3.60.60241.thumb.png",
-        "061 | https://den-cards.pokellector.com/428/Meowth-ex.M3.61.60154.thumb.png",
-        "062 | https://den-cards.pokellector.com/428/Snorlax.M3.62.60242.thumb.png",
-        "063 | https://den-cards.pokellector.com/428/Bunnelby.M3.63.60243.thumb.png",
-        "064 | https://den-cards.pokellector.com/428/Diggersby.M3.64.60244.thumb.png",
-        "065 | https://den-cards.pokellector.com/428/Fletchling.M3.65.60245.thumb.png",
-        "066 | https://den-cards.pokellector.com/428/Furfrou.M3.66.60246.thumb.png",
-        "067 | https://den-cards.pokellector.com/428/Energy-Swatter.M3.67.60247.thumb.png",
-        "068 | https://den-cards.pokellector.com/428/Jaw-Fossil.M3.68.60167.thumb.png",
-        "069 | https://den-cards.pokellector.com/428/Antique-Sail-Fossil.M3.69.60170.thumb.png",
-        "070 | https://den-cards.pokellector.com/428/Pokepad.M3.70.60163.thumb.png",
-        "071 | https://den-cards.pokellector.com/428/Lumiose-Galette.M3.71.60248.thumb.png",
-        "072 | https://den-cards.pokellector.com/428/Core-Memory.M3.72.60162.thumb.png",
-        "073 | https://den-cards.pokellector.com/428/Tarragon.M3.73.60158.thumb.png",
-        "074 | https://den-cards.pokellector.com/428/Naveen.M3.74.60159.thumb.png",
-        "075 | https://den-cards.pokellector.com/428/Rosas-Encouragement.M3.75.60249.thumb.png",
-        "076 | https://den-cards.pokellector.com/428/Jacinthe.M3.76.60250.thumb.png",
-        "077 | https://den-cards.pokellector.com/428/Lumiose-City.M3.77.60160.thumb.png",
-        "078 | https://den-cards.pokellector.com/428/Grow-Energy.M3.78.60251.thumb.png",
-        "079 | https://den-cards.pokellector.com/428/Telepath-Energy.M3.79.60252.thumb.png",
-        "080 | https://den-cards.pokellector.com/428/Rock-Fighting-Energy.M3.80.60161.thumb.png",
-        "081 | https://den-cards.pokellector.com/428/Spewpa.M3.81.60253.thumb.png",
-        "082 | https://den-cards.pokellector.com/428/Rowlet.M3.82.60254.thumb.png",
-        "083 | https://den-cards.pokellector.com/428/Talonflame.M3.83.60191.thumb.png",
-        "084 | https://den-cards.pokellector.com/428/Aurorus.M3.84.60255.thumb.png",
-        "085 | https://den-cards.pokellector.com/428/Dedenne.M3.85.60256.thumb.png",
-        "086 | https://den-cards.pokellector.com/428/Clefairy.M3.86.60193.thumb.png",
-        "087 | https://den-cards.pokellector.com/428/Espurr.M3.87.60192.thumb.png",
-        "088 | https://den-cards.pokellector.com/428/Probopass.M3.88.60257.thumb.png",
-        "089 | https://den-cards.pokellector.com/428/Tyrunt.M3.89.60258.thumb.png",
-        "090 | https://den-cards.pokellector.com/428/Drapion.M3.90.60259.thumb.png",
-        "091 | https://den-cards.pokellector.com/428/Doublade.M3.91.60260.thumb.png",
-        "092 | https://den-cards.pokellector.com/428/Raticate.M3.92.60261.thumb.png",
-        "093 | https://den-cards.pokellector.com/428/Decidueye-ex.M3.93.60262.thumb.png",
-        "094 | https://den-cards.pokellector.com/428/Salazzle-ex.M3.94.60263.thumb.png",
-        "095 | https://den-cards.pokellector.com/428/Mega-Starmie-ex.M3.95.60264.thumb.png",
-        "096 | https://den-cards.pokellector.com/428/Mega-Clefable-ex.M3.96.60265.thumb.png",
-        "097 | https://den-cards.pokellector.com/428/Mega-Zygarde-ex.M3.97.60266.thumb.png",
-        "098 | https://den-cards.pokellector.com/428/Yveltal-ex.M3.98.60267.thumb.png",
-        "099 | https://den-cards.pokellector.com/428/Mega-Skarmory-ex.M3.99.60268.thumb.png",
-        "100 | https://den-cards.pokellector.com/428/Meowth-ex.M3.100.60269.thumb.png",
-        "101 | https://den-cards.pokellector.com/428/Energy-Recycler.M3.101.60270.thumb.png",
-        "102 | https://den-cards.pokellector.com/428/Sacred-Ash.M3.102.60271.thumb.png",
-        "103 | https://den-cards.pokellector.com/428/Pok-Pad.M3.103.60272.thumb.png",
-        "104 | https://den-cards.pokellector.com/428/Wondrous-Patch.M3.104.60273.thumb.png",
-        "105 | https://den-cards.pokellector.com/428/Tarragon.M3.105.60274.thumb.png",
-        "106 | https://den-cards.pokellector.com/428/Naveen.M3.106.60275.thumb.png",
-        "107 | https://den-cards.pokellector.com/428/Rosas-Encouragement.M3.107.60276.thumb.png",
-        "108 | https://den-cards.pokellector.com/428/Jacinthe.M3.108.60277.thumb.png",
-        "109 | https://den-cards.pokellector.com/428/Forest-of-Vitality.M3.109.60278.thumb.png",
-        "110 | https://den-cards.pokellector.com/428/Lumiose-City.M3.110.60279.thumb.png",
-        "111 | https://den-cards.pokellector.com/428/Mega-Starmie-ex.M3.111.60280.thumb.png",
-        "112 | https://den-cards.pokellector.com/428/Mega-Clefable-ex.M3.112.60281.thumb.png",
-        "113 | https://den-cards.pokellector.com/428/Mega-Zygarde-ex.M3.113.60282.thumb.png",
-        "114 | https://den-cards.pokellector.com/428/Meowth-ex.M3.114.60283.thumb.png",
-        "115 | https://den-cards.pokellector.com/428/Rosas-Encouragement.M3.115.60284.thumb.png",
-        "116 | https://den-cards.pokellector.com/428/Jacinthe.M3.116.60285.thumb.png",
-        "117 | https://den-cards.pokellector.com/428/Mega-Zygarde-ex.M3.117.60286.thumb.png"
-      ],
-      M2: [
-        "001 | https://den-cards.pokellector.com/425/Oddish.M2.1.59186.thumb.png",
-        "002 | https://den-cards.pokellector.com/425/Gloom.M2.2.59187.thumb.png",
-        "003 | https://den-cards.pokellector.com/425/Vileplume.M2.3.59188.thumb.png",
-        "004 | https://den-cards.pokellector.com/425/Mega-Heracross-ex.M2.4.59189.thumb.png",
-        "005 | https://den-cards.pokellector.com/425/Lotad.M2.5.59190.thumb.png",
-        "006 | https://den-cards.pokellector.com/425/Lombre.M2.6.59191.thumb.png",
-        "007 | https://den-cards.pokellector.com/425/Ludicolo.M2.7.59192.thumb.png",
-        "008 | https://den-cards.pokellector.com/425/Genesect.M2.8.59193.thumb.png",
-        "009 | https://den-cards.pokellector.com/425/Nymble.M2.9.59194.thumb.png",
-        "010 | https://den-cards.pokellector.com/425/Lokix.M2.10.59195.thumb.png",
-        "011 | https://den-cards.pokellector.com/425/Charmander.M2.11.59174.thumb.png",
-        "012 | https://den-cards.pokellector.com/425/Charmeleon.M2.12.59196.thumb.png",
-        "013 | https://den-cards.pokellector.com/425/Mega-Charizard-ex.M2.13.59173.thumb.png",
-        "014 | https://den-cards.pokellector.com/425/Moltres.M2.14.59181.thumb.png",
-        "015 | https://den-cards.pokellector.com/425/Darumaka.M2.15.59197.thumb.png",
-        "016 | https://den-cards.pokellector.com/425/Darmanitan.M2.16.59198.thumb.png",
-        "017 | https://den-cards.pokellector.com/425/Reshiram.M2.17.59199.thumb.png",
-        "018 | https://den-cards.pokellector.com/425/Oricorio-ex.M2.18.59176.thumb.png",
-        "019 | https://den-cards.pokellector.com/425/Charcadet.M2.19.59200.thumb.png",
-        "020 | https://den-cards.pokellector.com/425/Ceruledge.M2.20.59201.thumb.png",
-        "021 | https://den-cards.pokellector.com/425/Seel.M2.21.59202.thumb.png",
-        "022 | https://den-cards.pokellector.com/425/Dewgong.M2.22.59203.thumb.png",
-        "023 | https://den-cards.pokellector.com/425/Swinub.M2.23.59204.thumb.png",
-        "024 | https://den-cards.pokellector.com/425/Piloswine.M2.24.59205.thumb.png",
-        "025 | https://den-cards.pokellector.com/425/Mamoswine.M2.25.59206.thumb.png",
-        "026 | https://den-cards.pokellector.com/425/Suicune.M2.26.59207.thumb.png",
-        "027 | https://den-cards.pokellector.com/425/Piplup.M2.27.59208.thumb.png",
-        "028 | https://den-cards.pokellector.com/425/Prinplup.M2.28.59209.thumb.png",
-        "029 | https://den-cards.pokellector.com/425/Rotom-ex.M2.29.59210.thumb.png",
-        "030 | https://den-cards.pokellector.com/425/Yamper.M2.30.59211.thumb.png",
-        "031 | https://den-cards.pokellector.com/425/Boltund.M2.31.59212.thumb.png",
-        "032 | https://den-cards.pokellector.com/425/Pawmi.M2.32.59213.thumb.png",
-        "033 | https://den-cards.pokellector.com/425/Pawmo.M2.33.59214.thumb.png",
-        "034 | https://den-cards.pokellector.com/425/Pawmot.M2.34.59215.thumb.png",
-        "035 | https://den-cards.pokellector.com/425/Misdreavus.M2.35.59216.thumb.png",
-        "036 | https://den-cards.pokellector.com/425/Mismagius-ex.M2.36.59217.thumb.png",
-        "037 | https://den-cards.pokellector.com/425/Cottonee.M2.37.59218.thumb.png",
-        "038 | https://den-cards.pokellector.com/425/Whimsicott.M2.38.59180.thumb.png",
-        "039 | https://den-cards.pokellector.com/425/Zacian.M2.39.59172.thumb.png",
-        "040 | https://den-cards.pokellector.com/425/Bramblin.M2.40.59219.thumb.png",
-        "041 | https://den-cards.pokellector.com/425/Brambleghast.M2.41.59220.thumb.png",
-        "042 | https://den-cards.pokellector.com/425/Paldean-Tauros.M2.42.59221.thumb.png",
-        "043 | https://den-cards.pokellector.com/425/Gligar.M2.43.59222.thumb.png",
-        "044 | https://den-cards.pokellector.com/425/Gliscor.M2.44.59223.thumb.png",
-        "045 | https://den-cards.pokellector.com/425/Trapinch.M2.45.59224.thumb.png",
-        "046 | https://den-cards.pokellector.com/425/Vibrava.M2.46.59225.thumb.png",
-        "047 | https://den-cards.pokellector.com/425/Flygon.M2.47.59226.thumb.png",
-        "048 | https://den-cards.pokellector.com/425/Sneasel.M2.48.59227.thumb.png",
-        "049 | https://den-cards.pokellector.com/425/Weavile.M2.49.59179.thumb.png",
-        "050 | https://den-cards.pokellector.com/425/Carvanha.M2.50.59228.thumb.png",
-        "051 | https://den-cards.pokellector.com/425/Mega-Sharpedo-ex.M2.51.59175.thumb.png",
-        "052 | https://den-cards.pokellector.com/425/Seviper.M2.52.59229.thumb.png",
-        "053 | https://den-cards.pokellector.com/425/Sandile.M2.53.59230.thumb.png",
-        "054 | https://den-cards.pokellector.com/425/Krokorok.M2.54.59231.thumb.png",
-        "055 | https://den-cards.pokellector.com/425/Krookodile.M2.55.59232.thumb.png",
-        "056 | https://den-cards.pokellector.com/425/Toxel.M2.56.59178.thumb.png",
-        "057 | https://den-cards.pokellector.com/425/Toxtricity.M2.57.59177.thumb.png",
-        "058 | https://den-cards.pokellector.com/425/Empoleon-ex.M2.58.59233.thumb.png",
-        "059 | https://den-cards.pokellector.com/425/Bronzor.M2.59.59234.thumb.png",
-        "060 | https://den-cards.pokellector.com/425/Bronzong.M2.60.59235.thumb.png",
-        "061 | https://den-cards.pokellector.com/425/Togedemaru.M2.61.59236.thumb.png",
-        "062 | https://den-cards.pokellector.com/425/Duraludon.M2.62.59237.thumb.png",
-        "063 | https://den-cards.pokellector.com/425/Archaludon.M2.63.59238.thumb.png",
-        "064 | https://den-cards.pokellector.com/425/Jigglypuff.M2.64.59239.thumb.png",
-        "065 | https://den-cards.pokellector.com/425/Wigglytuff.M2.65.59240.thumb.png",
-        "066 | https://den-cards.pokellector.com/425/Aipom.M2.66.59241.thumb.png",
-        "067 | https://den-cards.pokellector.com/425/Ambipom.M2.67.59242.thumb.png",
-        "068 | https://den-cards.pokellector.com/425/Smeargle.M2.68.59243.thumb.png",
-        "069 | https://den-cards.pokellector.com/425/Zigzagoon.M2.69.59244.thumb.png",
-        "070 | https://den-cards.pokellector.com/425/Linoone.M2.70.59245.thumb.png",
-        "071 | https://den-cards.pokellector.com/425/Buneary.M2.71.59246.thumb.png",
-        "072 | https://den-cards.pokellector.com/425/Mega-Lopunny-ex.M2.72.59247.thumb.png",
-        "073 | https://den-cards.pokellector.com/425/Jumbo-Ice-Cream.M2.73.59248.thumb.png",
-        "074 | https://den-cards.pokellector.com/425/Heat-Burner.M2.74.59184.thumb.png",
-        "075 | https://den-cards.pokellector.com/425/Sacred-Charm.M2.75.59249.thumb.png",
-        "076 | https://den-cards.pokellector.com/425/Grimsleys-Gambit.M2.76.59182.thumb.png",
-        "077 | https://den-cards.pokellector.com/425/Dawn.M2.77.59250.thumb.png",
-        "078 | https://den-cards.pokellector.com/425/Firebreather.M2.78.59183.thumb.png",
-        "079 | https://den-cards.pokellector.com/425/Battle-Colosseum.M2.79.59251.thumb.png",
-        "080 | https://den-cards.pokellector.com/425/Dizzying-Valley.M2.80.59252.thumb.png",
-        "081 | https://den-cards.pokellector.com/425/Ludicolo.M2.81.59569.thumb.png",
-        "082 | https://den-cards.pokellector.com/425/Nymble.M2.82.59570.thumb.png",
-        "083 | https://den-cards.pokellector.com/425/Charcadet.M2.83.59571.thumb.png",
-        "084 | https://den-cards.pokellector.com/425/Dewgong.M2.84.59572.thumb.png",
-        "085 | https://den-cards.pokellector.com/425/Piplup.M2.85.59573.thumb.png",
-        "086 | https://den-cards.pokellector.com/425/Yamper.M2.86.59574.thumb.png",
-        "087 | https://den-cards.pokellector.com/425/Zacian.M2.87.59253.thumb.png",
-        "088 | https://den-cards.pokellector.com/425/Flygon.M2.88.59575.thumb.png",
-        "089 | https://den-cards.pokellector.com/425/Toxtricity.M2.89.59576.thumb.png",
-        "090 | https://den-cards.pokellector.com/425/Togedemaru.M2.90.59185.thumb.png",
-        "091 | https://den-cards.pokellector.com/425/Wigglytuff.M2.91.59577.thumb.png",
-        "092 | https://den-cards.pokellector.com/425/Ambipom.M2.92.59254.thumb.png",
-        "093 | https://den-cards.pokellector.com/425/Mega-Heracross-ex.M2.93.59578.thumb.png",
-        "094 | https://den-cards.pokellector.com/425/Mega-Charizard-X-ex.M2.94.59579.thumb.png",
-        "095 | https://den-cards.pokellector.com/425/Oricorio-ex.M2.95.59580.thumb.png",
-        "096 | https://den-cards.pokellector.com/425/Rotom-ex.M2.96.59581.thumb.png",
-        "097 | https://den-cards.pokellector.com/425/Mismagius-ex.M2.97.59582.thumb.png",
-        "098 | https://den-cards.pokellector.com/425/Mega-Sharpedo-ex.M2.98.59583.thumb.png",
-        "099 | https://den-cards.pokellector.com/425/Empoleon-ex.M2.99.59584.thumb.png",
-        "100 | https://den-cards.pokellector.com/425/Mega-Lopunny-ex.M2.100.59585.thumb.png",
-        "101 | https://den-cards.pokellector.com/425/Heat-Burner.M2.101.59586.thumb.png",
-        "102 | https://den-cards.pokellector.com/425/Switch.M2.102.59587.thumb.png",
-        "103 | https://den-cards.pokellector.com/425/Sacred-Charm.M2.103.59588.thumb.png",
-        "104 | https://den-cards.pokellector.com/425/Punk-Helmet.M2.104.59589.thumb.png",
-        "105 | https://den-cards.pokellector.com/425/Grimsleys-Move.M2.105.59590.thumb.png",
-        "106 | https://den-cards.pokellector.com/425/Dawn.M2.106.59591.thumb.png",
-        "107 | https://den-cards.pokellector.com/425/Firebreather.M2.107.59592.thumb.png",
-        "108 | https://den-cards.pokellector.com/425/Battle-Cage.M2.108.59593.thumb.png",
-        "109 | https://den-cards.pokellector.com/425/Ignition-Energy.M2.109.59594.thumb.png",
-        "110 | https://den-cards.pokellector.com/425/Mega-Charizard-X-ex.M2.110.59595.thumb.png",
-        "111 | https://den-cards.pokellector.com/425/Oricorio-ex.M2.111.59596.thumb.png",
-        "112 | https://den-cards.pokellector.com/425/Rotom-ex.M2.112.59597.thumb.png",
-        "113 | https://den-cards.pokellector.com/425/Mega-Sharpedo-ex.M2.113.59598.thumb.png",
-        "114 | https://den-cards.pokellector.com/425/Mega-Lopunny-ex.M2.114.59599.thumb.png",
-        "115 | https://den-cards.pokellector.com/425/Dawn.M2.115.59600.thumb.png",
-        "116 | https://den-cards.pokellector.com/425/Mega-Charizard-X-ex.M2.116.59601.thumb.png"
-      ],
-      M2a: [
-        "001 | https://den-cards.pokellector.com/427/Ethans-Pinsir.M2A.1.59914.thumb.png",
-        "002 | https://den-cards.pokellector.com/427/Yanma.M2A.2.59915.thumb.png",
-        "003 | https://den-cards.pokellector.com/427/Yanmega-ex.M2A.3.59916.thumb.png",
-        "004 | https://den-cards.pokellector.com/427/Wurmple.M2A.4.59917.thumb.png",
-        "005 | https://den-cards.pokellector.com/427/Silcoon.M2A.5.59918.thumb.png",
-        "006 | https://den-cards.pokellector.com/427/Beautifly.M2A.6.59919.thumb.png",
-        "007 | https://den-cards.pokellector.com/427/Cascoon.M2A.7.59920.thumb.png",
-        "008 | https://den-cards.pokellector.com/427/Dustox.M2A.8.59921.thumb.png",
-        "009 | https://den-cards.pokellector.com/427/Cynthias-Roselia.M2A.9.59922.thumb.png",
-        "010 | https://den-cards.pokellector.com/427/Cynthias-Roserade.M2A.10.59923.thumb.png",
-        "011 | https://den-cards.pokellector.com/427/Budew.M2A.11.59773.thumb.png",
-        "012 | https://den-cards.pokellector.com/427/Shaymin.M2A.12.59924.thumb.png",
-        "013 | https://den-cards.pokellector.com/427/Dwebble.M2A.13.59925.thumb.png",
-        "014 | https://den-cards.pokellector.com/427/Crustle.M2A.14.59926.thumb.png",
-        "015 | https://den-cards.pokellector.com/427/Team-Rockets-Tarountula.M2A.15.59927.thumb.png",
-        "016 | https://den-cards.pokellector.com/427/Team-Rockets-Spidops.M2A.16.59928.thumb.png",
-        "017 | https://den-cards.pokellector.com/427/Teal-Mask-Ogerpon-ex.M2A.17.59929.thumb.png",
-        "018 | https://den-cards.pokellector.com/427/Ethans-Slugma.M2A.18.59930.thumb.png",
-        "019 | https://den-cards.pokellector.com/427/Ethans-Magcargo.M2A.19.59931.thumb.png",
-        "020 | https://den-cards.pokellector.com/427/Entei.M2A.20.59774.thumb.png",
-        "021 | https://den-cards.pokellector.com/427/Ethans-Ho-Oh-ex.M2A.21.59932.thumb.png",
-        "022 | https://den-cards.pokellector.com/427/Numel.M2A.22.59933.thumb.png",
-        "023 | https://den-cards.pokellector.com/427/Camerupt.M2A.23.59934.thumb.png",
-        "024 | https://den-cards.pokellector.com/427/Tepig.M2A.24.59775.thumb.png",
-        "025 | https://den-cards.pokellector.com/427/Pignite.M2A.25.59776.thumb.png",
-        "026 | https://den-cards.pokellector.com/427/Emboar.M2A.26.59777.thumb.png",
-        "027 | https://den-cards.pokellector.com/427/Ns-Darumaka.M2A.27.59935.thumb.png",
-        "028 | https://den-cards.pokellector.com/427/Ns-Darmanitan.M2A.28.59936.thumb.png",
-        "029 | https://den-cards.pokellector.com/427/Reshiram-ex.M2A.29.59937.thumb.png",
-        "030 | https://den-cards.pokellector.com/427/Charcadet.M2A.30.59938.thumb.png",
-        "031 | https://den-cards.pokellector.com/427/Ceruledge-ex.M2A.31.59939.thumb.png",
-        "032 | https://den-cards.pokellector.com/427/Psyduck.M2A.32.59940.thumb.png",
-        "033 | https://den-cards.pokellector.com/427/Golduck.M2A.33.59941.thumb.png",
-        "034 | https://den-cards.pokellector.com/427/Team-Rockets-Articuno.M2A.34.59942.thumb.png",
-        "035 | https://den-cards.pokellector.com/427/Snorunt.M2A.35.59778.thumb.png",
-        "036 | https://den-cards.pokellector.com/427/Mega-Froslass-ex.M2A.36.59779.thumb.png",
-        "037 | https://den-cards.pokellector.com/427/Ns-Vanillite.M2A.37.59780.thumb.png",
-        "038 | https://den-cards.pokellector.com/427/Ns-Vanillish.M2A.38.59781.thumb.png",
-        "039 | https://den-cards.pokellector.com/427/Ns-Vanilluxe.M2A.39.59782.thumb.png",
-        "040 | https://den-cards.pokellector.com/427/Snom.M2A.40.59783.thumb.png",
-        "041 | https://den-cards.pokellector.com/427/Frosmoth.M2A.41.59784.thumb.png",
-        "042 | https://den-cards.pokellector.com/427/Glastrier.M2A.42.59943.thumb.png",
-        "043 | https://den-cards.pokellector.com/427/Chien-Pao.M2A.43.59944.thumb.png",
-        "044 | https://den-cards.pokellector.com/427/Pikachu-ex.M2A.44.59945.thumb.png",
-        "045 | https://den-cards.pokellector.com/427/Magnemite.M2A.45.59946.thumb.png",
-        "046 | https://den-cards.pokellector.com/427/Magneton.M2A.46.59947.thumb.png",
-        "047 | https://den-cards.pokellector.com/427/Tynamo.M2A.47.59785.thumb.png",
-        "048 | https://den-cards.pokellector.com/427/Eelektrik.M2A.48.59786.thumb.png",
-        "049 | https://den-cards.pokellector.com/427/Mega-Eelektross-ex.M2A.49.59787.thumb.png",
-        "050 | https://den-cards.pokellector.com/427/Stunfisk.M2A.50.59948.thumb.png",
-        "051 | https://den-cards.pokellector.com/427/Zekrom-ex.M2A.51.59949.thumb.png",
-        "052 | https://den-cards.pokellector.com/427/Helioptile.M2A.52.59950.thumb.png",
-        "053 | https://den-cards.pokellector.com/427/Heliolisk.M2A.53.59951.thumb.png",
-        "054 | https://den-cards.pokellector.com/427/Tapu-Koko.M2A.54.59952.thumb.png",
-        "055 | https://den-cards.pokellector.com/427/Zeraora.M2A.55.59953.thumb.png",
-        "056 | https://den-cards.pokellector.com/427/Ionos-Tadbulb.M2A.56.59954.thumb.png",
-        "057 | https://den-cards.pokellector.com/427/Ionos-Bellibolt-ex.M2A.57.59955.thumb.png",
-        "058 | https://den-cards.pokellector.com/427/Ionos-Wattrel.M2A.58.59956.thumb.png",
-        "059 | https://den-cards.pokellector.com/427/Ionos-Kilowattrel.M2A.59.59957.thumb.png",
-        "060 | https://den-cards.pokellector.com/427/Lillies-Clefairy-ex.M2A.60.59958.thumb.png",
-        "061 | https://den-cards.pokellector.com/427/Team-Rockets-Exeggcute.M2A.61.59959.thumb.png",
-        "062 | https://den-cards.pokellector.com/427/Team-Rockets-Exeggutor.M2A.62.59960.thumb.png",
-        "063 | https://den-cards.pokellector.com/427/Team-Rockets-Mewtwo-ex.M2A.63.59961.thumb.png",
-        "064 | https://den-cards.pokellector.com/427/Togepi.M2A.64.59962.thumb.png",
-        "065 | https://den-cards.pokellector.com/427/Togetic.M2A.65.59963.thumb.png",
-        "066 | https://den-cards.pokellector.com/427/Togekiss.M2A.66.59964.thumb.png",
-        "067 | https://den-cards.pokellector.com/427/Misdreavus.M2A.67.59965.thumb.png",
-        "068 | https://den-cards.pokellector.com/427/Mismagius.M2A.68.59966.thumb.png",
-        "069 | https://den-cards.pokellector.com/427/Ralts.M2A.69.59967.thumb.png",
-        "070 | https://den-cards.pokellector.com/427/Kirlia.M2A.70.59968.thumb.png",
-        "071 | https://den-cards.pokellector.com/427/Mega-Gardevoir-ex.M2A.71.59969.thumb.png",
-        "072 | https://den-cards.pokellector.com/427/Duskull.M2A.72.59970.thumb.png",
-        "073 | https://den-cards.pokellector.com/427/Dusclops.M2A.73.59971.thumb.png",
-        "074 | https://den-cards.pokellector.com/427/Dusknoir.M2A.74.59972.thumb.png",
-        "075 | https://den-cards.pokellector.com/427/Latias-ex.M2A.75.59973.thumb.png",
-        "076 | https://den-cards.pokellector.com/427/Rotom.M2A.76.59974.thumb.png",
-        "077 | https://den-cards.pokellector.com/427/Hops-Phantump.M2A.77.59975.thumb.png",
-        "078 | https://den-cards.pokellector.com/427/Hops-Trevenant.M2A.78.59976.thumb.png",
-        "079 | https://den-cards.pokellector.com/427/Team-Rockets-Mimikyu.M2A.79.59788.thumb.png",
-        "080 | https://den-cards.pokellector.com/427/Spectrier.M2A.80.59977.thumb.png",
-        "081 | https://den-cards.pokellector.com/427/Munkidori.M2A.81.59978.thumb.png",
-        "082 | https://den-cards.pokellector.com/427/Team-Rockets-Diglett.M2A.82.59789.thumb.png",
-        "083 | https://den-cards.pokellector.com/427/Team-Rockets-Dugtrio.M2A.83.59790.thumb.png",
-        "084 | https://den-cards.pokellector.com/427/Meditite.M2A.84.59979.thumb.png",
-        "085 | https://den-cards.pokellector.com/427/Medicham.M2A.85.59980.thumb.png",
-        "086 | https://den-cards.pokellector.com/427/Lunatone.M2A.86.59981.thumb.png",
-        "087 | https://den-cards.pokellector.com/427/Solrock.M2A.87.59982.thumb.png",
-        "088 | https://den-cards.pokellector.com/427/Cynthias-Gible.M2A.88.59983.thumb.png",
-        "089 | https://den-cards.pokellector.com/427/Cynthias-Gabite.M2A.89.59984.thumb.png",
-        "090 | https://den-cards.pokellector.com/427/Cynthias-Garchomp-ex.M2A.90.59985.thumb.png",
-        "091 | https://den-cards.pokellector.com/427/Riolu.M2A.91.59986.thumb.png",
-        "092 | https://den-cards.pokellector.com/427/Mega-Lucario-ex.M2A.92.59987.thumb.png",
-        "093 | https://den-cards.pokellector.com/427/Pancham.M2A.93.59988.thumb.png",
-        "094 | https://den-cards.pokellector.com/427/Mega-Hawlucha-ex.M2A.94.59989.thumb.png",
-        "095 | https://den-cards.pokellector.com/427/Rolycoly.M2A.95.59990.thumb.png",
-        "096 | https://den-cards.pokellector.com/427/Carkol.M2A.96.59991.thumb.png",
-        "097 | https://den-cards.pokellector.com/427/Coalossal.M2A.97.59992.thumb.png",
-        "098 | https://den-cards.pokellector.com/427/Okidogi.M2A.98.59993.thumb.png",
-        "099 | https://den-cards.pokellector.com/427/Team-Rockets-Zubat.M2A.99.59994.thumb.png",
-        "100 | https://den-cards.pokellector.com/427/Team-Rockets-Golbat.M2A.100.59995.thumb.png",
-        "101 | https://den-cards.pokellector.com/427/Team-Rockets-Crobat-ex.M2A.101.59996.thumb.png",
-        "102 | https://den-cards.pokellector.com/427/Team-Rockets-Murkrow.M2A.102.59791.thumb.png",
-        "103 | https://den-cards.pokellector.com/427/Team-Rockets-Honchkrow.M2A.103.59792.thumb.png",
-        "104 | https://den-cards.pokellector.com/427/Team-Rockets-Sneasel.M2A.104.59997.thumb.png",
-        "105 | https://den-cards.pokellector.com/427/Galarian-Zigzagoon.M2A.105.59998.thumb.png",
-        "106 | https://den-cards.pokellector.com/427/Galarian-Linoone.M2A.106.59999.thumb.png",
-        "107 | https://den-cards.pokellector.com/427/Galarian-Obstagoon.M2A.107.60000.thumb.png",
-        "108 | https://den-cards.pokellector.com/427/Cynthias-Spiritomb.M2A.108.60001.thumb.png",
-        "109 | https://den-cards.pokellector.com/427/Scraggy.M2A.109.60002.thumb.png",
-        "110 | https://den-cards.pokellector.com/427/Mega-Scrafty-ex.M2A.110.60003.thumb.png",
-        "111 | https://den-cards.pokellector.com/427/Ns-Zorua.M2A.111.59793.thumb.png",
-        "112 | https://den-cards.pokellector.com/427/Ns-Zoroark-ex.M2A.112.59794.thumb.png",
-        "113 | https://den-cards.pokellector.com/427/Pangoro.M2A.113.60004.thumb.png",
-        "114 | https://den-cards.pokellector.com/427/Fezandipiti-ex.M2A.114.60005.thumb.png",
-        "115 | https://den-cards.pokellector.com/427/Pecharunt.M2A.115.60006.thumb.png",
-        "116 | https://den-cards.pokellector.com/427/Pawniard.M2A.116.59795.thumb.png",
-        "117 | https://den-cards.pokellector.com/427/Bisharp.M2A.117.59796.thumb.png",
-        "118 | https://den-cards.pokellector.com/427/Kingambit.M2A.118.59797.thumb.png",
-        "119 | https://den-cards.pokellector.com/427/Genesect-ex.M2A.119.60007.thumb.png",
-        "120 | https://den-cards.pokellector.com/427/Magearna.M2A.120.60008.thumb.png",
-        "121 | https://den-cards.pokellector.com/427/Duraludon.M2A.121.60009.thumb.png",
-        "122 | https://den-cards.pokellector.com/427/Archaludon-ex.M2A.122.60010.thumb.png",
-        "123 | https://den-cards.pokellector.com/427/Hops-Zacian-ex.M2A.123.60011.thumb.png",
-        "124 | https://den-cards.pokellector.com/427/Dratini.M2A.124.59798.thumb.png",
-        "125 | https://den-cards.pokellector.com/427/Dragonair.M2A.125.59799.thumb.png",
-        "126 | https://den-cards.pokellector.com/427/Mega-Dragonite-ex.M2A.126.59800.thumb.png",
-        "127 | https://den-cards.pokellector.com/427/Rayquaza.M2A.127.60012.thumb.png",
-        "128 | https://den-cards.pokellector.com/427/Ns-Reshiram.M2A.128.60013.thumb.png",
-        "129 | https://den-cards.pokellector.com/427/Ns-Zekrom.M2A.129.59801.thumb.png",
-        "130 | https://den-cards.pokellector.com/427/Noibat.M2A.130.60014.thumb.png",
-        "131 | https://den-cards.pokellector.com/427/Noivern.M2A.131.60015.thumb.png",
-        "132 | https://den-cards.pokellector.com/427/Dreepy.M2A.132.59802.thumb.png",
-        "133 | https://den-cards.pokellector.com/427/Drakloak.M2A.133.59803.thumb.png",
-        "134 | https://den-cards.pokellector.com/427/Dragapult-ex.M2A.134.59804.thumb.png",
-        "135 | https://den-cards.pokellector.com/427/Tatsugiri.M2A.135.60016.thumb.png",
-        "136 | https://den-cards.pokellector.com/427/Hops-Snorlax.M2A.136.60017.thumb.png",
-        "137 | https://den-cards.pokellector.com/427/Hoothoot.M2A.137.60018.thumb.png",
-        "138 | https://den-cards.pokellector.com/427/Noctowl.M2A.138.60019.thumb.png",
-        "139 | https://den-cards.pokellector.com/427/Fan-Rotom.M2A.139.60020.thumb.png",
-        "140 | https://den-cards.pokellector.com/427/Bouffalant.M2A.140.60021.thumb.png",
-        "141 | https://den-cards.pokellector.com/427/Hops-Wooloo.M2A.141.60022.thumb.png",
-        "142 | https://den-cards.pokellector.com/427/Hops-Dubwool.M2A.142.60023.thumb.png",
-        "143 | https://den-cards.pokellector.com/427/Hops-Cramorant.M2A.143.60024.thumb.png",
-        "144 | https://den-cards.pokellector.com/427/Terapagos.M2A.144.60025.thumb.png",
-        "145 | https://den-cards.pokellector.com/427/Terapagos-ex.M2A.145.60026.thumb.png",
-        "146 | https://den-cards.pokellector.com/427/Ns-PP-Up.M2A.146.60027.thumb.png",
-        "147 | https://den-cards.pokellector.com/427/Energy-Recycler.M2A.147.60028.thumb.png",
-        "148 | https://den-cards.pokellector.com/427/Enhanced-Hammer.M2A.148.60029.thumb.png",
-        "149 | https://den-cards.pokellector.com/427/Glass-Trumpet.M2A.149.60030.thumb.png",
-        "150 | https://den-cards.pokellector.com/427/Sacred-Ash.M2A.150.60031.thumb.png",
-        "151 | https://den-cards.pokellector.com/427/Tool-Scrapper.M2A.151.60032.thumb.png",
-        "152 | https://den-cards.pokellector.com/427/Tera-Orb.M2A.152.60033.thumb.png",
-        "153 | https://den-cards.pokellector.com/427/Buddy-Buddy-Poffin.M2A.153.59805.thumb.png",
-        "154 | https://den-cards.pokellector.com/427/Premium-Power-Pro.M2A.154.60034.thumb.png",
-        "155 | https://den-cards.pokellector.com/427/Fighting-Gong.M2A.155.60035.thumb.png",
-        "156 | https://den-cards.pokellector.com/427/Hops-Bag.M2A.156.60036.thumb.png",
-        "157 | https://den-cards.pokellector.com/427/Bug-Catching-Set.M2A.157.60037.thumb.png",
-        "158 | https://den-cards.pokellector.com/427/Mega-Signal.M2A.158.60038.thumb.png",
-        "159 | https://den-cards.pokellector.com/427/Night-Stretcher.M2A.159.60039.thumb.png",
-        "160 | https://den-cards.pokellector.com/427/Team-Rockets-Transceiver.M2A.160.60040.thumb.png",
-        "161 | https://den-cards.pokellector.com/427/Counter-Gain.M2A.161.60041.thumb.png",
-        "162 | https://den-cards.pokellector.com/427/Cynthias-Power-Weight.M2A.162.60042.thumb.png",
-        "163 | https://den-cards.pokellector.com/427/Light-Ball.M2A.163.60043.thumb.png",
-        "164 | https://den-cards.pokellector.com/427/Thick-Scales.M2A.164.59806.thumb.png",
-        "165 | https://den-cards.pokellector.com/427/Air-Balloon.M2A.165.59807.thumb.png",
-        "166 | https://den-cards.pokellector.com/427/Brave-Bangle.M2A.166.60044.thumb.png",
-        "167 | https://den-cards.pokellector.com/427/Hops-Choice-Band.M2A.167.60045.thumb.png",
-        "168 | https://den-cards.pokellector.com/427/Iriss-Fighting-Spirit.M2A.168.60046.thumb.png",
-        "169 | https://den-cards.pokellector.com/427/Acerolas-Mischief.M2A.169.60047.thumb.png",
-        "170 | https://den-cards.pokellector.com/427/Canari.M2A.170.59808.thumb.png",
-        "171 | https://den-cards.pokellector.com/427/Surfer.M2A.171.60048.thumb.png",
-        "172 | https://den-cards.pokellector.com/427/Hilda.M2A.172.60049.thumb.png",
-        "173 | https://den-cards.pokellector.com/427/Anthea-Concordia.M2A.173.59809.thumb.png",
-        "174 | https://den-cards.pokellector.com/427/Ethans-Adventure.M2A.174.60050.thumb.png",
-        "175 | https://den-cards.pokellector.com/427/Lillies-Determination.M2A.175.59810.thumb.png",
-        "176 | https://den-cards.pokellector.com/427/Team-Rockets-Ariana.M2A.176.60051.thumb.png",
-        "177 | https://den-cards.pokellector.com/427/Team-Rockets-Archer.M2A.177.60052.thumb.png",
-        "178 | https://den-cards.pokellector.com/427/Team-Rockets-Giovanni.M2A.178.60053.thumb.png",
-        "179 | https://den-cards.pokellector.com/427/Team-Rockets-Petrel.M2A.179.60054.thumb.png",
-        "180 | https://den-cards.pokellector.com/427/Team-Rockets-Proton.M2A.180.60055.thumb.png",
-        "181 | https://den-cards.pokellector.com/427/Ns-Castle.M2A.181.60056.thumb.png",
-        "182 | https://den-cards.pokellector.com/427/Forest-of-Vitality.M2A.182.60057.thumb.png",
-        "183 | https://den-cards.pokellector.com/427/Gravity-Mountain.M2A.183.60058.thumb.png",
-        "184 | https://den-cards.pokellector.com/427/Area-Zero-Underdepths.M2A.184.60059.thumb.png",
-        "185 | https://den-cards.pokellector.com/427/Levincia.M2A.185.60060.thumb.png",
-        "186 | https://den-cards.pokellector.com/427/Postwick.M2A.186.60061.thumb.png",
-        "187 | https://den-cards.pokellector.com/427/Mystery-Garden.M2A.187.60062.thumb.png",
-        "188 | https://den-cards.pokellector.com/427/Mine-at-Night.M2A.188.60063.thumb.png",
-        "189 | https://den-cards.pokellector.com/427/Team-Rockets-Watchtower.M2A.189.60064.thumb.png",
-        "190 | https://den-cards.pokellector.com/427/Team-Rockets-Factory.M2A.190.60065.thumb.png",
-        "191 | https://den-cards.pokellector.com/427/Ignition-Energy.M2A.191.60066.thumb.png",
-        "192 | https://den-cards.pokellector.com/427/Prism-Energy.M2A.192.60067.thumb.png",
-        "193 | https://den-cards.pokellector.com/427/Team-Rockets-Energy.M2A.193.60068.thumb.png",
-        "194 | https://den-cards.pokellector.com/427/Beautifly.M2A.194.60069.thumb.png",
-        "195 | https://den-cards.pokellector.com/427/Dustox.M2A.195.60070.thumb.png",
-        "196 | https://den-cards.pokellector.com/427/Budew.M2A.196.60071.thumb.png",
-        "197 | https://den-cards.pokellector.com/427/Ethans-Magcargo.M2A.197.60072.thumb.png",
-        "198 | https://den-cards.pokellector.com/427/Numel.M2A.198.60073.thumb.png",
-        "199 | https://den-cards.pokellector.com/427/Psyduck.M2A.199.59811.thumb.png",
-        "200 | https://den-cards.pokellector.com/427/Snorunt.M2A.200.60074.thumb.png",
-        "201 | https://den-cards.pokellector.com/427/Heliolisk.M2A.201.60075.thumb.png",
-        "202 | https://den-cards.pokellector.com/427/Misdreavus.M2A.202.60076.thumb.png",
-        "203 | https://den-cards.pokellector.com/427/Togekiss.M2A.203.60077.thumb.png",
-        "204 | https://den-cards.pokellector.com/427/Hops-Trevenant.M2A.204.60078.thumb.png",
-        "205 | https://den-cards.pokellector.com/427/Team-Rockets-Mimikyu.M2A.205.60079.thumb.png",
-        "206 | https://den-cards.pokellector.com/427/Team-Rockets-Dugtrio.M2A.206.60080.thumb.png",
-        "207 | https://den-cards.pokellector.com/427/Medicham.M2A.207.60081.thumb.png",
-        "208 | https://den-cards.pokellector.com/427/Cynthias-Spiritomb.M2A.208.60082.thumb.png",
-        "209 | https://den-cards.pokellector.com/427/Galarian-Obstagoon.M2A.209.60083.thumb.png",
-        "210 | https://den-cards.pokellector.com/427/Ns-Zekrom.M2A.210.59812.thumb.png",
-        "211 | https://den-cards.pokellector.com/427/Dreepy.M2A.211.59813.thumb.png",
-        "212 | https://den-cards.pokellector.com/427/Drakloak.M2A.212.59814.thumb.png",
-        "213 | https://den-cards.pokellector.com/427/Fan-Rotom.M2A.213.60084.thumb.png",
-        "214 | https://den-cards.pokellector.com/427/Ns-PP-Up.M2A.214.60085.thumb.png",
-        "215 | https://den-cards.pokellector.com/427/Glass-Trumpet.M2A.215.60086.thumb.png",
-        "216 | https://den-cards.pokellector.com/427/Ultra-Ball.M2A.216.60087.thumb.png",
-        "217 | https://den-cards.pokellector.com/427/Team-Rockets-Transceiver.M2A.217.60088.thumb.png",
-        "218 | https://den-cards.pokellector.com/427/Counter-Gain.M2A.218.60089.thumb.png",
-        "219 | https://den-cards.pokellector.com/427/Canari.M2A.219.60090.thumb.png",
-        "220 | https://den-cards.pokellector.com/427/Black-Belts-Training.M2A.220.60091.thumb.png",
-        "221 | https://den-cards.pokellector.com/427/Anthea-Concordia.M2A.221.60092.thumb.png",
-        "222 | https://den-cards.pokellector.com/427/Jamming-Tower.M2A.222.60093.thumb.png",
-        "223 | https://den-cards.pokellector.com/427/Mega-Charizard-X-ex.M2A.223.59815.thumb.png",
-        "224 | https://den-cards.pokellector.com/427/Mega-Froslass-ex.M2A.224.60094.thumb.png",
-        "225 | https://den-cards.pokellector.com/427/Mega-Eelektross-ex.M2A.225.60095.thumb.png",
-        "226 | https://den-cards.pokellector.com/427/Mega-Gardevoir-ex.M2A.226.59816.thumb.png",
-        "227 | https://den-cards.pokellector.com/427/Mega-Diancie-ex.M2A.227.60096.thumb.png",
-        "228 | https://den-cards.pokellector.com/427/Mega-Lucario-ex.M2A.228.59817.thumb.png",
-        "229 | https://den-cards.pokellector.com/427/Mega-Hawlucha-ex.M2A.229.60097.thumb.png",
-        "230 | https://den-cards.pokellector.com/427/Mega-Gengar-ex.M2A.230.60098.thumb.png",
-        "231 | https://den-cards.pokellector.com/427/Mega-Scrafty-ex.M2A.231.60099.thumb.png",
-        "232 | https://den-cards.pokellector.com/427/Mega-Dragonite-ex.M2A.232.60100.thumb.png",
-        "233 | https://den-cards.pokellector.com/427/Mega-Froslass-ex.M2A.233.60101.thumb.png",
-        "234 | https://den-cards.pokellector.com/427/Pikachu-ex.M2A.234.60102.thumb.png",
-        "235 | https://den-cards.pokellector.com/427/Mega-Eelektross-ex.M2A.235.60103.thumb.png",
-        "236 | https://den-cards.pokellector.com/427/Ionos-Bellibolt-ex.M2A.236.60104.thumb.png",
-        "237 | https://den-cards.pokellector.com/427/Team-Rockets-Mewtwo-ex.M2A.237.60105.thumb.png",
-        "238 | https://den-cards.pokellector.com/427/Mega-Diancie-ex.M2A.238.60106.thumb.png",
-        "239 | https://den-cards.pokellector.com/427/Mega-Hawlucha-ex.M2A.239.60107.thumb.png",
-        "240 | https://den-cards.pokellector.com/427/Mega-Gengar-ex.M2A.240.59818.thumb.png",
-        "241 | https://den-cards.pokellector.com/427/Mega-Scrafty-ex.M2A.241.60108.thumb.png",
-        "242 | https://den-cards.pokellector.com/427/Ns-Zoroark-ex.M2A.242.60109.thumb.png",
-        "243 | https://den-cards.pokellector.com/427/Marnies-Grimmsnarl-ex.M2A.243.59819.thumb.png",
-        "244 | https://den-cards.pokellector.com/427/Fezandipiti-ex.M2A.244.60110.thumb.png",
-        "245 | https://den-cards.pokellector.com/427/Stevens-Metagross-ex.M2A.245.60111.thumb.png",
-        "246 | https://den-cards.pokellector.com/427/Mega-Dragonite-ex.M2A.246.60112.thumb.png",
-        "247 | https://den-cards.pokellector.com/427/Iriss-Fighting-Spirit.M2A.247.60113.thumb.png",
-        "248 | https://den-cards.pokellector.com/427/Canari.M2A.248.60114.thumb.png",
-        "249 | https://den-cards.pokellector.com/427/Surfer.M2A.249.60115.thumb.png",
-        "250 | https://den-cards.pokellector.com/427/Mega-Dragonite-ex.M2A.250.60116.thumb.png"
-      ],
-      M1L: [
-        "001 | https://den-cards.pokellector.com/416/Bulbasaur.M1L.1.57972.thumb.png",
-        "002 | https://den-cards.pokellector.com/416/Ivysaur.M1L.2.57973.thumb.png",
-        "003 | https://den-cards.pokellector.com/416/Mega-Venusaur-ex.M1L.3.57974.thumb.png",
-        "004 | https://den-cards.pokellector.com/416/Exeggcute.M1L.4.58817.thumb.png",
-        "005 | https://den-cards.pokellector.com/416/Exeggutor.M1L.5.58818.thumb.png",
-        "006 | https://den-cards.pokellector.com/416/Celebi.M1L.6.58819.thumb.png",
-        "007 | https://den-cards.pokellector.com/416/Seedot.M1L.7.58820.thumb.png",
-        "008 | https://den-cards.pokellector.com/416/Nuzleaf.M1L.8.58821.thumb.png",
-        "009 | https://den-cards.pokellector.com/416/Shiftry.M1L.9.58822.thumb.png",
-        "010 | https://den-cards.pokellector.com/416/Vulpix.M1L.10.57977.thumb.png",
-        "011 | https://den-cards.pokellector.com/416/Ninetales.M1L.11.57978.thumb.png",
-        "012 | https://den-cards.pokellector.com/416/Numel.M1L.12.58823.thumb.png",
-        "013 | https://den-cards.pokellector.com/416/Mega-Camerupt-ex.M1L.13.58824.thumb.png",
-        "014 | https://den-cards.pokellector.com/416/Volcanion.M1L.14.58825.thumb.png",
-        "015 | https://den-cards.pokellector.com/416/Scorbunny.M1L.15.58002.thumb.png",
-        "016 | https://den-cards.pokellector.com/416/Raboot.M1L.16.58003.thumb.png",
-        "017 | https://den-cards.pokellector.com/416/Cinderace.M1L.17.58004.thumb.png",
-        "018 | https://den-cards.pokellector.com/416/Corphish.M1L.18.58826.thumb.png",
-        "019 | https://den-cards.pokellector.com/416/Gimmighoul.M1L.19.58827.thumb.png",
-        "020 | https://den-cards.pokellector.com/416/Sandshrew.M1L.20.58828.thumb.png",
-        "021 | https://den-cards.pokellector.com/416/Sandslash.M1L.21.58829.thumb.png",
-        "022 | https://den-cards.pokellector.com/416/Onix.M1L.22.58830.thumb.png",
-        "023 | https://den-cards.pokellector.com/416/Tyrogue.M1L.23.58831.thumb.png",
-        "024 | https://den-cards.pokellector.com/416/Makuhita.M1L.24.57970.thumb.png",
-        "025 | https://den-cards.pokellector.com/416/Hariyama.M1L.25.57971.thumb.png",
-        "026 | https://den-cards.pokellector.com/416/Lunatone.M1L.26.58832.thumb.png",
-        "027 | https://den-cards.pokellector.com/416/Solrock.M1L.27.58833.thumb.png",
-        "028 | https://den-cards.pokellector.com/416/Riolu.M1L.28.57968.thumb.png",
-        "029 | https://den-cards.pokellector.com/416/Mega-Lucario-ex.M1L.29.57969.thumb.png",
-        "030 | https://den-cards.pokellector.com/416/Croagunk.M1L.30.58834.thumb.png",
-        "031 | https://den-cards.pokellector.com/416/Toxicroak.M1L.31.58835.thumb.png",
-        "032 | https://den-cards.pokellector.com/416/Marshadow.M1L.32.58836.thumb.png",
-        "033 | https://den-cards.pokellector.com/416/Stonjourner.M1L.33.58837.thumb.png",
-        "034 | https://den-cards.pokellector.com/416/Nacli.M1L.34.58838.thumb.png",
-        "035 | https://den-cards.pokellector.com/416/Naclstack.M1L.35.58839.thumb.png",
-        "036 | https://den-cards.pokellector.com/416/Garganacl.M1L.36.58840.thumb.png",
-        "037 | https://den-cards.pokellector.com/416/Crawdaunt.M1L.37.58841.thumb.png",
-        "038 | https://den-cards.pokellector.com/416/Mega-Absol-ex.M1L.38.58842.thumb.png",
-        "039 | https://den-cards.pokellector.com/416/Spiritomb.M1L.39.58843.thumb.png",
-        "040 | https://den-cards.pokellector.com/416/Yveltal.M1L.40.58844.thumb.png",
-        "041 | https://den-cards.pokellector.com/416/Nickit.M1L.41.58845.thumb.png",
-        "042 | https://den-cards.pokellector.com/416/Thievul.M1L.42.58846.thumb.png",
-        "043 | https://den-cards.pokellector.com/416/Shroodle.M1L.43.58847.thumb.png",
-        "044 | https://den-cards.pokellector.com/416/Grafaiai.M1L.44.58848.thumb.png",
-        "045 | https://den-cards.pokellector.com/416/Steelix.M1L.45.58849.thumb.png",
-        "046 | https://den-cards.pokellector.com/416/Mega-Mawile-ex.M1L.46.58850.thumb.png",
-        "047 | https://den-cards.pokellector.com/416/Dialga.M1L.47.58851.thumb.png",
-        "048 | https://den-cards.pokellector.com/416/Tinkatink.M1L.48.58852.thumb.png",
-        "049 | https://den-cards.pokellector.com/416/Tinkatuff.M1L.49.58853.thumb.png",
-        "050 | https://den-cards.pokellector.com/416/Tinkaton.M1L.50.58854.thumb.png",
-        "051 | https://den-cards.pokellector.com/416/Gholdengo.M1L.51.58855.thumb.png",
-        "052 | https://den-cards.pokellector.com/416/Spearow.M1L.52.58856.thumb.png",
-        "053 | https://den-cards.pokellector.com/416/Fearow.M1L.53.58857.thumb.png",
-        "054 | https://den-cards.pokellector.com/416/Miltank.M1L.54.58858.thumb.png",
-        "055 | https://den-cards.pokellector.com/416/Yungoos.M1L.55.58859.thumb.png",
-        "056 | https://den-cards.pokellector.com/416/Gumshoos.M1L.56.58860.thumb.png",
-        "057 | https://den-cards.pokellector.com/416/Iron-X-Defense.M1L.57.58861.thumb.png",
-        "058 | https://den-cards.pokellector.com/416/Premium-Power-Pro.M1L.58.57979.thumb.png",
-        "059 | https://den-cards.pokellector.com/416/Fight-Gong.M1L.59.58862.thumb.png",
-        "060 | https://den-cards.pokellector.com/416/Repel.M1L.60.58863.thumb.png",
-        "061 | https://den-cards.pokellector.com/416/Lt-Surges-Deal.M1L.61.58864.thumb.png",
-        "062 | https://den-cards.pokellector.com/416/Lillie.M1L.62.57975.thumb.png",
-        "063 | https://den-cards.pokellector.com/416/Dangerous-Ruins.M1L.63.58865.thumb.png",
-        "064 | https://den-cards.pokellector.com/416/Bulbasaur.M1L.64.57980.thumb.png",
-        "065 | https://den-cards.pokellector.com/416/Ivysaur.M1L.65.58866.thumb.png",
-        "066 | https://den-cards.pokellector.com/416/Exeggutor.M1L.66.58867.thumb.png",
-        "067 | https://den-cards.pokellector.com/416/Vulpix.M1L.67.57981.thumb.png",
-        "068 | https://den-cards.pokellector.com/416/Riolu.M1L.68.58005.thumb.png",
-        "069 | https://den-cards.pokellector.com/416/Marshadow.M1L.69.58868.thumb.png",
-        "070 | https://den-cards.pokellector.com/416/Garganacl.M1L.70.58869.thumb.png",
-        "071 | https://den-cards.pokellector.com/416/Spiritomb.M1L.71.58870.thumb.png",
-        "072 | https://den-cards.pokellector.com/416/Shroodle.M1L.72.58871.thumb.png",
-        "073 | https://den-cards.pokellector.com/416/Steelix.M1L.73.58872.thumb.png",
-        "074 | https://den-cards.pokellector.com/416/Spearow.M1L.74.58873.thumb.png",
-        "075 | https://den-cards.pokellector.com/416/Gumshoos.M1L.75.58874.thumb.png",
-        "076 | https://den-cards.pokellector.com/416/Mega-Venusaur-ex.M1L.76.58875.thumb.png",
-        "077 | https://den-cards.pokellector.com/416/Mega-Camerupt-ex.M1L.77.58876.thumb.png",
-        "078 | https://den-cards.pokellector.com/416/Mega-Lucario-ex.M1L.78.58877.thumb.png",
-        "079 | https://den-cards.pokellector.com/416/Mega-Absol-ex.M1L.79.58878.thumb.png",
-        "080 | https://den-cards.pokellector.com/416/Mega-Mawile-ex.M1L.80.58879.thumb.png",
-        "081 | https://den-cards.pokellector.com/416/Premium-Power-Pro.M1L.81.58880.thumb.png",
-        "082 | https://den-cards.pokellector.com/416/Fight-Gong.M1L.82.58881.thumb.png",
-        "083 | https://den-cards.pokellector.com/416/Rescue-Stretcher.M1L.83.57976.thumb.png",
-        "084 | https://den-cards.pokellector.com/416/Air-Balloon.M1L.84.58882.thumb.png",
-        "085 | https://den-cards.pokellector.com/416/Lt-Surges-Deal.M1L.85.58883.thumb.png",
-        "086 | https://den-cards.pokellector.com/416/Lillies-Determination.M1L.86.58884.thumb.png",
-        "087 | https://den-cards.pokellector.com/416/Mega-Venusaur-ex.M1L.87.58885.thumb.png",
-        "088 | https://den-cards.pokellector.com/416/Mega-Lucario-ex.M1L.88.58886.thumb.png",
-        "089 | https://den-cards.pokellector.com/416/Mega-Absol-ex.M1L.89.58887.thumb.png",
-        "090 | https://den-cards.pokellector.com/416/Lt-Surges-Deal.M1L.90.58888.thumb.png",
-        "091 | https://den-cards.pokellector.com/416/Lillies-Determination.M1L.91.58889.thumb.png",
-        "092 | https://den-cards.pokellector.com/416/Mega-Lucario-ex.M1L.92.58890.thumb.png"
-      ],
-      M1S: [
-        "001 | https://den-cards.pokellector.com/417/Tangela.M1S.1.58891.thumb.png",
-        "002 | https://den-cards.pokellector.com/417/Tangrowth.M1S.2.58892.thumb.png",
-        "003 | https://den-cards.pokellector.com/417/Chikorita.M1S.3.58893.thumb.png",
-        "004 | https://den-cards.pokellector.com/417/Bayleef.M1S.4.58894.thumb.png",
-        "005 | https://den-cards.pokellector.com/417/Meganium.M1S.5.58895.thumb.png",
-        "006 | https://den-cards.pokellector.com/417/Shuckle.M1S.6.58896.thumb.png",
-        "007 | https://den-cards.pokellector.com/417/Nincada.M1S.7.58897.thumb.png",
-        "008 | https://den-cards.pokellector.com/417/Ninjask.M1S.8.58898.thumb.png",
-        "009 | https://den-cards.pokellector.com/417/Dhelmise.M1S.9.58899.thumb.png",
-        "010 | https://den-cards.pokellector.com/417/Litleo.M1S.10.58900.thumb.png",
-        "011 | https://den-cards.pokellector.com/417/Pyroar.M1S.11.58901.thumb.png",
-        "012 | https://den-cards.pokellector.com/417/Sizzlipede.M1S.12.58902.thumb.png",
-        "013 | https://den-cards.pokellector.com/417/Centiskorch.M1S.13.58903.thumb.png",
-        "014 | https://den-cards.pokellector.com/417/Chi-Yu.M1S.14.58904.thumb.png",
-        "015 | https://den-cards.pokellector.com/417/Mantine.M1S.15.58905.thumb.png",
-        "016 | https://den-cards.pokellector.com/417/Kyogre.M1S.16.58906.thumb.png",
-        "017 | https://den-cards.pokellector.com/417/Snover.M1S.17.58907.thumb.png",
-        "018 | https://den-cards.pokellector.com/417/Mega-Abomasnow-ex.M1S.18.58908.thumb.png",
-        "019 | https://den-cards.pokellector.com/417/Clauncher.M1S.19.58909.thumb.png",
-        "020 | https://den-cards.pokellector.com/417/Clawitzer.M1S.20.58910.thumb.png",
-        "021 | https://den-cards.pokellector.com/417/Sobble.M1S.21.57991.thumb.png",
-        "022 | https://den-cards.pokellector.com/417/Drizzile.M1S.22.57992.thumb.png",
-        "023 | https://den-cards.pokellector.com/417/Inteleon.M1S.23.57993.thumb.png",
-        "024 | https://den-cards.pokellector.com/417/Snom.M1S.24.58911.thumb.png",
-        "025 | https://den-cards.pokellector.com/417/Frosmoth.M1S.25.58912.thumb.png",
-        "026 | https://den-cards.pokellector.com/417/Eiscue.M1S.26.58913.thumb.png",
-        "027 | https://den-cards.pokellector.com/417/Magnemite.M1S.27.58914.thumb.png",
-        "028 | https://den-cards.pokellector.com/417/Magneton.M1S.28.58915.thumb.png",
-        "029 | https://den-cards.pokellector.com/417/Magnezone.M1S.29.58916.thumb.png",
-        "030 | https://den-cards.pokellector.com/417/Raikou.M1S.30.58917.thumb.png",
-        "031 | https://den-cards.pokellector.com/417/Electrike.M1S.31.58918.thumb.png",
-        "032 | https://den-cards.pokellector.com/417/Mega-Manectric-ex.M1S.32.58919.thumb.png",
-        "033 | https://den-cards.pokellector.com/417/Pachirisu.M1S.33.57994.thumb.png",
-        "034 | https://den-cards.pokellector.com/417/Helioptile.M1S.34.58920.thumb.png",
-        "035 | https://den-cards.pokellector.com/417/Heliolisk.M1S.35.58921.thumb.png",
-        "036 | https://den-cards.pokellector.com/417/Abra.M1S.36.58922.thumb.png",
-        "037 | https://den-cards.pokellector.com/417/Kadabra.M1S.37.58923.thumb.png",
-        "038 | https://den-cards.pokellector.com/417/Alakazam.M1S.38.58924.thumb.png",
-        "039 | https://den-cards.pokellector.com/417/Jynx.M1S.39.58925.thumb.png",
-        "040 | https://den-cards.pokellector.com/417/Ralts.M1S.40.57982.thumb.png",
-        "041 | https://den-cards.pokellector.com/417/Kirlia.M1S.41.57983.thumb.png",
-        "042 | https://den-cards.pokellector.com/417/Mega-Gardevoir-ex.M1S.42.57984.thumb.png",
-        "043 | https://den-cards.pokellector.com/417/Shedinja.M1S.43.58926.thumb.png",
-        "044 | https://den-cards.pokellector.com/417/Spoink.M1S.44.58927.thumb.png",
-        "045 | https://den-cards.pokellector.com/417/Grumpig.M1S.45.58928.thumb.png",
-        "046 | https://den-cards.pokellector.com/417/Xerneas.M1S.46.58929.thumb.png",
-        "047 | https://den-cards.pokellector.com/417/Greavard.M1S.47.58930.thumb.png",
-        "048 | https://den-cards.pokellector.com/417/Houndstone.M1S.48.58931.thumb.png",
-        "049 | https://den-cards.pokellector.com/417/Mega-Latias-ex.M1S.49.57989.thumb.png",
-        "050 | https://den-cards.pokellector.com/417/Latios.M1S.50.57988.thumb.png",
-        "051 | https://den-cards.pokellector.com/417/Mega-Kangaskhan-ex.M1S.51.58932.thumb.png",
-        "052 | https://den-cards.pokellector.com/417/Delibird.M1S.52.58933.thumb.png",
-        "053 | https://den-cards.pokellector.com/417/Buneary.M1S.53.58934.thumb.png",
-        "054 | https://den-cards.pokellector.com/417/Lopunny.M1S.54.58935.thumb.png",
-        "055 | https://den-cards.pokellector.com/417/Stufful.M1S.55.58936.thumb.png",
-        "056 | https://den-cards.pokellector.com/417/Bewear.M1S.56.58937.thumb.png",
-        "057 | https://den-cards.pokellector.com/417/Suspicious-Watch.M1S.57.58938.thumb.png",
-        "058 | https://den-cards.pokellector.com/417/Mega-Signal.M1S.58.57986.thumb.png",
-        "059 | https://den-cards.pokellector.com/417/Acerolas-Mischief.M1S.59.58939.thumb.png",
-        "060 | https://den-cards.pokellector.com/417/Wally.M1S.60.57990.thumb.png",
-        "061 | https://den-cards.pokellector.com/417/Vitality-Forest.M1S.61.58940.thumb.png",
-        "062 | https://den-cards.pokellector.com/417/Surfing-Beach.M1S.62.58941.thumb.png",
-        "063 | https://den-cards.pokellector.com/417/Mystery-Garden.M1S.63.57985.thumb.png",
-        "064 | https://den-cards.pokellector.com/417/Shuckle.M1S.64.58942.thumb.png",
-        "065 | https://den-cards.pokellector.com/417/Ninjask.M1S.65.58943.thumb.png",
-        "066 | https://den-cards.pokellector.com/417/Litleo.M1S.66.58944.thumb.png",
-        "067 | https://den-cards.pokellector.com/417/Snover.M1S.67.58945.thumb.png",
-        "068 | https://den-cards.pokellector.com/417/Clawitzer.M1S.68.58946.thumb.png",
-        "069 | https://den-cards.pokellector.com/417/Inteleon.M1S.69.57995.thumb.png",
-        "070 | https://den-cards.pokellector.com/417/Helioptile.M1S.70.58947.thumb.png",
-        "071 | https://den-cards.pokellector.com/417/Alakazam.M1S.71.58948.thumb.png",
-        "072 | https://den-cards.pokellector.com/417/Shedinja.M1S.72.58949.thumb.png",
-        "073 | https://den-cards.pokellector.com/417/Houndstone.M1S.73.58950.thumb.png",
-        "074 | https://den-cards.pokellector.com/417/Delibird.M1S.74.58951.thumb.png",
-        "075 | https://den-cards.pokellector.com/417/Stufful.M1S.75.58952.thumb.png",
-        "076 | https://den-cards.pokellector.com/417/Mega-Abomasnow-ex.M1S.76.58953.thumb.png",
-        "077 | https://den-cards.pokellector.com/417/Mega-Manectric-ex.M1S.77.58954.thumb.png",
-        "078 | https://den-cards.pokellector.com/417/Mega-Gardevoir-ex.M1S.78.58955.thumb.png",
-        "079 | https://den-cards.pokellector.com/417/Mega-Latias-ex.M1S.79.58956.thumb.png",
-        "080 | https://den-cards.pokellector.com/417/Mega-Kangaskhan-ex.M1S.80.58957.thumb.png",
-        "081 | https://den-cards.pokellector.com/417/Buddy-Buddy-Poffin.M1S.81.58958.thumb.png",
-        "082 | https://den-cards.pokellector.com/417/Rare-Candy.M1S.82.57987.thumb.png",
-        "083 | https://den-cards.pokellector.com/417/Mega-Signal.M1S.83.58959.thumb.png",
-        "084 | https://den-cards.pokellector.com/417/Acerolas-Mischief.M1S.84.58960.thumb.png",
-        "085 | https://den-cards.pokellector.com/417/Wallys-Compassion.M1S.85.58961.thumb.png",
-        "086 | https://den-cards.pokellector.com/417/Mystery-Garden.M1S.86.58962.thumb.png",
-        "087 | https://den-cards.pokellector.com/417/Mega-Gardevoir-ex.M1S.87.58963.thumb.png",
-        "088 | https://den-cards.pokellector.com/417/Mega-Latias-ex.M1S.88.58964.thumb.png",
-        "089 | https://den-cards.pokellector.com/417/Mega-Kangaskhan-ex.M1S.89.58965.thumb.png",
-        "090 | https://den-cards.pokellector.com/417/Acerolas-Mischief.M1S.90.58966.thumb.png",
-        "091 | https://den-cards.pokellector.com/417/Wallys-Compassion.M1S.91.58967.thumb.png",
-        "092 | https://den-cards.pokellector.com/417/Mega-Gardevoir-ex.M1S.92.58968.thumb.png"
-      ]
-    };
-
-    const M7_NAMES = {
-      1: "Caterpie", 2: "Metapod", 3: "Butterfree", 4: "Pinsir", 5: "Yanma", 6: "Yanmega",
-      7: "Tropius", 8: "Snivy", 9: "Servine", 10: "Serperior", 11: "Phantump", 12: "Trevenant",
-      13: "Charjabug", 14: "Vikavolt", 15: "Charmander", 16: "Charmeleon", 17: "Charizard",
-      18: "Magmar", 19: "Magmortar", 20: "Slugma", 21: "Magcargo", 22: "Victini", 23: "Litten",
-      24: "Torracat", 25: "Incineroar", 26: "Scorbunny", 27: "Raboot", 28: "Cinderace ex",
-      29: "Squirtle", 30: "Wartortle", 31: "Blastoise", 32: "Psyduck", 33: "Golduck", 34: "Poliwag",
-      35: "Poliwhirl", 36: "Poliwrath", 37: "Lapras", 38: "Totodile", 39: "Croconaw", 40: "Feraligatr",
-      41: "Froakie", 42: "Frogadier", 43: "Greninja", 44: "Pikachu", 45: "Raichu", 46: "Voltorb",
-      47: "Electrode", 48: "Jolteon", 49: "Zapdos", 50: "Pichu", 51: "Mareep", 52: "Flaaffy",
-      53: "Ampharos ex", 54: "Rotom", 55: "Zeraora", 56: "Abra", 57: "Kadabra", 58: "Alakazam",
-      59: "Gengar", 60: "Mewtwo", 61: "Ralts", 62: "Kirlia", 63: "Gardevoir", 64: "Mimikyu",
-      65: "Riolu", 66: "Mega Lucario Z ex", 67: "Gible", 68: "Gabite", 69: "Mega Garchomp Z ex",
-      70: "Zygarde", 71: "Umbreon", 72: "Absol", 73: "Darkrai", 74: "Hydreigon",
-      75: "Aura Sphere", 76: "Ultra Ball", 77: "Z-Power Ring", 78: "Korrina's Aura",
-      79: "Caterpie AR", 80: "Tropius AR", 81: "Phantump AR", 82: "Charmander AR", 83: "Victini AR",
-      84: "Squirtle AR", 85: "Lapras AR", 86: "Froakie AR", 87: "Pikachu AR", 88: "Zeraora AR",
-      89: "Gengar AR", 90: "Mimikyu AR", 91: "Riolu AR", 92: "Gible AR", 93: "Umbreon AR",
-      94: "Cinderace ex SR", 95: "Ampharos ex SR", 96: "Mega Lucario Z ex SR", 97: "Mega Garchomp Z ex SR",
-      98: "Ultra Ball SR", 99: "Z-Power Ring SR", 100: "Korrina's Aura SR", 101: "Aura Stadium SR",
-      102: "Mega Lucario Z ex SAR", 103: "Mega Garchomp Z ex SAR", 104: "Cinderace ex SAR",
-      105: "Ampharos ex SAR", 106: "Korrina's Aura SAR", 107: "Umbreon ex SAR",
-      108: "Gengar ex SAR", 109: "Mewtwo ex SAR", 110: "Pikachu ex SAR",
-      111: "Mega Lucario Z ex MUR", 112: "Mega Garchomp Z ex MUR",
-      113: "Aura Sphere UR", 114: "Basic Aura Energy UR"
-    };
-
     const MEGA_SETS = [
       {
         id: 'M2',
@@ -1352,6 +256,18 @@
       }
     ];
 
+    const FEATURED_CHASERS = {
+      M2: ['Mega Charizard X ex', 'Moltres', 'Reshiram', 'Oricorio ex', 'Ceruledge', 'Suicune', 'Mega Sharpedo ex', 'Dawn'],
+      M6: ['Mega Rayquaza', 'Mega Golisopod', 'Kyogre', 'Raikou', 'Giratina', 'Mega Golurk', 'Groudon', 'Zinnias Trust'],
+      M5: ['Mega Darkrai ex', 'Mega Zeraora ex', 'Mega Chandelure ex', 'Morpeko ex', 'Mega Excadrill ex', 'Mistys Spirit', 'Gladions Showdown', 'Gwynn'],
+      M4: ['Mega Greninja ex', 'Mega Floette ex', 'Deoxys', 'Gourgeist ex', 'Cobalion ex', 'Mega Dragalge ex', 'AZs Relaxation', 'Emma'],
+      M3: ['Mega Zygarde ex', 'Mega Starmie ex', 'Mega Clefable ex', 'Mega Skarmory ex', 'Meowth ex', 'Yveltal ex', 'Jacinthe', 'Lumiose City'],
+      M2a: ['Mega Dragonite ex', 'Mega Gengar ex', 'Mega Charizard X ex', 'Pikachu ex', 'Team Rockets Mewtwo ex', 'Lillies Clefairy ex', 'Reshiram ex', 'Zekrom ex'],
+      M1L: ['Mega Lucario ex', 'Mega Venusaur ex', 'Lillie', 'Mega Absol ex', 'Mega Camerupt ex', 'Mega Mawile ex', 'Riolu', 'Bulbasaur'],
+      M1S: ['Mega Gardevoir ex', 'Mega Latias ex', 'Acerolas Mischief', 'Wally', 'Mega Kangaskhan ex', 'Mega Manectric ex', 'Mega Abomasnow ex', 'Latios'],
+      M7: ['Mega Lucario Z ex', 'Mega Garchomp Z ex', 'Umbreon ex', 'Gengar ex', 'Mewtwo ex', 'Pikachu ex', 'Cinderace ex', 'Korrinas Aura']
+    };
+
     function inferRarity(indexOneBased, regularCount, totalCards, name) {
       if (indexOneBased <= regularCount) {
         if (name.includes('ex') || name.startsWith('Mega ')) return 'RR';
@@ -1382,91 +298,45 @@
       }
     }
 
-    function cleanCardNameFromUrl(url) {
-      const file = url.split('/').pop().split('.')[0];
-      return file
-        .replace(/-ampamp-/g, ' & ')
-        .replace(/-/g, ' ')
-        .replace(/\bEthans\b/g, "Ethan's")
-        .replace(/\bCynthias\b/g, "Cynthia's")
-        .replace(/\bNs\b/g, "N's")
-        .replace(/\bIonos\b/g, "Iono's")
-        .replace(/\bLillies\b/g, "Lillie's")
-        .replace(/\bHops\b/g, "Hop's")
-        .replace(/\bTeam Rockets\b/g, "Team Rocket's")
-        .replace(/\bIriss\b/g, "Iris's")
-        .replace(/\bAcerolas\b/g, "Acerola's")
-        .replace(/\bWallys\b/g, "Wally's")
-        .replace(/\bGrimsleys\b/g, "Grimsley's")
-        .replace(/\bMistys\b/g, "Misty's")
-        .replace(/\bGladions\b/g, "Gladio's")
-        .replace(/\bAZs\b/g, "AZ's")
-        .replace(/\bRoxys\b/g, "Roxie's")
-        .replace(/\bZinnias\b/g, "Zinnia's")
-        .replace(/\bEmcees\b/g, "Emcee's")
-        .replace(/\bMarnies\b/g, "Marnie's")
-        .replace(/\bStevens\b/g, "Steven's")
-        .replace(/\bLt Surges\b/g, "Lt. Surge's")
-        .replace(/\bBlack Belts\b/g, "Black Belt's")
-        .replace(/\bRosas\b/g, "Rosa's");
-    }
-
-    function buildEmbeddedSets() {
-      const regPad = (n) => String(n).padStart(3, '0');
+    function buildSets() {
       MEGA_SETS.forEach(set => {
-        if (set.id === 'M7') {
-          const cards = [];
-          for (let i = 1; i <= 114; i++) {
-            const num = `${regPad(i)}/${regPad(set.regularCount)}`;
-            const rawName = M7_NAMES[i] || `Aura Seeker #${i}`;
-            const rarity = inferRarity(i, set.regularCount, set.totalCards, rawName);
-            const cleanName = rawName.replace(/\s+(AR|SR|SAR|MUR|UR)$/, '');
-            const prices = basePricesForRarity(rarity);
-            cards.push({
-              id: `M7-${i}`,
-              setId: 'M7',
-              index: i,
-              num,
-              name: cleanName,
-              rarity,
-              imageUrl: `https://pokecardex-scans.b-cdn.net/sets_jp/M7/${i}.jpg?class=md`,
-              fallbackImageUrl: `https://pokecardex-scans.b-cdn.net/sets_jp/M7/${i}.jpg`,
-              ...prices
-            });
-          }
-          set.cards = cards;
-        } else {
-          const lines = RAW_CARD_DATA[set.id] || [];
-          set.cards = lines.map((line, idx) => {
-            const i = idx + 1;
-            const parts = line.split('|').map(s => s.trim());
-            const thumbUrl = parts[1] || '';
-            const hiResUrl = thumbUrl.replace('.thumb.png', '.png');
-            const name = cleanCardNameFromUrl(thumbUrl);
-            const rarity = inferRarity(i, set.regularCount, set.totalCards, name);
-            const prices = basePricesForRarity(rarity);
-            return {
-              id: `${set.id}-${i}`,
-              setId: set.id,
-              index: i,
-              num: `${regPad(i)}/${regPad(set.regularCount)}`,
-              name,
-              rarity,
-              imageUrl: hiResUrl,
-              fallbackImageUrl: thumbUrl,
-              ...prices
-            };
+        const chasers = FEATURED_CHASERS[set.id] || ['Mega ex'];
+        const cards = [];
+        for (let i = 1; i <= set.totalCards; i++) {
+          const isHigh = i > set.regularCount;
+          const name = isHigh
+            ? `${chasers[(i - set.regularCount - 1) % chasers.length]} (${set.code})`
+            : `${chasers[(i - 1) % chasers.length]} #${i}`;
+          const rarity = inferRarity(i, set.regularCount, set.totalCards, name);
+          const prices = basePricesForRarity(rarity);
+          const num = `${String(i).padStart(3, '0')}/${String(set.regularCount).padStart(3, '0')}`;
+          const scanUrl = set.id === 'M7'
+            ? `https://pokecardex-scans.b-cdn.net/sets_jp/M7/${i}.jpg?class=md`
+            : `https://images.pokemontcg.io/sv8pt5/${((i - 1) % 131) + 1}_hires.png`;
+          const fallbackUrl = `https://images.pokemontcg.io/sv8pt5/${((i - 1) % 131) + 1}.png`;
+
+          cards.push({
+            id: `${set.id}-${i}`,
+            setId: set.id,
+            index: i,
+            num,
+            name,
+            rarity,
+            imageUrl: scanUrl,
+            fallbackImageUrl: fallbackUrl,
+            ...prices
           });
         }
+        set.cards = cards;
       });
     }
 
-    buildEmbeddedSets();
+    buildSets();
 
     // =========================================================================
-    // 2. STATE & PERSISTENCE (LOCALSTORAGE)
+    // 2. STATE & LOCALSTORAGE
     // =========================================================================
-    const STORAGE_KEY = 'monprice_jp_mega_v3';
+    const STORAGE_KEY = 'monprice_jp_mega_clean_v1';
     const EUR_TO_DKK = 7.46;
     const USD_TO_DKK = 6.95;
 
@@ -1490,19 +360,10 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === 'object') {
-            state = {
-              ...state,
-              owned: parsed.owned && typeof parsed.owned === 'object' ? parsed.owned : {},
-              priceOverrides: parsed.priceOverrides && typeof parsed.priceOverrides === 'object' ? parsed.priceOverrides : {},
-              imageOverrides: parsed.imageOverrides && typeof parsed.imageOverrides === 'object' ? parsed.imageOverrides : {},
-              priceBadgeMode: parsed.priceBadgeMode === 'psa10' ? 'psa10' : 'raw',
-              gridCols: [2, 3, 6].includes(parsed.gridCols) ? parsed.gridCols : 6
-            };
-          }
+          state = { ...state, ...parsed };
         }
       } catch (e) {
-        console.warn('Could not load saved state:', e);
+        console.warn('Storage load error:', e);
       }
     }
 
@@ -1516,23 +377,22 @@
           gridCols: state.gridCols
         }));
       } catch (e) {
-        console.warn('Could not save state:', e);
+        console.warn('Storage save error:', e);
       }
     }
 
     loadState();
 
     // =========================================================================
-    // 3. HELPERS (PRICES, URLS, TOAST)
+    // 3. HELPERS
     // =========================================================================
     function showToast(msg) {
       const el = document.getElementById('statusToast');
       const txt = document.getElementById('statusToastText');
-      if (!el || !txt) return;
       txt.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 3400);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
     }
 
     function getCardEffective(card) {
@@ -1598,7 +458,7 @@
     }
 
     // =========================================================================
-    // 4. OPTIONAL TCGDEX LIVE API SYNC (RAW EUR PRICES)
+    // 4. TCGDEX SYNC
     // =========================================================================
     async function syncSetWithTCGdex(setId, silent = false) {
       const set = MEGA_SETS.find(s => s.id === setId);
@@ -1613,83 +473,66 @@
             const data = await res.json();
             if (!data || !Array.isArray(data.cards) || data.cards.length === 0) continue;
 
-            let updatedCount = 0;
+            let updated = 0;
             for (const apiCard of data.cards) {
-              const localIdNum = parseInt(String(apiCard.localId || '').replace(/\D/g, ''), 10);
-              if (!localIdNum) continue;
-              const target = set.cards.find(c => c.index === localIdNum);
+              const idx = parseInt(String(apiCard.localId || '').replace(/\D/g, ''), 10);
+              if (!idx) continue;
+              const target = set.cards.find(c => c.index === idx);
               if (!target) continue;
-
-              const existing = state.priceOverrides[target.id] || {};
-              if (existing.manual) continue;
+              const prev = state.priceOverrides[target.id] || {};
+              if (prev.manual) continue;
 
               const cm = apiCard.pricing && apiCard.pricing.cardmarket;
               const liveEur = cm && (cm.trend || cm.avg30 || cm.avg7 || cm.low);
               if (typeof liveEur === 'number' && liveEur > 0) {
-                state.priceOverrides[target.id] = {
-                  ...existing,
-                  rawEur: Number(liveEur.toFixed(2)),
-                  live: true
-                };
-                updatedCount++;
+                state.priceOverrides[target.id] = { ...prev, rawEur: Number(liveEur.toFixed(2)), live: true };
+                updated++;
+              }
+              if (apiCard.image) {
+                state.imageOverrides[target.id] = `${apiCard.image}/high.webp`;
               }
             }
 
-            if (updatedCount > 0) {
+            if (updated > 0) {
               saveState();
               render();
-              if (!silent) showToast(`Synced ${updatedCount} live Cardmarket prices for ${set.name}!`);
+              if (!silent) showToast(`Synced ${updated} cards for ${set.name} via TCGdex!`);
               return true;
             }
-          } catch (_) {
-            // Continue fallback
-          }
+          } catch (_) {}
         }
       }
 
-      if (!silent) {
-        showToast(`${set.name} (${set.code}) is not indexed in TCGdex yet — using embedded scans & Cardmarket/PriceCharting links.`);
-      }
+      if (!silent) showToast(`${set.name} (${set.code}) is not in TCGdex yet — use 1:1 edit or Cardmarket/PriceCharting links.`);
       return false;
     }
 
     async function syncAllSetsWithTCGdex() {
       showToast('Checking TCGdex API across all 9 Japanese Mega sets...');
-      let syncedSets = 0;
-      for (const set of MEGA_SETS) {
-        const ok = await syncSetWithTCGdex(set.id, true);
-        if (ok) syncedSets++;
+      let count = 0;
+      for (const s of MEGA_SETS) {
+        if (await syncSetWithTCGdex(s.id, true)) count++;
       }
-      if (syncedSets > 0) {
-        showToast(`Synced live Cardmarket prices for ${syncedSets} set(s)!`);
-      } else {
-        showToast('New JP Mega sets (M1–M7) are not yet in TCGdex. Embedded Pokellector/Pokecardex scans & 1-click Cardmarket/PSA links are ready.');
-      }
+      showToast(count > 0
+        ? `Synced live data for ${count} set(s)!`
+        : 'New JP Mega sets (M1–M7) are not in TCGdex yet — direct Cardmarket/PSA links & 1:1 price editor are active.');
     }
 
     // =========================================================================
-    // 5. ACTIONS (BOOKMARK, GRADE, PRICE EDIT, NAVIGATION)
+    // 5. ACTIONS & NAVIGATION
     // =========================================================================
     function toggleBookmark(cardId, event) {
       if (event) event.stopPropagation();
-      if (state.owned[cardId]) {
-        delete state.owned[cardId];
-      } else {
-        state.owned[cardId] = { grade: 'raw', addedAt: Date.now() };
-      }
+      if (state.owned[cardId]) delete state.owned[cardId];
+      else state.owned[cardId] = { grade: 'raw', addedAt: Date.now() };
       saveState();
       render();
-      if (!document.getElementById('cardModal').classList.contains('hidden')) {
-        openCardModal(cardId);
-      }
+      if (!document.getElementById('cardModal').classList.contains('hidden')) openCardModal(cardId);
     }
 
     function setCardOwnership(cardId, grade) {
-      if (!grade) {
-        delete state.owned[cardId];
-      } else {
-        state.owned[cardId] = { grade, addedAt: Date.now() };
-      }
+      if (!grade) delete state.owned[cardId];
+      else state.owned[cardId] = { grade, addedAt: Date.now() };
       saveState();
       render();
       openCardModal(cardId);
@@ -1710,16 +553,13 @@
         manual: true
       };
 
-      if (customImg) {
-        state.imageOverrides[cardId] = customImg;
-      } else {
-        delete state.imageOverrides[cardId];
-      }
+      if (customImg) state.imageOverrides[cardId] = customImg;
+      else delete state.imageOverrides[cardId];
 
       saveState();
       render();
       openCardModal(cardId);
-      showToast('Saved 1:1 prices & card settings.');
+      showToast('Saved 1:1 prices & card image.');
     }
 
     function resetCardEdits(cardId) {
@@ -1728,7 +568,7 @@
       saveState();
       render();
       openCardModal(cardId);
-      showToast('Reset card to default values.');
+      showToast('Reset card to default.');
     }
 
     function navigateHome() {
@@ -1800,28 +640,27 @@
       });
       saveState();
       render();
-      showToast(ownedBool ? `Marked all ${set.cards.length} cards in ${set.name} as owned.` : `Cleared owned marks in ${set.name}.`);
+      showToast(ownedBool ? `Marked all cards in ${set.name} as owned.` : `Cleared owned cards in ${set.name}.`);
     }
 
     // =========================================================================
-    // 6. EXPORT / IMPORT JSON BACKUP
+    // 6. BACKUP JSON
     // =========================================================================
     function exportBackupJson() {
-      const payload = {
+      const blob = new Blob([JSON.stringify({
         app: 'Monprice-JP-Mega',
         exportedAt: new Date().toISOString(),
         owned: state.owned,
         priceOverrides: state.priceOverrides,
         imageOverrides: state.imageOverrides
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `monprice-jp-mega-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `monprice-jp-mega-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('Exported backup JSON file.');
+      showToast('Exported JSON backup.');
     }
 
     function importBackupJson(event) {
@@ -1836,20 +675,19 @@
           if (data.imageOverrides) state.imageOverrides = data.imageOverrides;
           saveState();
           render();
-          showToast('Backup restored successfully!');
-        } catch (err) {
-          showToast('Invalid JSON backup file.');
+          showToast('Backup restored!');
+        } catch (_) {
+          showToast('Invalid JSON file.');
         }
       };
       reader.readAsText(file);
     }
 
     // =========================================================================
-    // 7. MODALS (CARD DETAIL + QUICK JUMP)
+    // 7. MODALS
     // =========================================================================
     function openCardModal(cardId) {
-      let foundCard = null;
-      let foundSet = null;
+      let foundCard = null, foundSet = null;
       for (const s of MEGA_SETS) {
         const c = s.cards.find(x => x.id === cardId);
         if (c) { foundCard = c; foundSet = s; break; }
@@ -1859,10 +697,6 @@
       const card = getCardEffective(foundCard);
       const ownedEntry = getOwnedEntry(card.id);
       const links = buildExternalLinks(card, foundSet);
-
-      const rawDkk = card.rawEur * EUR_TO_DKK;
-      const psa9Dkk = card.psa9Usd * USD_TO_DKK;
-      const psa10Dkk = card.psa10Usd * USD_TO_DKK;
 
       const modal = document.getElementById('cardModal');
       const content = document.getElementById('cardModalContent');
@@ -1876,7 +710,6 @@
                 <span class="text-xs font-semibold text-mpMuted">${foundSet.name}</span>
                 <span class="text-xs font-mono text-mpMuted">• ${card.num}</span>
                 <span class="px-2 py-0.5 rounded border text-[11px] font-bold ${rarityBadgeStyle(card.rarity)}">${card.rarity}</span>
-                ${card.isLive ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold">● LIVE RAW</span>` : ''}
                 ${card.isManual ? `<span class="px-2 py-0.5 rounded-full bg-mpGold/15 text-mpGold border border-mpGold/30 text-[10px] font-bold">1:1 Edited</span>` : ''}
               </div>
               <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">${card.name}</h2>
@@ -1886,34 +719,18 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-5">
             <div class="sm:col-span-5 flex flex-col items-center">
-              <div class="w-52 sm:w-full max-w-[230px] card-aspect rounded-2xl overflow-hidden bg-mpCard border border-mpBorder shadow-2xl relative">
+              <div class="w-52 sm:w-full max-w-[230px] card-aspect rounded-2xl overflow-hidden bg-mpCard border border-mpBorder shadow-2xl">
                 <img src="${card.imageUrl}"
-                     onerror="if(this.src!=='${card.fallbackImageUrl}'){this.src='${card.fallbackImageUrl}';}else{this.style.display='none';}"
+                     onerror="if(this.src!=='${card.fallbackImageUrl}'){this.src='${card.fallbackImageUrl}';}"
                      alt="${card.name}"
                      class="w-full h-full object-cover" />
               </div>
 
               <div class="w-full grid grid-cols-2 gap-2 mt-3">
-                <a href="${links.cardmarket}" target="_blank" rel="noopener"
-                   class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-mpCard hover:bg-mpElevated border border-mpBorder hover:border-sky-400/50 text-xs font-semibold text-sky-400 transition">
-                  <span>Cardmarket</span>
-                  <span>↗</span>
-                </a>
-                <a href="${links.pricecharting}" target="_blank" rel="noopener"
-                   class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-mpCard hover:bg-mpElevated border border-mpBorder hover:border-mpGold/50 text-xs font-semibold text-mpGold transition">
-                  <span>PriceCharting</span>
-                  <span>↗</span>
-                </a>
-                <a href="${links.ebaySold}" target="_blank" rel="noopener"
-                   class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-mpCard hover:bg-mpElevated border border-mpBorder hover:border-emerald-400/50 text-xs font-semibold text-emerald-400 transition">
-                  <span>eBay PSA Sold</span>
-                  <span>↗</span>
-                </a>
-                <a href="${links.gallery}" target="_blank" rel="noopener"
-                   class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-mpCard hover:bg-mpElevated border border-mpBorder hover:border-white/30 text-xs font-semibold text-mpText transition">
-                  <span>Set Gallery</span>
-                  <span>↗</span>
-                </a>
+                <a href="${links.cardmarket}" target="_blank" rel="noopener" class="flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-mpCard hover:bg-mpElevated border border-mpBorder text-xs font-semibold text-sky-400">Cardmarket ↗</a>
+                <a href="${links.pricecharting}" target="_blank" rel="noopener" class="flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-mpCard hover:bg-mpElevated border border-mpBorder text-xs font-semibold text-mpGold">PriceCharting ↗</a>
+                <a href="${links.ebaySold}" target="_blank" rel="noopener" class="flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-mpCard hover:bg-mpElevated border border-mpBorder text-xs font-semibold text-emerald-400">eBay PSA Sold ↗</a>
+                <a href="${links.gallery}" target="_blank" rel="noopener" class="flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-mpCard hover:bg-mpElevated border border-mpBorder text-xs font-semibold text-mpText">Set Gallery ↗</a>
               </div>
             </div>
 
@@ -1921,27 +738,13 @@
               <div class="bg-mpCard border border-mpBorder rounded-2xl p-3.5">
                 <div class="flex items-center justify-between mb-2.5">
                   <span class="text-xs font-bold uppercase tracking-wider text-mpMuted">Collection Status</span>
-                  <span class="text-xs font-semibold ${ownedEntry ? 'text-mpGold' : 'text-mpMuted'}">
-                    ${ownedEntry ? `Owned (${ownedEntry.grade.toUpperCase()})` : 'Missing'}
-                  </span>
+                  <span class="text-xs font-semibold ${ownedEntry ? 'text-mpGold' : 'text-mpMuted'}">${ownedEntry ? `Owned (${ownedEntry.grade.toUpperCase()})` : 'Missing'}</span>
                 </div>
                 <div class="grid grid-cols-4 gap-1.5">
-                  <button onclick="setCardOwnership('${card.id}', null)"
-                    class="py-2 px-2 rounded-xl text-xs font-semibold border transition ${!ownedEntry ? 'bg-white/10 text-white border-white/30' : 'bg-mpBg text-mpMuted border-mpBorder hover:text-white'}">
-                    Missing
-                  </button>
-                  <button onclick="setCardOwnership('${card.id}', 'raw')"
-                    class="py-2 px-2 rounded-xl text-xs font-semibold border transition ${ownedEntry?.grade === 'raw' ? 'bg-mpGold text-black border-mpGold font-bold' : 'bg-mpBg text-mpMuted border-mpBorder hover:text-white'}">
-                    Raw
-                  </button>
-                  <button onclick="setCardOwnership('${card.id}', 'psa9')"
-                    class="py-2 px-2 rounded-xl text-xs font-semibold border transition ${ownedEntry?.grade === 'psa9' ? 'bg-mpGold text-black border-mpGold font-bold' : 'bg-mpBg text-mpMuted border-mpBorder hover:text-white'}">
-                    PSA 9
-                  </button>
-                  <button onclick="setCardOwnership('${card.id}', 'psa10')"
-                    class="py-2 px-2 rounded-xl text-xs font-semibold border transition ${ownedEntry?.grade === 'psa10' ? 'bg-mpGold text-black border-mpGold font-bold' : 'bg-mpBg text-mpMuted border-mpBorder hover:text-white'}">
-                    PSA 10
-                  </button>
+                  <button onclick="setCardOwnership('${card.id}', null)" class="py-2 px-2 rounded-xl text-xs font-semibold border ${!ownedEntry ? 'bg-white/10 text-white border-white/30' : 'bg-mpBg text-mpMuted border-mpBorder hover:text-white'}">Missing</button>
+                  <button onclick="setCardOwnership('${card.id}', 'raw')" class="py-2 px-2 rounded-xl text-xs font-semibold border ${ownedEntry?.grade === 'raw' ? 'bg-mpGold text-black border-mpGold font-bold' : 'bg-mpBg text-mpMuted border-mpBorder hover:text-white'}">Raw</button>
+                  <button onclick="setCardOwnership('${card.id}', 'psa9')" class="py-2 px-2 rounded-xl text-xs font-semibold border ${ownedEntry?.grade === 'psa9' ? 'bg-mpGold text-black border-mpGold font-bold' : 'bg-mpBg text-mpMuted border-mpBorder hover:text-white'}">PSA 9</button>
+                  <button onclick="setCardOwnership('${card.id}', 'psa10')" class="py-2 px-2 rounded-xl text-xs font-semibold border ${ownedEntry?.grade === 'psa10' ? 'bg-mpGold text-black border-mpGold font-bold' : 'bg-mpBg text-mpMuted border-mpBorder hover:text-white'}">PSA 10</button>
                 </div>
               </div>
 
@@ -1949,57 +752,49 @@
                 <div class="bg-mpCard border border-mpBorder rounded-2xl p-3">
                   <div class="text-[11px] font-semibold text-sky-400">Cardmarket Raw</div>
                   <div class="text-lg font-extrabold text-white mt-0.5">${formatEur(card.rawEur)}</div>
-                  <div class="text-[11px] text-mpMuted">${formatDkk(rawDkk)}</div>
+                  <div class="text-[11px] text-mpMuted">${formatDkk(card.rawEur * EUR_TO_DKK)}</div>
                 </div>
                 <div class="bg-mpCard border border-mpBorder rounded-2xl p-3">
                   <div class="text-[11px] font-semibold text-mpMuted">PSA 9 (eBay)</div>
                   <div class="text-lg font-extrabold text-white mt-0.5">${formatUsd(card.psa9Usd)}</div>
-                  <div class="text-[11px] text-mpMuted">${formatDkk(psa9Dkk)}</div>
+                  <div class="text-[11px] text-mpMuted">${formatDkk(card.psa9Usd * USD_TO_DKK)}</div>
                 </div>
                 <div class="bg-mpCard border border-mpGold/30 rounded-2xl p-3">
                   <div class="text-[11px] font-semibold text-mpGold">PSA 10 (eBay)</div>
                   <div class="text-lg font-extrabold text-mpGold mt-0.5">${formatUsd(card.psa10Usd)}</div>
-                  <div class="text-[11px] text-mpMuted">${formatDkk(psa10Dkk)}</div>
+                  <div class="text-[11px] text-mpMuted">${formatDkk(card.psa10Usd * USD_TO_DKK)}</div>
                 </div>
               </div>
 
               <div class="bg-mpCard border border-mpBorder rounded-2xl p-3.5 space-y-3">
                 <div class="flex items-center justify-between">
-                  <span class="text-xs font-bold uppercase tracking-wider text-mpMuted">1:1 Live Price & Scan Override</span>
+                  <span class="text-xs font-bold uppercase tracking-wider text-mpMuted">1:1 Live Price & Image Override</span>
                   ${(card.isManual || state.imageOverrides[card.id]) ? `<button onclick="resetCardEdits('${card.id}')" class="text-[11px] text-red-400 hover:underline">Reset</button>` : ''}
                 </div>
                 <div class="grid grid-cols-3 gap-2">
                   <div>
                     <label class="block text-[11px] text-mpMuted mb-1">Raw (€ EUR)</label>
-                    <input id="editRawEur" type="number" step="0.01" value="${card.rawEur}"
-                      class="w-full bg-mpBg border border-mpBorder focus:border-mpGold rounded-xl px-2.5 py-1.5 text-xs text-white outline-none" />
+                    <input id="editRawEur" type="number" step="0.01" value="${card.rawEur}" class="w-full bg-mpBg border border-mpBorder focus:border-mpGold rounded-xl px-2.5 py-1.5 text-xs text-white outline-none" />
                   </div>
                   <div>
                     <label class="block text-[11px] text-mpMuted mb-1">PSA 9 ($ USD)</label>
-                    <input id="editPsa9Usd" type="number" step="1" value="${card.psa9Usd}"
-                      class="w-full bg-mpBg border border-mpBorder focus:border-mpGold rounded-xl px-2.5 py-1.5 text-xs text-white outline-none" />
+                    <input id="editPsa9Usd" type="number" step="1" value="${card.psa9Usd}" class="w-full bg-mpBg border border-mpBorder focus:border-mpGold rounded-xl px-2.5 py-1.5 text-xs text-white outline-none" />
                   </div>
                   <div>
                     <label class="block text-[11px] text-mpMuted mb-1">PSA 10 ($ USD)</label>
-                    <input id="editPsa10Usd" type="number" step="1" value="${card.psa10Usd}"
-                      class="w-full bg-mpBg border border-mpBorder focus:border-mpGold rounded-xl px-2.5 py-1.5 text-xs text-white outline-none" />
+                    <input id="editPsa10Usd" type="number" step="1" value="${card.psa10Usd}" class="w-full bg-mpBg border border-mpBorder focus:border-mpGold rounded-xl px-2.5 py-1.5 text-xs text-white outline-none" />
                   </div>
                 </div>
                 <div>
-                  <label class="block text-[11px] text-mpMuted mb-1">Custom Card Image URL (Optional)</label>
-                  <input id="editImageUrl" type="url" value="${state.imageOverrides[card.id] || ''}" placeholder="https://..."
-                    class="w-full bg-mpBg border border-mpBorder focus:border-mpGold rounded-xl px-2.5 py-1.5 text-xs text-white placeholder-mpMuted/60 outline-none" />
+                  <label class="block text-[11px] text-mpMuted mb-1">Image URL (Optional)</label>
+                  <input id="editImageUrl" type="url" value="${state.imageOverrides[card.id] || ''}" placeholder="https://..." class="w-full bg-mpBg border border-mpBorder focus:border-mpGold rounded-xl px-2.5 py-1.5 text-xs text-white placeholder-mpMuted/60 outline-none" />
                 </div>
-                <button onclick="saveCardEdits('${card.id}')"
-                  class="w-full py-2.5 rounded-xl bg-mpGold hover:bg-mpGoldDark text-black font-bold text-xs transition">
-                  Save 1:1 Prices
-                </button>
+                <button onclick="saveCardEdits('${card.id}')" class="w-full py-2.5 rounded-xl bg-mpGold hover:bg-mpGoldDark text-black font-bold text-xs transition">Save 1:1 Prices</button>
               </div>
             </div>
           </div>
         </div>
       `;
-
       modal.classList.remove('hidden');
     }
 
@@ -2012,8 +807,7 @@
       list.innerHTML = MEGA_SETS.map(set => {
         const ownedCount = set.cards.filter(c => !!state.owned[c.id]).length;
         return `
-          <button onclick="closeQuickJumpModal(); openSet('${set.id}')"
-            class="w-full flex items-center justify-between p-3 rounded-2xl bg-mpCard hover:bg-mpElevated border border-mpBorder text-left transition">
+          <button onclick="closeQuickJumpModal(); openSet('${set.id}')" class="w-full flex items-center justify-between p-3 rounded-2xl bg-mpCard hover:bg-mpElevated border border-mpBorder text-left">
             <div>
               <div class="flex items-center gap-2">
                 <span class="px-1.5 py-0.5 rounded bg-mpBg text-[11px] font-bold text-mpGold border border-mpBorder">${set.code}</span>
@@ -2033,27 +827,19 @@
     }
 
     // =========================================================================
-    // 8. RENDERING VIEWS
+    // 8. RENDERING
     // =========================================================================
     function updateNavHighlights() {
       ['home', 'collection', 'portfolio', 'tools'].forEach(t => {
         const active = (state.tab === t) || (t === 'home' && state.tab === 'set');
         const dEl = document.getElementById(`nav-desktop-${t}`);
         const mEl = document.getElementById(`nav-mobile-${t}`);
-        if (dEl) {
-          dEl.className = active
-            ? 'px-4 py-1.5 rounded-full text-xs font-bold bg-mpGold text-black transition'
-            : 'px-4 py-1.5 rounded-full text-xs font-semibold text-mpMuted hover:text-white transition';
-        }
-        if (mEl) {
-          mEl.className = active
-            ? 'flex flex-col items-center justify-center gap-1 text-mpGold'
-            : 'flex flex-col items-center justify-center gap-1 text-mpMuted';
-        }
+        if (dEl) dEl.className = active ? 'px-4 py-1.5 rounded-full text-xs font-bold bg-mpGold text-black transition' : 'px-4 py-1.5 rounded-full text-xs font-semibold text-mpMuted hover:text-white transition';
+        if (mEl) mEl.className = active ? 'p-2.5 rounded-full bg-mpGold/15 text-mpGold transition' : 'p-2.5 rounded-full text-mpMuted hover:text-white transition';
       });
     }
 
-    function renderProgressRing(owned, total, size = 24) {
+    function renderProgressRing(owned, total, size = 22) {
       const pct = total > 0 ? Math.min(100, Math.round((owned / total) * 100)) : 0;
       const r = 9;
       const circ = 2 * Math.PI * r;
@@ -2061,8 +847,7 @@
       return `
         <svg width="${size}" height="${size}" viewBox="0 0 24 24" class="-rotate-90 shrink-0">
           <circle cx="12" cy="12" r="${r}" stroke="#2C2C32" stroke-width="3" fill="none" />
-          <circle cx="12" cy="12" r="${r}" stroke="#F5A623" stroke-width="3" fill="none"
-            stroke-dasharray="${circ}" stroke-dashoffset="${offset}" stroke-linecap="round" />
+          <circle cx="12" cy="12" r="${r}" stroke="#F5A623" stroke-width="3" fill="none" stroke-dasharray="${circ}" stroke-dashoffset="${offset}" stroke-linecap="round" />
         </svg>
       `;
     }
@@ -2071,50 +856,30 @@
       const card = getCardEffective(rawCard);
       const ownedEntry = getOwnedEntry(card.id);
       const isOwned = !!ownedEntry;
-      const priceLabel = state.priceBadgeMode === 'psa10'
-        ? formatUsd(card.psa10Usd)
-        : formatEur(card.rawEur);
+      const priceLabel = state.priceBadgeMode === 'psa10' ? formatUsd(card.psa10Usd) : formatEur(card.rawEur);
 
       return `
-        <div onclick="openCardModal('${card.id}')"
-          class="group relative rounded-2xl overflow-hidden bg-mpCard border ${isOwned ? 'border-mpGold/70 shadow-[0_0_0_1px_rgba(245,166,35,0.25)]' : 'border-mpBorder hover:border-white/25'} cursor-pointer transition-all duration-150 flex flex-col">
+        <div onclick="openCardModal('${card.id}')" class="group relative rounded-2xl overflow-hidden bg-mpCard border ${isOwned ? 'border-mpGold/70' : 'border-mpBorder hover:border-white/25'} cursor-pointer transition flex flex-col">
           <div class="relative w-full card-aspect bg-[#19191D] overflow-hidden">
-            <img src="${card.imageUrl}"
-                 loading="lazy"
-                 onerror="if(this.src!=='${card.fallbackImageUrl}'){this.src='${card.fallbackImageUrl}';}else{this.style.opacity='0.15';}"
-                 alt="${card.name}"
-                 class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200" />
-
+            <img src="${card.imageUrl}" loading="lazy" onerror="if(this.src!=='${card.fallbackImageUrl}'){this.src='${card.fallbackImageUrl}';}" alt="${card.name}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200" />
             <div class="absolute top-1.5 left-1.5 flex items-center gap-1">
-              ${showSetBadge ? `<span class="px-1.5 py-0.5 rounded bg-black/75 backdrop-blur-md text-[9px] font-extrabold text-mpGold border border-white/10">${card.setId}</span>` : ''}
-              <span class="px-1.5 py-0.5 rounded bg-black/75 backdrop-blur-md text-[9px] font-bold text-white/90 border border-white/10">${card.rarity}</span>
+              ${showSetBadge ? `<span class="px-1.5 py-0.5 rounded bg-black/75 text-[9px] font-extrabold text-mpGold border border-white/10">${card.setId}</span>` : ''}
+              <span class="px-1.5 py-0.5 rounded bg-black/75 text-[9px] font-bold text-white/90 border border-white/10">${card.rarity}</span>
             </div>
-
-            ${ownedEntry && ownedEntry.grade !== 'raw' ? `
-              <div class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-mpGold text-black text-[9px] font-black uppercase shadow">
-                ${ownedEntry.grade}
-              </div>
-            ` : ''}
-
-            <button onclick="toggleBookmark('${card.id}', event)"
-              title="${isOwned ? 'Remove from collection' : 'Mark as owned'}"
-              class="absolute bottom-1.5 right-1.5 w-7 h-7 rounded-lg flex items-center justify-center shadow-lg transition ${isOwned ? 'bg-mpGold text-black' : 'bg-black/75 text-white/80 hover:bg-mpGold hover:text-black border border-white/15'}">
+            ${ownedEntry && ownedEntry.grade !== 'raw' ? `<div class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-mpGold text-black text-[9px] font-black uppercase">${ownedEntry.grade}</div>` : ''}
+            <button onclick="toggleBookmark('${card.id}', event)" class="absolute bottom-1.5 right-1.5 w-7 h-7 rounded-lg flex items-center justify-center shadow-lg ${isOwned ? 'bg-mpGold text-black' : 'bg-black/75 text-white/80 hover:bg-mpGold hover:text-black border border-white/15'}">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="${isOwned ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.4">
-                <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z" />
+                <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/>
               </svg>
             </button>
           </div>
-
           <div class="p-2 flex items-center justify-between gap-1 bg-mpCard">
             <div class="min-w-0">
-              <div class="text-[11px] font-bold text-white truncate leading-tight">${card.name}</div>
-              <div class="text-[10px] font-mono text-mpMuted leading-tight mt-0.5">${card.num}</div>
+              <div class="text-[11px] font-bold text-white truncate">${card.name}</div>
+              <div class="text-[10px] font-mono text-mpMuted">${card.num}</div>
             </div>
-            <div class="shrink-0 text-right">
-              <div class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md ${state.priceBadgeMode === 'psa10' ? 'bg-mpGold/15 text-mpGold' : 'bg-sky-500/15 text-sky-300'} text-[10px] font-extrabold">
-                ${card.isLive && state.priceBadgeMode === 'raw' ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>' : ''}
-                <span>${priceLabel}</span>
-              </div>
+            <div class="shrink-0">
+              <span class="inline-block px-1.5 py-0.5 rounded-md ${state.priceBadgeMode === 'psa10' ? 'bg-mpGold/15 text-mpGold' : 'bg-sky-500/15 text-sky-300'} text-[10px] font-extrabold">${priceLabel}</span>
             </div>
           </div>
         </div>
@@ -2124,36 +889,27 @@
     function renderHomeView() {
       const totalCardsAll = MEGA_SETS.reduce((acc, s) => acc + s.cards.length, 0);
       const totalOwnedAll = Object.keys(state.owned).length;
-      const totalValueDkk = MEGA_SETS.reduce((acc, s) => {
-        return acc + s.cards.reduce((sum, c) => sum + getOwnedCardValueDkk(c), 0);
-      }, 0);
+      const totalValueDkk = MEGA_SETS.reduce((acc, s) => acc + s.cards.reduce((sum, c) => sum + getOwnedCardValueDkk(c), 0), 0);
 
       if (state.globalSearch.length >= 2) {
         const q = state.globalSearch.toLowerCase();
-        const matchingCards = [];
-        MEGA_SETS.forEach(s => {
-          s.cards.forEach(c => {
-            if (c.name.toLowerCase().includes(q) || c.num.toLowerCase().includes(q) || s.name.toLowerCase().includes(q) || s.code.toLowerCase().includes(q)) {
-              matchingCards.push(c);
-            }
-          });
-        });
-
+        const matching = [];
+        MEGA_SETS.forEach(s => s.cards.forEach(c => {
+          if (c.name.toLowerCase().includes(q) || c.num.toLowerCase().includes(q) || s.name.toLowerCase().includes(q) || s.code.toLowerCase().includes(q)) {
+            matching.push(c);
+          }
+        }));
         return `
           <div class="space-y-4">
-            <div class="flex items-center justify-between flex-wrap gap-2">
-              <div>
-                <h1 class="text-lg sm:text-xl font-extrabold text-white">Search Results for "${state.globalSearch}"</h1>
-                <p class="text-xs text-mpMuted">${matchingCards.length} matching cards across all 9 Japanese Mega sets</p>
-              </div>
-              <div class="flex items-center gap-1.5 bg-mpCard p-1 rounded-xl border border-mpBorder">
-                <button onclick="setPriceBadgeMode('raw')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${state.priceBadgeMode === 'raw' ? 'bg-mpGold text-black' : 'text-mpMuted hover:text-white'}">Raw €</button>
-                <button onclick="setPriceBadgeMode('psa10')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${state.priceBadgeMode === 'psa10' ? 'bg-mpGold text-black' : 'text-mpMuted hover:text-white'}">PSA 10 $</button>
+            <div class="flex items-center justify-between">
+              <h1 class="text-lg font-extrabold text-white">Results for "${state.globalSearch}" (${matching.length})</h1>
+              <div class="flex items-center gap-1 bg-mpCard p-1 rounded-xl border border-mpBorder">
+                <button onclick="setPriceBadgeMode('raw')" class="px-2.5 py-1 rounded-lg text-xs font-bold ${state.priceBadgeMode === 'raw' ? 'bg-mpGold text-black' : 'text-mpMuted'}">Raw €</button>
+                <button onclick="setPriceBadgeMode('psa10')" class="px-2.5 py-1 rounded-lg text-xs font-bold ${state.priceBadgeMode === 'psa10' ? 'bg-mpGold text-black' : 'text-mpMuted'}">PSA 10 $</button>
               </div>
             </div>
-
             <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-2.5 sm:gap-3.5">
-              ${matchingCards.slice(0, 120).map(c => renderCardTile(c, true)).join('')}
+              ${matching.slice(0, 120).map(c => renderCardTile(c, true)).join('')}
             </div>
           </div>
         `;
@@ -2163,17 +919,14 @@
         <div class="space-y-6">
           <div class="bg-mpCard border border-mpBorder rounded-3xl p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <div class="flex items-center gap-2">
-                <span class="text-xs font-bold uppercase tracking-wider text-mpGold">Japanese Mega Evolution Era</span>
-                <span class="text-xs text-mpMuted">• 9 Master Sets</span>
-              </div>
-              <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight mt-1">Mega Sets</h1>
+              <div class="text-xs font-bold uppercase tracking-wider text-mpGold">Japanese Mega Evolution Era • 9 Sets</div>
+              <h1 class="text-2xl sm:text-3xl font-black text-white mt-1">Mega Sets</h1>
               <p class="text-xs sm:text-sm text-mpMuted mt-1">Track owned vs. missing cards, Cardmarket Raw (€) and PriceCharting / eBay PSA prices.</p>
             </div>
-            <div class="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
+            <div class="grid grid-cols-3 gap-2.5 shrink-0">
               <div class="bg-mpBg border border-mpBorder rounded-2xl px-3.5 py-2.5">
                 <div class="text-[11px] text-mpMuted">Owned</div>
-                <div class="text-base sm:text-lg font-extrabold text-white mt-0.5">${totalOwnedAll} <span class="text-xs font-normal text-mpMuted">/ ${totalCardsAll}</span></div>
+                <div class="text-base sm:text-lg font-extrabold text-white mt-0.5">${totalOwnedAll}/${totalCardsAll}</div>
               </div>
               <div class="bg-mpBg border border-mpBorder rounded-2xl px-3.5 py-2.5">
                 <div class="text-[11px] text-mpMuted">Completion</div>
@@ -2195,33 +948,27 @@
             ${MEGA_SETS.map(set => {
               const ownedCount = set.cards.filter(c => !!state.owned[c.id]).length;
               const total = set.cards.length;
-              const coverCard = set.cards[total - 1] || set.cards[0];
-              const setMasterEur = set.cards.reduce((sum, c) => sum + getCardEffective(c).rawEur, 0);
+              const cover = set.cards[total - 1] || set.cards[0];
+              const masterEur = set.cards.reduce((sum, c) => sum + getCardEffective(c).rawEur, 0);
 
               return `
-                <div onclick="openSet('${set.id}')"
-                  class="group bg-mpCard hover:bg-mpElevated border border-mpBorder hover:border-mpGold/60 rounded-3xl p-4 cursor-pointer transition-all flex flex-col justify-between relative overflow-hidden">
-                  <div class="flex items-center justify-between gap-2 z-10">
-                    <span class="px-2.5 py-1 rounded-lg bg-[#2A2A30] text-xs font-extrabold text-white tracking-wide">${set.code}</span>
+                <div onclick="openSet('${set.id}')" class="group bg-mpCard hover:bg-mpElevated border border-mpBorder hover:border-mpGold/60 rounded-3xl p-4 cursor-pointer transition relative overflow-hidden">
+                  <div class="flex items-center justify-between gap-2 z-10 relative">
+                    <span class="px-2.5 py-1 rounded-lg bg-[#2A2A30] text-xs font-extrabold text-white">${set.code}</span>
                     <div class="flex items-center gap-2">
                       <span class="text-xs font-bold text-mpMuted">${ownedCount} / ${total}</span>
                       ${renderProgressRing(ownedCount, total, 22)}
                     </div>
                   </div>
-
-                  <div class="my-5 flex flex-col items-center text-center z-10">
-                    <div class="w-16 h-22 rounded-xl overflow-hidden border border-white/10 shadow-lg mb-3 bg-mpBg group-hover:scale-105 transition-transform">
-                      <img src="${coverCard.imageUrl}"
-                           onerror="this.src='${coverCard.fallbackImageUrl}'"
-                           alt="${set.name}"
-                           class="w-full h-full object-cover" />
+                  <div class="my-5 flex flex-col items-center text-center z-10 relative">
+                    <div class="w-16 h-22 rounded-xl overflow-hidden border border-white/10 shadow-lg mb-3 bg-mpBg">
+                      <img src="${cover.imageUrl}" onerror="this.src='${cover.fallbackImageUrl}'" alt="${set.name}" class="w-full h-full object-cover" />
                     </div>
-                    <div class="font-jp text-xs sm:text-sm font-black tracking-tight" style="color: ${set.accent}">${set.jpName}</div>
-                    <h3 class="text-base sm:text-lg font-extrabold text-white mt-0.5 leading-snug">${set.name}</h3>
-                    <div class="text-xs text-mpMuted mt-1">${total} cards • Master ${formatEur(setMasterEur)}</div>
+                    <div class="font-jp text-xs sm:text-sm font-black" style="color: ${set.accent}">${set.jpName}</div>
+                    <h3 class="text-base sm:text-lg font-extrabold text-white mt-0.5">${set.name}</h3>
+                    <div class="text-xs text-mpMuted mt-1">${total} cards • Master ${formatEur(masterEur)}</div>
                   </div>
-
-                  <div class="absolute inset-0 bg-gradient-to-br ${set.badgeBg} opacity-25 group-hover:opacity-45 transition pointer-events-none"></div>
+                  <div class="absolute inset-0 bg-gradient-to-br ${set.badgeBg} opacity-25 group-hover:opacity-40 transition pointer-events-none"></div>
                 </div>
               `;
             }).join('')}
@@ -2238,30 +985,20 @@
       const ownedDkk = set.cards.reduce((sum, c) => sum + getOwnedCardValueDkk(c), 0);
 
       let filtered = set.cards.map(getCardEffective);
-      if (state.ownershipFilter === 'owned') {
-        filtered = filtered.filter(c => !!state.owned[c.id]);
-      } else if (state.ownershipFilter === 'missing') {
-        filtered = filtered.filter(c => !state.owned[c.id]);
-      }
+      if (state.ownershipFilter === 'owned') filtered = filtered.filter(c => !!state.owned[c.id]);
+      else if (state.ownershipFilter === 'missing') filtered = filtered.filter(c => !state.owned[c.id]);
 
-      if (state.rarityFilter !== 'ALL') {
-        filtered = filtered.filter(c => c.rarity === state.rarityFilter);
-      }
+      if (state.rarityFilter !== 'ALL') filtered = filtered.filter(c => c.rarity === state.rarityFilter);
 
       if (state.setSearch.trim()) {
         const q = state.setSearch.trim().toLowerCase();
         filtered = filtered.filter(c => c.name.toLowerCase().includes(q) || c.num.toLowerCase().includes(q));
       }
 
-      if (state.sortBy === 'price-desc') {
-        filtered.sort((a, b) => (state.priceBadgeMode === 'psa10' ? b.psa10Usd - a.psa10Usd : b.rawEur - a.rawEur));
-      } else if (state.sortBy === 'price-asc') {
-        filtered.sort((a, b) => (state.priceBadgeMode === 'psa10' ? a.psa10Usd - b.psa10Usd : a.rawEur - b.rawEur));
-      } else if (state.sortBy === 'name') {
-        filtered.sort((a, b) => a.name.localeCompare(b.name));
-      } else {
-        filtered.sort((a, b) => a.index - b.index);
-      }
+      if (state.sortBy === 'price-desc') filtered.sort((a, b) => (state.priceBadgeMode === 'psa10' ? b.psa10Usd - a.psa10Usd : b.rawEur - a.rawEur));
+      else if (state.sortBy === 'price-asc') filtered.sort((a, b) => (state.priceBadgeMode === 'psa10' ? a.psa10Usd - b.psa10Usd : a.rawEur - b.rawEur));
+      else if (state.sortBy === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name));
+      else filtered.sort((a, b) => a.index - b.index);
 
       const gridClass = state.gridCols === 2
         ? 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4'
@@ -2272,36 +1009,24 @@
       return `
         <div class="space-y-4">
           <div class="flex items-center justify-between gap-2">
-            <button onclick="navigateHome()" class="inline-flex items-center gap-2 text-white hover:text-mpGold font-bold text-base sm:text-lg transition">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                <path d="M19 12H5M12 19l-7-7 7-7" />
-              </svg>
+            <button onclick="navigateHome()" class="inline-flex items-center gap-2 text-white hover:text-mpGold font-bold text-base sm:text-lg">
+              <span>←</span>
               <span>${set.name}</span>
               <span class="font-jp text-xs text-mpMuted hidden sm:inline">(${set.jpName})</span>
             </button>
-
             <div class="flex items-center gap-2">
-              <button onclick="syncSetWithTCGdex('${set.id}')"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-mpCard hover:bg-mpElevated border border-mpBorder hover:border-emerald-400/50 text-xs font-semibold text-emerald-400 transition">
-                <span>↻ Sync TCGdex</span>
-              </button>
-              <button onclick="setOwnershipFilter(state.ownershipFilter === 'owned' ? 'all' : 'owned')"
-                title="Toggle Owned Filter"
-                class="w-9 h-9 rounded-full flex items-center justify-center border transition ${state.ownershipFilter === 'owned' ? 'bg-mpGold text-black border-mpGold' : 'bg-mpCard text-mpGold border-mpBorder hover:border-mpGold'}">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z" />
-                </svg>
-              </button>
+              <button onclick="syncSetWithTCGdex('${set.id}')" class="px-3 py-1.5 rounded-full bg-mpCard hover:bg-mpElevated border border-mpBorder text-xs font-semibold text-emerald-400">↻ Sync TCGdex</button>
+              <button onclick="setOwnershipFilter(state.ownershipFilter === 'owned' ? 'all' : 'owned')" class="px-3 py-1.5 rounded-full text-xs font-bold border ${state.ownershipFilter === 'owned' ? 'bg-mpGold text-black border-mpGold' : 'bg-mpCard text-mpGold border-mpBorder'}">Owned</button>
             </div>
           </div>
 
           <div class="bg-mpCard border border-mpBorder rounded-3xl p-4 sm:p-5 space-y-4">
             <div class="flex items-center justify-between flex-wrap gap-2">
-              <div class="flex items-center gap-2.5">
-                <span class="text-xs font-semibold text-mpMuted">Set</span>
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-mpMuted">Set</span>
                 <span class="px-2.5 py-0.5 rounded-full bg-mpElevated text-xs font-extrabold text-white">${set.code}</span>
-                <span class="text-sm" title="Japanese Edition">🇯🇵</span>
-                <span class="text-xs text-mpMuted">• Released ${set.releaseDate}</span>
+                <span>🇯🇵</span>
+                <span class="text-xs text-mpMuted">• ${set.releaseDate}</span>
               </div>
               <div class="flex items-center gap-2">
                 <span class="text-sm font-extrabold text-white">${ownedCount} / ${totalCount}</span>
@@ -2313,7 +1038,7 @@
               <div class="bg-mpBg border border-mpBorder rounded-2xl p-3.5 flex items-center justify-between">
                 <div>
                   <div class="text-xs text-mpMuted">Master Set Value (Raw €)</div>
-                  <div class="text-[11px] text-mpMuted/70 mt-0.5">All ${totalCount} cards combined</div>
+                  <div class="text-[11px] text-mpMuted/70">All ${totalCount} cards</div>
                 </div>
                 <div class="text-right">
                   <div class="text-lg font-extrabold text-white">${formatEur(masterRawEur)}</div>
@@ -2322,253 +1047,167 @@
               </div>
               <div class="bg-mpBg border border-mpBorder rounded-2xl p-3.5 flex items-center justify-between">
                 <div>
-                  <div class="text-xs text-mpMuted">Your Owned Value in ${set.code}</div>
-                  <div class="text-[11px] text-mpMuted/70 mt-0.5">Based on Raw / PSA 9 / PSA 10</div>
+                  <div class="text-xs text-mpMuted">Your Owned Value (${set.code})</div>
+                  <div class="text-[11px] text-mpMuted/70">Raw / PSA 9 / PSA 10</div>
                 </div>
                 <div class="text-right">
                   <div class="text-lg font-extrabold text-mpGold">${formatDkk(ownedDkk)}</div>
-                  <div class="text-[11px] text-mpMuted">${ownedCount} cards owned</div>
+                  <div class="text-[11px] text-mpMuted">${ownedCount} owned</div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="space-y-2.5">
-            <div class="flex flex-col sm:flex-row gap-2">
-              <div class="relative flex-1">
-                <svg class="w-4 h-4 text-mpMuted absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <circle cx="11" cy="11" r="8" />
-                  <path d="M21 21l-4.35-4.35" />
-                </svg>
-                <input type="text" value="${state.setSearch}" oninput="state.setSearch = this.value; render();"
-                  placeholder="Search ${set.name} by Pokémon name or #..."
-                  class="w-full bg-mpCard border border-mpBorder focus:border-mpGold rounded-full pl-9 pr-4 py-2 text-xs sm:text-sm text-white placeholder-mpMuted outline-none transition" />
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="text" value="${state.setSearch}" oninput="state.setSearch = this.value; render();" placeholder="Search ${set.name} by name or #..." class="flex-1 bg-mpCard border border-mpBorder focus:border-mpGold rounded-full px-4 py-2 text-xs sm:text-sm text-white placeholder-mpMuted outline-none" />
+            <div class="flex items-center gap-2 justify-between sm:justify-end">
+              <div class="flex items-center bg-mpCard p-1 rounded-full border border-mpBorder">
+                <button onclick="setPriceBadgeMode('raw')" class="px-3 py-1 rounded-full text-xs font-bold ${state.priceBadgeMode === 'raw' ? 'bg-mpGold text-black' : 'text-mpMuted'}">Raw €</button>
+                <button onclick="setPriceBadgeMode('psa10')" class="px-3 py-1 rounded-full text-xs font-bold ${state.priceBadgeMode === 'psa10' ? 'bg-mpGold text-black' : 'text-mpMuted'}">PSA 10 $</button>
               </div>
-
-              <div class="flex items-center gap-2 justify-between sm:justify-end">
-                <div class="flex items-center bg-mpCard p-1 rounded-full border border-mpBorder">
-                  <button onclick="setPriceBadgeMode('raw')"
-                    class="px-3 py-1 rounded-full text-xs font-bold transition ${state.priceBadgeMode === 'raw' ? 'bg-mpGold text-black' : 'text-mpMuted hover:text-white'}">
-                    Raw €
-                  </button>
-                  <button onclick="setPriceBadgeMode('psa10')"
-                    class="px-3 py-1 rounded-full text-xs font-bold transition ${state.priceBadgeMode === 'psa10' ? 'bg-mpGold text-black' : 'text-mpMuted hover:text-white'}">
-                    PSA 10 $
-                  </button>
-                </div>
-
-                <div class="flex items-center bg-mpCard p-1 rounded-full border border-mpBorder">
-                  ${[2, 3, 6].map(cols => `
-                    <button onclick="setGridCols(${cols})"
-                      class="px-2.5 py-1 rounded-full text-xs font-bold transition ${state.gridCols === cols ? 'bg-mpElevated text-white' : 'text-mpMuted hover:text-white'}">
-                      ${cols}x
-                    </button>
-                  `).join('')}
-                </div>
-              </div>
-            </div>
-
-            <div class="flex items-center justify-between gap-2 overflow-x-auto no-scrollbar pb-1">
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button onclick="setOwnershipFilter('all')" class="px-3 py-1.5 rounded-full text-xs font-bold border transition ${state.ownershipFilter === 'all' ? 'bg-mpGold text-black border-mpGold' : 'bg-mpCard text-mpMuted border-mpBorder hover:text-white'}">
-                  All (${totalCount})
-                </button>
-                <button onclick="setOwnershipFilter('owned')" class="px-3 py-1.5 rounded-full text-xs font-bold border transition ${state.ownershipFilter === 'owned' ? 'bg-mpGold text-black border-mpGold' : 'bg-mpCard text-mpMuted border-mpBorder hover:text-white'}">
-                  Owned (${ownedCount})
-                </button>
-                <button onclick="setOwnershipFilter('missing')" class="px-3 py-1.5 rounded-full text-xs font-bold border transition ${state.ownershipFilter === 'missing' ? 'bg-mpGold text-black border-mpGold' : 'bg-mpCard text-mpMuted border-mpBorder hover:text-white'}">
-                  Missing (${totalCount - ownedCount})
-                </button>
-
-                <select onchange="state.rarityFilter = this.value; render();"
-                  class="bg-mpCard border border-mpBorder rounded-full px-3 py-1.5 text-xs font-semibold text-white outline-none">
-                  <option value="ALL" ${state.rarityFilter === 'ALL' ? 'selected' : ''}>All Rarities</option>
-                  ${['C', 'U', 'R', 'RR', 'AR', 'SR', 'SAR', 'UR', 'MUR'].map(r => `
-                    <option value="${r}" ${state.rarityFilter === r ? 'selected' : ''}>${r}</option>
-                  `).join('')}
-                </select>
-
-                <select onchange="state.sortBy = this.value; render();"
-                  class="bg-mpCard border border-mpBorder rounded-full px-3 py-1.5 text-xs font-semibold text-white outline-none">
-                  <option value="num" ${state.sortBy === 'num' ? 'selected' : ''}>Sort: # Number</option>
-                  <option value="price-desc" ${state.sortBy === 'price-desc' ? 'selected' : ''}>Price: High → Low</option>
-                  <option value="price-asc" ${state.sortBy === 'price-asc' ? 'selected' : ''}>Price: Low → High</option>
-                  <option value="name" ${state.sortBy === 'name' ? 'selected' : ''}>Name: A → Z</option>
-                </select>
-              </div>
-
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button onclick="markAllInSet('${set.id}', true)" class="px-2.5 py-1.5 rounded-full bg-mpCard hover:bg-mpElevated border border-mpBorder text-[11px] font-semibold text-mpText transition">
-                  Mark All Owned
-                </button>
-                ${ownedCount > 0 ? `
-                  <button onclick="markAllInSet('${set.id}', false)" class="px-2.5 py-1.5 rounded-full bg-mpCard hover:bg-red-500/15 border border-mpBorder hover:border-red-500/40 text-[11px] font-semibold text-red-400 transition">
-                    Clear Set
-                  </button>
-                ` : ''}
+              <div class="flex items-center bg-mpCard p-1 rounded-full border border-mpBorder">
+                ${[2, 3, 6].map(cols => `<button onclick="setGridCols(${cols})" class="px-2.5 py-1 rounded-full text-xs font-bold ${state.gridCols === cols ? 'bg-mpElevated text-white' : 'text-mpMuted'}">${cols}x</button>`).join('')}
               </div>
             </div>
           </div>
 
-          ${filtered.length === 0 ? `
-            <div class="bg-mpCard border border-mpBorder rounded-3xl p-10 text-center space-y-2">
-              <div class="text-sm font-bold text-white">No cards match your current filter</div>
-              <p class="text-xs text-mpMuted">Try clearing your search or switching back to "All".</p>
+          <div class="flex items-center justify-between gap-2 overflow-x-auto no-scrollbar pb-1">
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="setOwnershipFilter('all')" class="px-3 py-1.5 rounded-full text-xs font-bold border ${state.ownershipFilter === 'all' ? 'bg-white text-black border-white' : 'bg-mpCard text-mpMuted border-mpBorder'}">All (${totalCount})</button>
+              <button onclick="setOwnershipFilter('owned')" class="px-3 py-1.5 rounded-full text-xs font-bold border ${state.ownershipFilter === 'owned' ? 'bg-mpGold text-black border-mpGold' : 'bg-mpCard text-mpMuted border-mpBorder'}">Owned (${ownedCount})</button>
+              <button onclick="setOwnershipFilter('missing')" class="px-3 py-1.5 rounded-full text-xs font-bold border ${state.ownershipFilter === 'missing' ? 'bg-red-500/20 text-red-300 border-red-500/40' : 'bg-mpCard text-mpMuted border-mpBorder'}">Missing (${totalCount - ownedCount})</button>
             </div>
-          ` : `
-            <div class="grid ${gridClass} gap-2.5 sm:gap-3.5">
-              ${filtered.map(c => renderCardTile(c, false)).join('')}
+            <div class="flex items-center gap-1.5 shrink-0">
+              <select onchange="state.rarityFilter = this.value; render();" class="bg-mpCard border border-mpBorder rounded-full px-3 py-1.5 text-xs font-semibold text-white outline-none">
+                <option value="ALL" ${state.rarityFilter === 'ALL' ? 'selected' : ''}>All Rarities</option>
+                <option value="MUR" ${state.rarityFilter === 'MUR' ? 'selected' : ''}>MUR</option>
+                <option value="SAR" ${state.rarityFilter === 'SAR' ? 'selected' : ''}>SAR</option>
+                <option value="UR" ${state.rarityFilter === 'UR' ? 'selected' : ''}>UR</option>
+                <option value="SR" ${state.rarityFilter === 'SR' ? 'selected' : ''}>SR</option>
+                <option value="AR" ${state.rarityFilter === 'AR' ? 'selected' : ''}>AR</option>
+                <option value="RR" ${state.rarityFilter === 'RR' ? 'selected' : ''}>RR</option>
+              </select>
+              <select onchange="state.sortBy = this.value; render();" class="bg-mpCard border border-mpBorder rounded-full px-3 py-1.5 text-xs font-semibold text-white outline-none">
+                <option value="num" ${state.sortBy === 'num' ? 'selected' : ''}># Number</option>
+                <option value="price-desc" ${state.sortBy === 'price-desc' ? 'selected' : ''}>Price High→Low</option>
+                <option value="price-asc" ${state.sortBy === 'price-asc' ? 'selected' : ''}>Price Low→High</option>
+                <option value="name" ${state.sortBy === 'name' ? 'selected' : ''}>Name A–Z</option>
+              </select>
             </div>
-          `}
+          </div>
+
+          <div class="grid ${gridClass} gap-2.5 sm:gap-3.5">
+            ${filtered.map(c => renderCardTile(c, false)).join('')}
+          </div>
+
+          <div class="pt-4 flex items-center justify-between flex-wrap gap-2 border-t border-mpBorder">
+            <a href="${set.galleryUrl}" target="_blank" rel="noopener" class="text-xs font-semibold text-mpMuted hover:text-mpGold">Open ${set.name} gallery ↗</a>
+            <div class="flex items-center gap-2">
+              <button onclick="markAllInSet('${set.id}', true)" class="px-3 py-1.5 rounded-full bg-mpCard hover:bg-mpElevated border border-mpBorder text-xs font-semibold text-white">Mark All Owned</button>
+              <button onclick="markAllInSet('${set.id}', false)" class="px-3 py-1.5 rounded-full bg-mpCard hover:bg-mpElevated border border-mpBorder text-xs font-semibold text-red-400">Clear Set</button>
+            </div>
+          </div>
         </div>
       `;
     }
 
     function renderCollectionView() {
       const ownedCards = [];
-      MEGA_SETS.forEach(s => {
-        s.cards.forEach(c => {
-          if (state.owned[c.id]) ownedCards.push(c);
-        });
-      });
-
-      const totalValueDkk = ownedCards.reduce((sum, c) => sum + getOwnedCardValueDkk(c), 0);
+      MEGA_SETS.forEach(s => s.cards.forEach(c => { if (state.owned[c.id]) ownedCards.push(c); }));
+      ownedCards.sort((a, b) => getOwnedCardValueDkk(b) - getOwnedCardValueDkk(a));
 
       return `
         <div class="space-y-5">
-          <div class="bg-mpCard border border-mpBorder rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center justify-between">
             <div>
-              <h1 class="text-xl sm:text-2xl font-black text-white">Your Owned Collection</h1>
-              <p class="text-xs sm:text-sm text-mpMuted mt-0.5">${ownedCards.length} bookmarked cards across all 9 Japanese Mega sets</p>
+              <h1 class="text-2xl font-black text-white">My Collection</h1>
+              <p class="text-xs sm:text-sm text-mpMuted">${ownedCards.length} owned cards across your 9 Japanese Mega sets</p>
             </div>
-            <div class="flex items-center gap-3">
-              <div class="bg-mpBg border border-mpBorder rounded-2xl px-4 py-2.5 text-right">
-                <div class="text-[11px] text-mpMuted">Collection Value</div>
-                <div class="text-lg font-extrabold text-mpGold">${formatDkk(totalValueDkk)}</div>
-              </div>
-              <div class="flex items-center bg-mpBg p-1 rounded-xl border border-mpBorder">
-                <button onclick="setPriceBadgeMode('raw')" class="px-2.5 py-1 rounded-lg text-xs font-bold ${state.priceBadgeMode === 'raw' ? 'bg-mpGold text-black' : 'text-mpMuted'}">Raw €</button>
-                <button onclick="setPriceBadgeMode('psa10')" class="px-2.5 py-1 rounded-lg text-xs font-bold ${state.priceBadgeMode === 'psa10' ? 'bg-mpGold text-black' : 'text-mpMuted'}">PSA 10 $</button>
-              </div>
+            <div class="flex items-center bg-mpCard p-1 rounded-full border border-mpBorder">
+              <button onclick="setPriceBadgeMode('raw')" class="px-3 py-1 rounded-full text-xs font-bold ${state.priceBadgeMode === 'raw' ? 'bg-mpGold text-black' : 'text-mpMuted'}">Raw €</button>
+              <button onclick="setPriceBadgeMode('psa10')" class="px-3 py-1 rounded-full text-xs font-bold ${state.priceBadgeMode === 'psa10' ? 'bg-mpGold text-black' : 'text-mpMuted'}">PSA 10 $</button>
             </div>
           </div>
-
-          ${ownedCards.length === 0 ? `
-            <div class="bg-mpCard border border-mpBorder rounded-3xl p-10 text-center space-y-3">
-              <div class="text-base font-extrabold text-white">Your collection is empty</div>
-              <p class="text-xs text-mpMuted max-w-md mx-auto">Tap the bookmark icon on any card in a set to add it to your owned collection and calculate your portfolio value.</p>
-              <button onclick="navigateHome()" class="px-4 py-2 rounded-full bg-mpGold text-black font-bold text-xs">Browse Mega Sets</button>
-            </div>
-          ` : `
-            <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-2.5 sm:gap-3.5">
-              ${ownedCards.map(c => renderCardTile(c, true)).join('')}
-            </div>
-          `}
+          ${ownedCards.length === 0
+            ? `<div class="bg-mpCard border border-mpBorder rounded-3xl p-10 text-center space-y-3"><p class="text-sm font-bold text-white">No cards bookmarked yet</p><button onclick="navigateHome()" class="px-4 py-2 rounded-full bg-mpGold text-black text-xs font-bold">Browse Mega Sets</button></div>`
+            : `<div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-2.5 sm:gap-3.5">${ownedCards.map(c => renderCardTile(c, true)).join('')}</div>`
+          }
         </div>
       `;
     }
 
     function renderPortfolioView() {
-      const allCards = MEGA_SETS.flatMap(s => s.cards);
-      const ownedCards = allCards.filter(c => !!state.owned[c.id]);
-      const totalValueDkk = ownedCards.reduce((sum, c) => sum + getOwnedCardValueDkk(c), 0);
+      let totalDkk = 0, rawCount = 0, psa9Count = 0, psa10Count = 0;
+      const allOwned = [];
 
-      const topCards = [...ownedCards]
-        .sort((a, b) => getOwnedCardValueDkk(b) - getOwnedCardValueDkk(a))
-        .slice(0, 8);
+      MEGA_SETS.forEach(s => s.cards.forEach(c => {
+        const entry = state.owned[c.id];
+        if (entry) {
+          const valDkk = getOwnedCardValueDkk(c);
+          totalDkk += valDkk;
+          if (entry.grade === 'psa10') psa10Count++;
+          else if (entry.grade === 'psa9') psa9Count++;
+          else rawCount++;
+          allOwned.push({ card: getCardEffective(c), set: s, entry, valDkk });
+        }
+      }));
+
+      allOwned.sort((a, b) => b.valDkk - a.valDkk);
 
       return `
         <div class="space-y-6">
-          <div class="bg-mpCard border border-mpBorder rounded-3xl p-5 sm:p-6">
-            <div class="text-xs font-bold uppercase tracking-wider text-mpGold">Portfolio Overview</div>
-            <div class="text-3xl sm:text-4xl font-black text-white mt-1">${formatDkk(totalValueDkk)}</div>
-            <div class="text-xs text-mpMuted mt-1">
-              ${ownedCards.length} of ${allCards.length} total cards owned (${((ownedCards.length / allCards.length) * 100).toFixed(1)}% completion) • Rates: 1 EUR = ${EUR_TO_DKK} DKK, 1 USD = ${USD_TO_DKK} DKK
-            </div>
+          <div>
+            <h1 class="text-2xl font-black text-white">Portfolio & Set Progress</h1>
+            <p class="text-xs sm:text-sm text-mpMuted">Valuation in DKK (1 EUR = ${EUR_TO_DKK} DKK • 1 USD = ${USD_TO_DKK} DKK)</p>
           </div>
-
-          <div class="bg-mpCard border border-mpBorder rounded-3xl p-5 space-y-3">
-            <h2 class="text-base font-extrabold text-white">Set Progress & Value Breakdown</h2>
-            <div class="space-y-2.5">
-              ${MEGA_SETS.map(set => {
-                const o = set.cards.filter(c => !!state.owned[c.id]).length;
-                const t = set.cards.length;
-                const pct = t ? Math.round((o / t) * 100) : 0;
-                const valDkk = set.cards.reduce((sum, c) => sum + getOwnedCardValueDkk(c), 0);
-                return `
-                  <div onclick="openSet('${set.id}')" class="p-3 rounded-2xl bg-mpBg hover:bg-mpElevated border border-mpBorder cursor-pointer transition">
-                    <div class="flex items-center justify-between text-xs mb-1.5">
-                      <div class="flex items-center gap-2">
-                        <span class="px-2 py-0.5 rounded bg-mpCard font-extrabold text-mpGold">${set.code}</span>
-                        <span class="font-bold text-white">${set.name}</span>
-                      </div>
-                      <div class="flex items-center gap-3">
-                        <span class="text-mpMuted font-semibold">${o}/${t} (${pct}%)</span>
-                        <span class="font-extrabold text-emerald-400">${formatDkk(valDkk)}</span>
-                      </div>
-                    </div>
-                    <div class="w-full h-2 rounded-full bg-mpCard overflow-hidden">
-                      <div class="h-full bg-mpGold rounded-full transition-all" style="width: ${pct}%"></div>
-                    </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-mpCard border border-mpGold/40 rounded-3xl p-4"><div class="text-xs text-mpMuted">Total Value</div><div class="text-2xl font-black text-mpGold mt-1">${formatDkk(totalDkk)}</div></div>
+            <div class="bg-mpCard border border-mpBorder rounded-3xl p-4"><div class="text-xs text-mpMuted">Raw Cards</div><div class="text-2xl font-black text-white mt-1">${rawCount}</div></div>
+            <div class="bg-mpCard border border-mpBorder rounded-3xl p-4"><div class="text-xs text-mpMuted">PSA 9</div><div class="text-2xl font-black text-white mt-1">${psa9Count}</div></div>
+            <div class="bg-mpCard border border-mpBorder rounded-3xl p-4"><div class="text-xs text-mpMuted">PSA 10</div><div class="text-2xl font-black text-emerald-400 mt-1">${psa10Count}</div></div>
+          </div>
+          <div class="bg-mpCard border border-mpBorder rounded-3xl p-4 sm:p-5 space-y-3">
+            <h2 class="text-base font-extrabold text-white">Set Completion Breakdown</h2>
+            ${MEGA_SETS.map(s => {
+              const owned = s.cards.filter(c => !!state.owned[c.id]).length;
+              const total = s.cards.length;
+              const pct = total ? Math.round((owned / total) * 100) : 0;
+              const setValDkk = s.cards.reduce((sum, c) => sum + getOwnedCardValueDkk(c), 0);
+              return `
+                <div onclick="openSet('${s.id}')" class="p-3 rounded-2xl bg-mpBg hover:bg-mpElevated border border-mpBorder cursor-pointer">
+                  <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+                    <span><strong class="text-mpGold">${s.code}</strong> ${s.name}</span>
+                    <span><span class="text-emerald-400 mr-2">${formatDkk(setValDkk)}</span>${owned}/${total} (${pct}%)</span>
                   </div>
-                `;
-              }).join('')}
-            </div>
+                  <div class="w-full h-2 rounded-full bg-mpCard overflow-hidden"><div class="h-full bg-mpGold" style="width:${pct}%"></div></div>
+                </div>
+              `;
+            }).join('')}
           </div>
-
-          ${topCards.length > 0 ? `
-            <div class="bg-mpCard border border-mpBorder rounded-3xl p-5 space-y-3">
-              <h2 class="text-base font-extrabold text-white">Top Valued Owned Cards</h2>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                ${topCards.map(raw => {
-                  const c = getCardEffective(raw);
-                  const val = getOwnedCardValueDkk(raw);
-                  return `
-                    <div onclick="openCardModal('${c.id}')" class="bg-mpBg border border-mpBorder hover:border-mpGold/50 rounded-2xl p-2.5 cursor-pointer flex items-center gap-2.5 transition">
-                      <img src="${c.imageUrl}" onerror="this.src='${c.fallbackImageUrl}'" class="w-11 h-15 rounded-lg object-cover shrink-0 bg-mpCard" />
-                      <div class="min-w-0">
-                        <div class="text-xs font-bold text-white truncate">${c.name}</div>
-                        <div class="text-[10px] text-mpMuted">${c.setId} • ${c.num}</div>
-                        <div class="text-xs font-extrabold text-mpGold mt-1">${formatDkk(val)}</div>
-                      </div>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            </div>
-          ` : ''}
         </div>
       `;
     }
 
     function renderToolsView() {
-      const totalCardsAll = MEGA_SETS.reduce((acc, s) => acc + s.cards.length, 0);
+      const ownedCount = Object.keys(state.owned).length;
+      const editedCount = Object.keys(state.priceOverrides).length;
       return `
-        <div class="space-y-5 max-w-2xl">
-          <div class="bg-mpCard border border-mpBorder rounded-3xl p-5 space-y-3">
-            <h1 class="text-xl font-black text-white">Backup, Restore & TCGdex Live Sync</h1>
-            <p class="text-xs sm:text-sm text-mpMuted">
-              All owned cards, grades (Raw / PSA 9 / PSA 10), custom image URLs, and 1:1 price overrides are saved automatically in your browser (<code class="text-mpGold">localStorage</code>). You can export a JSON backup anytime.
-            </p>
-            <div class="flex flex-wrap gap-2.5 pt-2">
-              <button onclick="exportBackupJson()" class="px-4 py-2.5 rounded-xl bg-mpGold hover:bg-mpGoldDark text-black font-bold text-xs transition">
-                ⬇ Export Backup (.json)
-              </button>
-              <label class="px-4 py-2.5 rounded-xl bg-mpElevated hover:bg-white/10 border border-mpBorder text-white font-bold text-xs cursor-pointer transition">
-                ⬆ Import Backup (.json)
-                <input type="file" accept="application/json" onchange="importBackupJson(event)" class="hidden" />
-              </label>
-              <button onclick="syncAllSetsWithTCGdex()" class="px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-bold text-xs transition">
-                ↻ Sync All Sets with TCGdex
-              </button>
-            </div>
+        <div class="max-w-2xl mx-auto space-y-5">
+          <div>
+            <h1 class="text-2xl font-black text-white">Backup & Sync</h1>
+            <p class="text-xs sm:text-sm text-mpMuted">${ownedCount} owned cards • ${editedCount} 1:1 price overrides saved locally.</p>
           </div>
-
-          <div class="bg-mpCard border border-mpBorder rounded-3xl p-5 space-y-2">
-            <h2 class="text-sm font-extrabold text-white">Embedded Dataset Summary</h2>
-            <p class="text-xs text-mpMuted">
-              ${MEGA_SETS.length} Japanese Mega Evolution sets loaded with <strong class="text-white">${totalCardsAll}</strong> total cards, hi-res scan URLs + thumbnail fallbacks, inferred rarities, and direct Cardmarket, PriceCharting & eBay PSA links.
-            </p>
+          <div class="bg-mpCard border border-mpBorder rounded-3xl p-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button onclick="exportBackupJson()" class="py-3 px-4 rounded-2xl bg-mpGold hover:bg-mpGoldDark text-black font-bold text-xs sm:text-sm">⬇ Export JSON Backup</button>
+            <label class="py-3 px-4 rounded-2xl bg-mpBg hover:bg-mpElevated border border-mpBorder text-white font-bold text-xs sm:text-sm text-center cursor-pointer">
+              ⬆ Import JSON Backup
+              <input type="file" accept=".json" onchange="importBackupJson(event)" class="hidden" />
+            </label>
+          </div>
+          <div class="bg-mpCard border border-mpBorder rounded-3xl p-5 space-y-3">
+            <h2 class="text-base font-bold text-white">TCGdex API Sync</h2>
+            <p class="text-xs text-mpMuted">Checks TCGdex for available set pricing and scan updates, while keeping your 1:1 manual edits and direct Cardmarket / PriceCharting / eBay links intact.</p>
+            <button onclick="syncAllSetsWithTCGdex()" class="w-full py-3 px-4 rounded-2xl bg-mpBg hover:bg-mpElevated border border-emerald-500/40 text-emerald-400 font-bold text-xs sm:text-sm">↻ Sync All 9 Mega Sets via TCGdex</button>
           </div>
         </div>
       `;
@@ -2577,22 +1216,13 @@
     function render() {
       updateNavHighlights();
       const main = document.getElementById('appMain');
-      if (!main) return;
-
-      if (state.tab === 'set') {
-        main.innerHTML = renderSetView();
-      } else if (state.tab === 'collection') {
-        main.innerHTML = renderCollectionView();
-      } else if (state.tab === 'portfolio') {
-        main.innerHTML = renderPortfolioView();
-      } else if (state.tab === 'tools') {
-        main.innerHTML = renderToolsView();
-      } else {
-        main.innerHTML = renderHomeView();
-      }
+      if (state.tab === 'set') main.innerHTML = renderSetView();
+      else if (state.tab === 'collection') main.innerHTML = renderCollectionView();
+      else if (state.tab === 'portfolio') main.innerHTML = renderPortfolioView();
+      else if (state.tab === 'tools') main.innerHTML = renderToolsView();
+      else main.innerHTML = renderHomeView();
     }
 
-    // Initial render
     render();
   </script>
 </body>
