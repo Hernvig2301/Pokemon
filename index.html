@@ -127,7 +127,7 @@
         releaseDate: 'Sep 26, 2025',
         accent: '#EF4444',
         badgeBg: 'from-red-600/30 to-orange-500/20',
-        galleryUrl: 'https://jp.pokellector.com/Inferno-X-Expansion/',
+        galleryUrl: 'https://www.pokecardex.com/en/series/jp/M2',
         tcgdexCandidates: ['M2', 'm2'],
         cards: []
       },
@@ -141,7 +141,7 @@
         releaseDate: 'Jul 18, 2026',
         accent: '#10B981',
         badgeBg: 'from-emerald-600/30 to-teal-500/20',
-        galleryUrl: 'https://jp.pokellector.com/Storm-Emeralda-Expansion/',
+        galleryUrl: 'https://www.pokecardex.com/en/series/jp/M6',
         tcgdexCandidates: ['M6', 'm6'],
         cards: []
       },
@@ -155,7 +155,7 @@
         releaseDate: 'May 22, 2026',
         accent: '#8B5CF6',
         badgeBg: 'from-violet-600/30 to-indigo-500/20',
-        galleryUrl: 'https://jp.pokellector.com/Abyss-Eye-Expansion/',
+        galleryUrl: 'https://www.pokecardex.com/en/series/jp/M5',
         tcgdexCandidates: ['M5', 'm5'],
         cards: []
       },
@@ -169,7 +169,7 @@
         releaseDate: 'Mar 20, 2026',
         accent: '#06B6D4',
         badgeBg: 'from-cyan-600/30 to-blue-500/20',
-        galleryUrl: 'https://jp.pokellector.com/Ninja-Spinner-Expansion/',
+        galleryUrl: 'https://www.pokecardex.com/en/series/jp/M4',
         tcgdexCandidates: ['M4', 'm4'],
         cards: []
       },
@@ -183,7 +183,7 @@
         releaseDate: 'Jan 23, 2026',
         accent: '#22C55E',
         badgeBg: 'from-green-600/30 to-lime-500/20',
-        galleryUrl: 'https://jp.pokellector.com/Munikis-Zero-Expansion/',
+        galleryUrl: 'https://www.pokecardex.com/en/series/jp/M3',
         tcgdexCandidates: ['M3', 'm3'],
         cards: []
       },
@@ -211,7 +211,7 @@
         releaseDate: 'Aug 01, 2025',
         accent: '#F97316',
         badgeBg: 'from-orange-600/30 to-amber-500/20',
-        galleryUrl: 'https://jp.pokellector.com/Mega-Brave-Expansion/',
+        galleryUrl: 'https://www.pokecardex.com/en/series/jp/M1L',
         tcgdexCandidates: ['M1L', 'm1L', 'm1l'],
         cards: []
       },
@@ -225,7 +225,7 @@
         releaseDate: 'Aug 01, 2025',
         accent: '#EC4899',
         badgeBg: 'from-pink-600/30 to-rose-500/20',
-        galleryUrl: 'https://jp.pokellector.com/Mega-Symphonia-Expansion/',
+        galleryUrl: 'https://www.pokecardex.com/en/series/jp/M1S',
         tcgdexCandidates: ['M1S', 'm1S', 'm1s'],
         cards: []
       },
@@ -436,6 +436,7 @@
     function buildSets() {
       MEGA_SETS.forEach(set => {
         const chasers = FEATURED_CHASERS[set.id] || ['Mega ex'];
+        const cdnFolder = set.code.toUpperCase();
         const cards = [];
         for (let i = 1; i <= set.totalCards; i++) {
           let name, rarity, customPrices = null;
@@ -460,16 +461,8 @@
 
           const prices = customPrices || basePricesForRarity(rarity);
           const num = `${String(i).padStart(3, '0')}/${String(set.regularCount).padStart(3, '0')}`;
-
-          let scanUrl = '';
-          let fallbackUrl = '';
-          if (set.id === 'M7') {
-            scanUrl = `https://pokecardex-scans.b-cdn.net/sets_jp/M7/${i}.jpg?class=md`;
-            fallbackUrl = `https://pokecardex-scans.b-cdn.net/sets_jp/M7/${i}.jpg`;
-          } else if (set.id === 'M2a') {
-            scanUrl = `https://pokecardex-scans.b-cdn.net/sets_jp/M2A/${i}.jpg?class=hd`;
-            fallbackUrl = `https://pokecardex-scans.b-cdn.net/sets_jp/M2A/${i}.jpg?class=md`;
-          }
+          const scanUrl = `https://pokecardex-scans.b-cdn.net/sets_jp/${cdnFolder}/${i}.jpg?class=hd`;
+          const fallbackUrl = `https://pokecardex-scans.b-cdn.net/sets_jp/${cdnFolder}/${i}.jpg?class=md`;
 
           cards.push({
             id: `${set.id}-${i}`,
@@ -1175,7 +1168,7 @@
                   <div class="my-5 flex flex-col items-center text-center z-10 relative">
                     <div class="w-16 h-22 rounded-xl overflow-hidden border border-white/10 shadow-lg mb-3 bg-mpBg">
                       ${cover.imageUrl
-                        ? `<img src="${cover.imageUrl}" onerror="this.remove()" alt="${set.name}" class="w-full h-full object-cover" />`
+                        ? `<img src="${cover.imageUrl}" onerror="if('${cover.fallbackImageUrl}' && this.src!=='${cover.fallbackImageUrl}'){this.src='${cover.fallbackImageUrl}';}else{this.remove();}" alt="${set.name}" class="w-full h-full object-cover" />`
                         : `<div class="w-full h-full flex items-center justify-center font-black text-xs" style="color:${set.accent}">${set.code}</div>`
                       }
                     </div>
