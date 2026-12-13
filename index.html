@@ -166,7 +166,7 @@
         jpName: 'ニンジャスピナー',
         regularCount: 83,
         totalCards: 120,
-        releaseDate: 'Mar 20, 2026',
+        releaseDate: 'Mar 13, 2026',
         accent: '#06B6D4',
         badgeBg: 'from-cyan-600/30 to-blue-500/20',
         galleryUrl: 'https://www.pokecardex.com/en/series/jp/M4',
@@ -268,12 +268,120 @@
       ['Persian', 'AR'], ['Regigigas', 'AR'],
       ['Sceptile ex', 'SR'], ['Floatzel ex', 'SR'], ['Mega Absol Z ex', 'SR'], ['Sigilyph ex', 'SR'], ['Mega Glimmora ex', 'SR'],
       ['Mega Lucario Z ex', 'SR'], ['Togedemaru ex', 'SR'], ['Mega Garchomp Z ex', 'SR'], ['Pokegear 3.0', 'SR'], ['Kizuna no Tasuki', 'SR'],
-      ['Korrina\'s Earnestness', 'SR'], ['M7 #102', 'SR'], ['M7 #103', 'SR'], ['M7 #104', 'SR'], ['M7 #105', 'SR'],
+      ["Korrina's Earnestness", 'SR'], ['M7 #102', 'SR'], ['M7 #103', 'SR'], ['M7 #104', 'SR'], ['M7 #105', 'SR'],
       ['M7 #106', 'SR'], ['M7 #107', 'SR'],
-      ['Mega Absol Z ex', 'SAR'], ['Sigilyph ex', 'SAR'], ['Mega Lucario Z ex', 'SAR'], ['Mega Garchomp Z ex', 'SAR'], ['Korrina\'s Earnestness', 'SAR'],
-      ['Crasher Wake\'s Fervor', 'SAR'],
+      ['Mega Absol Z ex', 'SAR'], ['Sigilyph ex', 'SAR'], ['Mega Lucario Z ex', 'SAR'], ['Mega Garchomp Z ex', 'SAR'], ["Korrina's Earnestness", 'SAR'],
+      ["Crasher Wake's Fervor", 'SAR'],
       ['Mega Lucario Z ex', 'MUR']
     ];
+
+    // M4 (Ninja Spinner) verified entries 1..120
+    const M4_KNOWN = {
+      1: ['Weedle', 'C'], 2: ['Kakuna', 'C'], 3: ['Beedrill ex', 'RR'], 4: ['Carnivine', 'C'],
+      5: ['Chespin', 'C'], 6: ['Quilladin', 'C'], 7: ['Chesnaught', 'R'], 10: ['Ho-Oh', 'U'],
+      11: ['Fennekin', 'C'], 12: ['Braixen', 'C'], 13: ['Delphox', 'R'], 15: ['Mega Pyroar ex', 'RR'],
+      16: ['Remoraid', 'C'], 17: ['Octillery', 'C'], 18: ['Delibird', 'U'], 22: ['Mega Greninja ex', 'RR'],
+      23: ['Bergmite', 'C'], 24: ['Avalugg', 'U'], 25: ['Wimpod', 'C'], 29: ['Ampharos', 'R'],
+      35: ['Mega Floette ex', 'RR'], 36: ['Espurr', 'C'], 37: ['Meowstic', 'U'], 38: ['Phantump', 'C'],
+      39: ['Trevenant', 'R'], 41: ['Gourgeist ex', 'RR'], 42: ['Xerneas', 'R'], 43: ['Sudowoodo', 'U'],
+      44: ['Phanpy', 'C'], 62: ['Cobalion ex', 'RR'], 63: ['Mega Dragalge ex', 'RR'],
+      64: ['Goomy', 'C'], 65: ['Sliggoo', 'C'], 66: ['Goodra', 'U'], 71: ['Cinccino ex', 'RR'],
+      72: ['Special Red Card', 'U'], 73: ['Big Catching Net', 'U'], 74: ['Tomes of Transformation', 'U'],
+      75: ["AZ's Tranquility", 'U'], 76: ['Philippe', 'U'], 77: ["Roxie's Performance", 'U'],
+      78: ['Emma', 'U'], 79: ['Ange Floette', 'U'], 80: ['Prism Tower', 'U'],
+      81: ['Nitro Fire Energy', 'R'], 82: ['Bubble Water Energy', 'R'], 83: ['Magnet Metal Energy', 'R'],
+      84: ['Chespin', 'AR'], 85: ['Fennekin', 'AR'], 86: ['Froakie', 'AR'], 87: ['Frogadier', 'AR'],
+      88: ['Ampharos', 'AR'], 89: ['Xerneas', 'AR'], 90: ['Claydol', 'AR'], 91: ['Crobat', 'AR'],
+      92: ['Metang', 'AR'], 93: ['Sliggoo', 'AR'], 94: ['Tauros', 'AR'], 95: ['Watchog', 'AR'],
+      96: ['Beedrill ex', 'SR'], 97: ['Mega Pyroar ex', 'SR'], 98: ['Mega Greninja ex', 'SR'],
+      99: ['Mega Floette ex', 'SR'], 100: ['Gourgeist ex', 'SR'], 101: ['Cobalion ex', 'SR'],
+      102: ['Mega Dragalge ex', 'SR'], 103: ['Cinccino ex', 'SR'], 104: ['Energy Retrieval', 'SR'],
+      105: ['Jumbo Ice Cream', 'SR'], 106: ['Special Red Card', 'SR'], 107: ['Tool Scrapper', 'SR'],
+      108: ["AZ's Tranquility", 'SR'], 109: ['Philippe', 'SR'], 110: ["Roxie's Performance", 'SR'],
+      111: ['Emma', 'SR'], 112: ['Surfing Beach', 'SAR'], 113: ['Prism Tower', 'SAR'],
+      114: ['Mega Greninja ex', 'SAR'], 115: ['Mega Floette ex', 'SAR'], 116: ['Mega Dragalge ex', 'SAR'],
+      117: ['Cinccino ex', 'SAR'], 118: ["AZ's Tranquility", 'SAR'], 119: ["Roxie's Performance", 'SAR'],
+      120: ['Mega Greninja ex', 'MUR']
+    };
+
+    // M6 (Storm Emeralda) verified entries 1..113
+    const M6_KNOWN = {
+      1: ['Heracross', 'C'], 2: ['Surskit', 'C'], 3: ['Masquerain', 'C'], 4: ['Cacnea', 'C'],
+      5: ['Cacturne', 'R'], 6: ['Combee', 'C'], 7: ['Vespiquen', 'C'], 8: ['Wimpod', 'C'],
+      9: ['Mega Golisopod ex', 'RR'], 10: ['Growlithe', 'C'], 11: ['Arcanine', 'R'], 12: ['Magmar', 'C'],
+      13: ['Magmortar', 'U'], 14: ['Torkoal', 'C'], 15: ['Heat Rotom ex', 'RR'], 16: ['Heatmor', 'C'],
+      17: ['Mantine', 'C'], 18: ['Kyogre', 'R'], 19: ['Frillish', 'C'], 20: ['Jellicent', 'U'],
+      21: ['Wishiwashi ex', 'RR'], 22: ['Electabuzz', 'C'], 23: ['Electivire', 'U'], 24: ['Raikou ex', 'RR'],
+      25: ['Thundurus', 'U'], 26: ['Pincurchin', 'C'], 27: ['Wattrel', 'C'], 28: ['Kilowattrel', 'U'],
+      29: ['Drowzee', 'C'], 30: ['Hypno', 'C'], 31: ['Giratina', 'R'], 32: ['Golett', 'C'],
+      33: ['Mega Golurk ex', 'RR'], 34: ['Enamorus', 'U'], 35: ['Sandshrew', 'C'], 36: ['Sandslash', 'C'],
+      37: ['Onix', 'C'], 38: ['Steelix', 'U'], 39: ['Groudon', 'R'], 40: ['Landorus', 'U'],
+      41: ['Nidoran ♀', 'C'], 42: ['Nidorina', 'C'], 43: ['Nidoqueen', 'R'], 44: ['Spinarak', 'C'],
+      45: ['Ariados', 'C'], 46: ['Sableye', 'C'], 47: ['Inkay', 'C'], 48: ['Mega Malamar ex', 'RR'],
+      49: ['Druddigon', 'U'], 50: ['Jangmo-o', 'C'], 51: ['Hakamo-o', 'C'], 52: ['Kommo-o', 'R'],
+      53: ['Cyclizar', 'C'], 54: ['Azurill', 'C'], 55: ['Swablu', 'C'], 56: ['Altaria', 'R'],
+      57: ['Kecleon', 'C'], 58: ['Mega Rayquaza ex', 'RR'], 59: ['Tornadus', 'U'], 60: ['Fletchling', 'C'],
+      61: ['Fletchinder', 'C'], 62: ['Talonflame ex', 'RR'], 63: ['Delicious Rice Balls', 'C'],
+      64: ['Adventuring Lantern', 'U'], 65: ['Custom Vest', 'U'], 66: ['Mega Rayquaza Cap', 'U'],
+      67: ["Emcee's Hype", 'C'], 68: ['Aarune', 'U'], 69: ["Zinnia's Trust", 'U'],
+      95: ['Mega Rayquaza ex', 'SR'], 107: ['Mega Golisopod ex', 'SAR'], 108: ['Raikou ex', 'SAR'],
+      109: ['Mega Golurk ex', 'SAR'], 110: ['Mega Rayquaza ex', 'SAR'], 111: ['Aarune', 'SAR'],
+      112: ["Zinnia's Trust", 'SAR'], 113: ['Mega Rayquaza ex', 'MUR']
+    };
+
+    // M3 (Nihil Zero) verified entries 1..117
+    const M3_KNOWN = {
+      3: ['Shaymin', 'U'], 6: ['Serperior', 'R'], 12: ['Decidueye ex', 'RR'], 16: ['Salazzle ex', 'RR'],
+      19: ['Dewgong', 'R'], 21: ['Mega Starmie ex', 'RR'], 27: ['Luxray', 'R'], 30: ['Mega Clefable ex', 'RR'],
+      32: ['Espurr', 'C'], 33: ['Meowstic', 'U'], 34: ['Spritzee', 'C'], 35: ['Aromatisse', 'U'],
+      36: ['Nosepass', 'C'], 37: ['Probopass', 'C'], 39: ['Hippowdon', 'U'], 40: ['Landorus', 'R'],
+      42: ['Barbaracle', 'U'], 46: ['Mega Zygarde ex', 'RR'], 52: ['Yveltal ex', 'RR'], 53: ['Chien-Pao', 'R'],
+      54: ['Mega Skarmory ex', 'RR'], 57: ['Aegislash', 'U'], 59: ['Rattata', 'C'], 60: ['Raticate', 'U'],
+      61: ['Meowth ex', 'RR'], 62: ['Snorlax', 'C'], 63: ['Bunnelby', 'C'], 64: ['Diggersby', 'U'],
+      65: ['Fletchling', 'C'], 66: ['Furfrou', 'C'], 67: ['Energy Swatter', 'U'],
+      68: ['Antique Jaw Fossil', 'C'], 69: ['Antique Sail Fossil', 'C'],
+      78: ['Growing Grass Energy', 'R'], 79: ['Telepathic Psychic Energy', 'R'], 80: ['Rocky Fighting Energy', 'R'],
+      81: ['Spewpa', 'AR'], 94: ['Salazzle ex', 'SR'], 95: ['Mega Starmie ex', 'SR'],
+      96: ['Mega Clefable ex', 'SR'], 97: ['Mega Zygarde ex', 'SR'], 113: ['Mega Zygarde ex', 'SAR'],
+      114: ['Meowth ex', 'SAR'], 115: ["Rosa's Encouragement", 'SAR'], 116: ['Jacinthe', 'SAR'],
+      117: ['Mega Zygarde ex', 'MUR']
+    };
+
+    // M1L (Mega Brave) verified entries 1..92
+    const M1L_KNOWN = {
+      1: ['Bulbasaur', 'C'], 2: ['Ivysaur', 'C'], 3: ['Mega Venusaur ex', 'RR'],
+      13: ['Mega Camerupt ex', 'RR'], 29: ['Mega Lucario ex', 'RR'], 38: ['Mega Absol ex', 'RR'],
+      46: ['Mega Mawile ex', 'RR'], 64: ['Bulbasaur', 'AR'], 65: ['Ivysaur', 'AR'], 67: ['Vulpix', 'AR'],
+      68: ['Riolu', 'AR'], 73: ['Steelix', 'AR'], 76: ['Mega Venusaur ex', 'SR'],
+      77: ['Mega Camerupt ex', 'SR'], 78: ['Mega Lucario ex', 'SR'], 79: ['Mega Absol ex', 'SR'],
+      80: ['Mega Mawile ex', 'SR'], 84: ['Air Balloon', 'SAR'], 85: ["Lt. Surge's Deal", 'SAR'],
+      86: ["Lillie's Determination", 'SAR'], 87: ['Mega Venusaur ex', 'SAR'], 88: ['Mega Lucario ex', 'SAR'],
+      89: ['Mega Absol ex', 'SAR'], 90: ["Lt. Surge's Deal", 'SAR'], 91: ["Lillie's Determination", 'SAR'],
+      92: ['Mega Lucario ex', 'MUR']
+    };
+
+    // M1S (Mega Symphonia) verified entries 1..92
+    const M1S_KNOWN = {
+      32: ['Mega Manectric ex', 'RR'], 64: ['Shuckle', 'AR'], 71: ['Alakazam', 'AR'], 75: ['Stufful', 'AR'],
+      77: ['Mega Manectric ex', 'SR'], 78: ['Mega Gardevoir ex', 'SR'], 79: ['Mega Latias ex', 'SR'],
+      80: ['Mega Kangaskhan ex', 'SR'], 81: ['Buddy-Buddy Poffin', 'SR'], 82: ['Rare Candy', 'SR'],
+      83: ['Mega Signal', 'SR'], 84: ["Acerola's Mischief", 'SAR'], 85: ["Wally's Compassion", 'SAR'],
+      86: ['Mystery Garden', 'SAR'], 87: ['Mega Gardevoir ex', 'SAR'], 88: ['Mega Latias ex', 'SAR'],
+      89: ['Mega Kangaskhan ex', 'SAR'], 90: ["Acerola's Mischief", 'SAR'], 91: ["Wally's Compassion", 'SAR'],
+      92: ['Mega Gardevoir ex', 'MUR']
+    };
+
+    // M2 (Inferno X) verified entries 1..116
+    const M2_KNOWN = {
+      73: ['Jumbo Ice Cream', 'U'], 74: ['Blowtorch', 'U'], 75: ['Sacred Charm', 'U'],
+      76: ["Grimsley's Move", 'U'], 77: ['Dawn', 'U'], 78: ['Firebreather', 'U'],
+      79: ['Battle Cage', 'U'], 80: ['Dizzying Valley', 'U'], 81: ['Ludicolo', 'AR'],
+      101: ['Heat Burner', 'SR'], 102: ['Switch', 'SR'], 103: ['Sacred Charm', 'SR'],
+      104: ['Punk Helmet', 'SR'], 106: ['Dawn', 'SR'], 107: ['Firebreather', 'SR'],
+      108: ['Battle Cage', 'SAR'], 109: ['Ignition Energy', 'SAR'], 110: ['Mega Charizard X ex', 'SAR'],
+      111: ['Oricorio ex', 'SAR'], 112: ['Rotom ex', 'SAR'], 113: ['Mega Sharpedo ex', 'SAR'],
+      114: ['Mega Lopunny ex', 'SAR'], 115: ['Dawn', 'SAR'], 116: ['Mega Charizard X ex', 'MUR']
+    };
 
     // M2a (MEGA Dream ex) sparse verified map: index -> [name, rarity, optionalPriceOverride]
     const M2A_KNOWN = {
@@ -390,6 +498,16 @@
       118: ['Mega Darkrai ex', 'MUR']
     };
 
+    const SET_KNOWN_MAPS = {
+      M4: M4_KNOWN,
+      M6: M6_KNOWN,
+      M3: M3_KNOWN,
+      M1L: M1L_KNOWN,
+      M1S: M1S_KNOWN,
+      M2: M2_KNOWN,
+      M5: M5_KNOWN
+    };
+
     function inferRarity(indexOneBased, regularCount, totalCards) {
       if (indexOneBased <= regularCount) {
         if (indexOneBased % 5 === 0) return 'R';
@@ -423,6 +541,7 @@
     function buildSets() {
       MEGA_SETS.forEach(set => {
         const cdnFolder = set.code.toUpperCase();
+        const knownMap = SET_KNOWN_MAPS[set.id] || null;
         const cards = [];
         for (let i = 1; i <= set.totalCards; i++) {
           let name, rarity, customPrices = null;
@@ -434,9 +553,10 @@
             name = M2A_KNOWN[i][0];
             rarity = M2A_KNOWN[i][1];
             customPrices = M2A_KNOWN[i][2] || null;
-          } else if (set.id === 'M5' && M5_KNOWN[i]) {
-            name = M5_KNOWN[i][0];
-            rarity = M5_KNOWN[i][1];
+          } else if (knownMap && knownMap[i]) {
+            name = knownMap[i][0];
+            rarity = knownMap[i][1];
+            customPrices = knownMap[i][2] || null;
           } else {
             name = `${set.code} #${i}`;
             rarity = inferRarity(i, set.regularCount, set.totalCards);
@@ -465,13 +585,13 @@
 
     buildSets();
 
-    const STORAGE_KEY = 'monprice_jp_mega_clean_v2';
+    const STORAGE_KEY = 'monprice_jp_mega_clean_v3';
     const EUR_TO_DKK = 7.46;
     const USD_TO_DKK = 6.95;
 
     let state = {
       tab: 'home',
-      activeSetId: 'M2a',
+      activeSetId: 'M4',
       globalSearch: '',
       setSearch: '',
       ownershipFilter: 'all',
@@ -486,7 +606,7 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('monprice_jp_mega_clean_v2');
         if (raw) {
           const parsed = JSON.parse(raw);
           state = { ...state, ...parsed, globalSearch: '', setSearch: '' };
@@ -1017,415 +1137,4 @@
       document.getElementById('quickJumpModal').classList.remove('hidden');
     }
 
-    function closeQuickJumpModal() {
-      document.getElementById('quickJumpModal').classList.add('hidden');
-    }
-
-    function updateNavHighlights() {
-      ['home', 'collection', 'portfolio', 'tools'].forEach(t => {
-        const active = (state.tab === t) || (t === 'home' && state.tab === 'set');
-        const dEl = document.getElementById(`nav-desktop-${t}`);
-        const mEl = document.getElementById(`nav-mobile-${t}`);
-        if (dEl) dEl.className = active ? 'px-4 py-1.5 rounded-full text-xs font-bold bg-mpGold text-black transition' : 'px-4 py-1.5 rounded-full text-xs font-semibold text-mpMuted hover:text-white transition';
-        if (mEl) mEl.className = active ? 'p-2.5 rounded-full bg-mpGold/15 text-mpGold transition' : 'p-2.5 rounded-full text-mpMuted hover:text-white transition';
-      });
-    }
-
-    function renderProgressRing(owned, total, size = 22) {
-      const pct = total > 0 ? Math.min(100, Math.round((owned / total) * 100)) : 0;
-      const r = 9;
-      const circ = 2 * Math.PI * r;
-      const offset = circ - (pct / 100) * circ;
-      return `
-        <svg width="${size}" height="${size}" viewBox="0 0 24 24" class="-rotate-90 shrink-0">
-          <circle cx="12" cy="12" r="${r}" stroke="#2C2C32" stroke-width="3" fill="none" />
-          <circle cx="12" cy="12" r="${r}" stroke="#F5A623" stroke-width="3" fill="none" stroke-dasharray="${circ}" stroke-dashoffset="${offset}" stroke-linecap="round" />
-        </svg>
-      `;
-    }
-
-    function renderCardTile(rawCard, showSetBadge = false) {
-      const card = getCardEffective(rawCard);
-      const set = MEGA_SETS.find(s => s.id === card.setId);
-      const ownedEntry = getOwnedEntry(card.id);
-      const isOwned = !!ownedEntry;
-      const priceLabel = state.priceBadgeMode === 'psa10' ? formatUsd(card.psa10Usd) : formatEur(card.rawEur);
-
-      return `
-        <div onclick="openCardModal('${card.id}')" class="group relative rounded-2xl overflow-hidden bg-mpCard border ${isOwned ? 'border-mpGold/70' : 'border-mpBorder hover:border-white/25'} cursor-pointer transition flex flex-col">
-          <div class="relative w-full card-aspect bg-[#19191D] overflow-hidden">
-            ${renderCardArtwork(card, set)}
-            <div class="absolute top-1.5 left-1.5 flex items-center gap-1">
-              ${showSetBadge ? `<span class="px-1.5 py-0.5 rounded bg-black/75 text-[9px] font-extrabold text-mpGold border border-white/10">${card.setId}</span>` : ''}
-              <span class="px-1.5 py-0.5 rounded bg-black/75 text-[9px] font-bold text-white/90 border border-white/10">${card.rarity}</span>
-            </div>
-            ${ownedEntry && ownedEntry.grade !== 'raw' ? `<div class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-mpGold text-black text-[9px] font-black uppercase">${ownedEntry.grade}</div>` : ''}
-            <button onclick="toggleBookmark('${card.id}', event)" class="absolute bottom-1.5 right-1.5 w-7 h-7 rounded-lg flex items-center justify-center shadow-lg ${isOwned ? 'bg-mpGold text-black' : 'bg-black/75 text-white/80 hover:bg-mpGold hover:text-black border border-white/15'}">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="${isOwned ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.4">
-                <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/>
-              </svg>
-            </button>
-          </div>
-          <div class="p-2 flex items-center justify-between gap-1 bg-mpCard">
-            <div class="min-w-0">
-              <div class="text-[11px] font-bold text-white truncate">${card.name}</div>
-              <div class="text-[10px] font-mono text-mpMuted">${card.num}</div>
-            </div>
-            <div class="shrink-0">
-              <span class="inline-block px-1.5 py-0.5 rounded-md ${state.priceBadgeMode === 'psa10' ? 'bg-mpGold/15 text-mpGold' : 'bg-sky-500/15 text-sky-300'} text-[10px] font-extrabold">${priceLabel}</span>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderHomeView() {
-      const totalCardsAll = MEGA_SETS.reduce((acc, s) => acc + s.cards.length, 0);
-      const totalOwnedAll = Object.keys(state.owned).length;
-      const totalValueDkk = MEGA_SETS.reduce((acc, s) => acc + s.cards.reduce((sum, c) => sum + getOwnedCardValueDkk(c), 0), 0);
-
-      const trimmedSearch = state.globalSearch.trim();
-      if (trimmedSearch.length >= 2) {
-        const matching = getGlobalSearchMatches(trimmedSearch);
-        return `
-          <div class="space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <h1 id="globalSearchCount" class="text-lg font-extrabold text-white">Results for "${trimmedSearch}" (${matching.length})</h1>
-              <div class="flex items-center gap-1 bg-mpCard p-1 rounded-xl border border-mpBorder">
-                <button onclick="setPriceBadgeMode('raw')" class="px-2.5 py-1 rounded-lg text-xs font-bold ${state.priceBadgeMode === 'raw' ? 'bg-mpGold text-black' : 'text-mpMuted'}">Raw €</button>
-                <button onclick="setPriceBadgeMode('psa10')" class="px-2.5 py-1 rounded-lg text-xs font-bold ${state.priceBadgeMode === 'psa10' ? 'bg-mpGold text-black' : 'text-mpMuted'}">PSA 10 $</button>
-              </div>
-            </div>
-            <div id="globalSearchResultsGrid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-2.5 sm:gap-3.5">
-              ${matching.slice(0, 120).map(c => renderCardTile(c, true)).join('')}
-            </div>
-          </div>
-        `;
-      }
-
-      return `
-        <div class="space-y-6">
-          <div class="bg-mpCard border border-mpBorder rounded-3xl p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <div class="text-xs font-bold uppercase tracking-wider text-mpGold">Japanese Mega Evolution Era • 9 Sets</div>
-              <h1 class="text-2xl sm:text-3xl font-black text-white mt-1">Mega Sets</h1>
-              <p class="text-xs sm:text-sm text-mpMuted mt-1">Track owned vs. missing cards, Cardmarket Raw (€) and PriceCharting / eBay PSA prices.</p>
-            </div>
-            <div class="grid grid-cols-3 gap-2.5 shrink-0">
-              <div class="bg-mpBg border border-mpBorder rounded-2xl px-3.5 py-2.5">
-                <div class="text-[11px] text-mpMuted">Owned</div>
-                <div class="text-base sm:text-lg font-extrabold text-white mt-0.5">${totalOwnedAll}/${totalCardsAll}</div>
-              </div>
-              <div class="bg-mpBg border border-mpBorder rounded-2xl px-3.5 py-2.5">
-                <div class="text-[11px] text-mpMuted">Completion</div>
-                <div class="text-base sm:text-lg font-extrabold text-mpGold mt-0.5">${totalCardsAll ? ((totalOwnedAll / totalCardsAll) * 100).toFixed(1) : 0}%</div>
-              </div>
-              <div class="bg-mpBg border border-mpBorder rounded-2xl px-3.5 py-2.5">
-                <div class="text-[11px] text-mpMuted">Owned Value</div>
-                <div class="text-base sm:text-lg font-extrabold text-emerald-400 mt-0.5">${formatDkk(totalValueDkk)}</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="flex items-center justify-between">
-            <h2 class="text-lg font-extrabold text-white">Mega</h2>
-            <span class="text-xs font-semibold text-mpMuted">Total <strong class="text-white">${totalCardsAll}</strong></span>
-          </div>
-
-          <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
-            ${MEGA_SETS.map(set => {
-              const ownedCount = set.cards.filter(c => !!state.owned[c.id]).length;
-              const total = set.cards.length;
-              const cover = getCardEffective(set.cards[total - 1] || set.cards[0]);
-              const masterEur = set.cards.reduce((sum, c) => sum + getCardEffective(c).rawEur, 0);
-
-              return `
-                <div onclick="openSet('${set.id}')" class="group bg-mpCard hover:bg-mpElevated border border-mpBorder hover:border-mpGold/60 rounded-3xl p-4 cursor-pointer transition relative overflow-hidden">
-                  <div class="flex items-center justify-between gap-2 z-10 relative">
-                    <span class="px-2.5 py-1 rounded-lg bg-[#2A2A30] text-xs font-extrabold text-white">${set.code}</span>
-                    <div class="flex items-center gap-2">
-                      <span class="text-xs font-bold text-mpMuted">${ownedCount} / ${total}</span>
-                      ${renderProgressRing(ownedCount, total, 22)}
-                    </div>
-                  </div>
-                  <div class="my-5 flex flex-col items-center text-center z-10 relative">
-                    <div class="w-16 h-22 rounded-xl overflow-hidden border border-white/10 shadow-lg mb-3 bg-mpBg">
-                      ${cover.imageUrl
-                        ? `<img src="${cover.imageUrl}" onerror="if('${cover.fallbackImageUrl}' && this.src!=='${cover.fallbackImageUrl}'){this.src='${cover.fallbackImageUrl}';}else{this.remove();}" alt="${set.name}" class="w-full h-full object-cover" />`
-                        : `<div class="w-full h-full flex items-center justify-center font-black text-xs" style="color:${set.accent}">${set.code}</div>`
-                      }
-                    </div>
-                    <div class="font-jp text-xs sm:text-sm font-black" style="color: ${set.accent}">${set.jpName}</div>
-                    <h3 class="text-base sm:text-lg font-extrabold text-white mt-0.5">${set.name}</h3>
-                    <div class="text-xs text-mpMuted mt-1">${total} cards • Master ${formatEur(masterEur)}</div>
-                  </div>
-                  <div class="absolute inset-0 bg-gradient-to-br ${set.badgeBg} opacity-25 group-hover:opacity-40 transition pointer-events-none"></div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    function getFilteredSetCards(set) {
-      let filtered = set.cards.map(getCardEffective);
-      if (state.ownershipFilter === 'owned') filtered = filtered.filter(c => !!state.owned[c.id]);
-      else if (state.ownershipFilter === 'missing') filtered = filtered.filter(c => !state.owned[c.id]);
-
-      if (state.rarityFilter !== 'ALL') filtered = filtered.filter(c => c.rarity === state.rarityFilter);
-
-      if (state.setSearch.trim()) {
-        const q = state.setSearch.trim().toLowerCase();
-        filtered = filtered.filter(c =>
-          c.name.toLowerCase().includes(q) ||
-          c.num.toLowerCase().includes(q) ||
-          c.rarity.toLowerCase().includes(q)
-        );
-      }
-
-      if (state.sortBy === 'price-desc') filtered.sort((a, b) => (state.priceBadgeMode === 'psa10' ? b.psa10Usd - a.psa10Usd : b.rawEur - a.rawEur));
-      else if (state.sortBy === 'price-asc') filtered.sort((a, b) => (state.priceBadgeMode === 'psa10' ? a.psa10Usd - b.psa10Usd : a.rawEur - b.rawEur));
-      else if (state.sortBy === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name));
-      else filtered.sort((a, b) => a.index - b.index);
-
-      return filtered;
-    }
-
-    function renderSetView() {
-      const set = MEGA_SETS.find(s => s.id === state.activeSetId) || MEGA_SETS[0];
-      const ownedCount = set.cards.filter(c => !!state.owned[c.id]).length;
-      const totalCount = set.cards.length;
-      const masterRawEur = set.cards.reduce((sum, c) => sum + getCardEffective(c).rawEur, 0);
-      const ownedDkk = set.cards.reduce((sum, c) => sum + getOwnedCardValueDkk(c), 0);
-      const filtered = getFilteredSetCards(set);
-
-      const gridClass = state.gridCols === 2
-        ? 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4'
-        : state.gridCols === 3
-          ? 'grid-cols-3 sm:grid-cols-4 md:grid-cols-5'
-          : 'grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6';
-
-      return `
-        <div class="space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <button onclick="navigateHome()" class="inline-flex items-center gap-2 text-white hover:text-mpGold font-bold text-base sm:text-lg">
-              <span>←</span>
-              <span>${set.name}</span>
-              <span class="font-jp text-xs text-mpMuted hidden sm:inline">(${set.jpName})</span>
-            </button>
-            <div class="flex items-center gap-2">
-              <button onclick="syncSetWithTCGdex('${set.id}')" class="px-3 py-1.5 rounded-full bg-mpCard hover:bg-mpElevated border border-mpBorder text-xs font-semibold text-emerald-400">↻ Sync TCGdex</button>
-              <button onclick="setOwnershipFilter(state.ownershipFilter === 'owned' ? 'all' : 'owned')" class="px-3 py-1.5 rounded-full text-xs font-bold border ${state.ownershipFilter === 'owned' ? 'bg-mpGold text-black border-mpGold' : 'bg-mpCard text-mpGold border-mpBorder'}">Owned</button>
-            </div>
-          </div>
-
-          <div class="bg-mpCard border border-mpBorder rounded-3xl p-4 sm:p-5 space-y-4">
-            <div class="flex items-center justify-between flex-wrap gap-2">
-              <div class="flex items-center gap-2">
-                <span class="text-xs text-mpMuted">Set</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-mpElevated text-xs font-extrabold text-white">${set.code}</span>
-                <span>🇯🇵</span>
-                <span class="text-xs text-mpMuted">• ${set.releaseDate}</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="text-sm font-extrabold text-white">${ownedCount} / ${totalCount}</span>
-                ${renderProgressRing(ownedCount, totalCount, 24)}
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div class="bg-mpBg border border-mpBorder rounded-2xl p-3.5 flex items-center justify-between">
-                <div>
-                  <div class="text-xs text-mpMuted">Master Set Value (Raw €)</div>
-                  <div class="text-[11px] text-mpMuted/70">All ${totalCount} cards</div>
-                </div>
-                <div class="text-right">
-                  <div class="text-lg font-extrabold text-white">${formatEur(masterRawEur)}</div>
-                  <div class="text-[11px] text-mpMuted">${formatDkk(masterRawEur * EUR_TO_DKK)}</div>
-                </div>
-              </div>
-              <div class="bg-mpBg border border-mpBorder rounded-2xl p-3.5 flex items-center justify-between">
-                <div>
-                  <div class="text-xs text-mpMuted">Your Owned Value (${set.code})</div>
-                  <div class="text-[11px] text-mpMuted/70">Raw / PSA 9 / PSA 10</div>
-                </div>
-                <div class="text-right">
-                  <div class="text-lg font-extrabold text-mpGold">${formatDkk(ownedDkk)}</div>
-                  <div class="text-[11px] text-mpMuted">${ownedCount} owned</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="flex flex-col sm:flex-row gap-2">
-            <input id="setSearchInput" type="text" value="${state.setSearch}" oninput="handleSetSearch(this.value)" placeholder="Search ${set.name} by name or #..." class="flex-1 bg-mpCard border border-mpBorder focus:border-mpGold rounded-full px-4 py-2 text-xs sm:text-sm text-white placeholder-mpMuted outline-none" />
-            <div class="flex items-center gap-2 justify-between sm:justify-end">
-              <div class="flex items-center bg-mpCard p-1 rounded-full border border-mpBorder">
-                <button onclick="setPriceBadgeMode('raw')" class="px-3 py-1 rounded-full text-xs font-bold ${state.priceBadgeMode === 'raw' ? 'bg-mpGold text-black' : 'text-mpMuted'}">Raw €</button>
-                <button onclick="setPriceBadgeMode('psa10')" class="px-3 py-1 rounded-full text-xs font-bold ${state.priceBadgeMode === 'psa10' ? 'bg-mpGold text-black' : 'text-mpMuted'}">PSA 10 $</button>
-              </div>
-              <div class="flex items-center bg-mpCard p-1 rounded-full border border-mpBorder">
-                ${[2, 3, 6].map(cols => `<button onclick="setGridCols(${cols})" class="px-2.5 py-1 rounded-full text-xs font-bold ${state.gridCols === cols ? 'bg-mpElevated text-white' : 'text-mpMuted'}">${cols}x</button>`).join('')}
-              </div>
-            </div>
-          </div>
-
-          <div class="flex items-center justify-between gap-2 overflow-x-auto no-scrollbar pb-1">
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button onclick="setOwnershipFilter('all')" class="px-3 py-1.5 rounded-full text-xs font-bold border ${state.ownershipFilter === 'all' ? 'bg-white text-black border-white' : 'bg-mpCard text-mpMuted border-mpBorder'}">All (${totalCount})</button>
-              <button onclick="setOwnershipFilter('owned')" class="px-3 py-1.5 rounded-full text-xs font-bold border ${state.ownershipFilter === 'owned' ? 'bg-mpGold text-black border-mpGold' : 'bg-mpCard text-mpMuted border-mpBorder'}">Owned (${ownedCount})</button>
-              <button onclick="setOwnershipFilter('missing')" class="px-3 py-1.5 rounded-full text-xs font-bold border ${state.ownershipFilter === 'missing' ? 'bg-red-500/20 text-red-300 border-red-500/40' : 'bg-mpCard text-mpMuted border-mpBorder'}">Missing (${totalCount - ownedCount})</button>
-              <span id="setFilteredCount" class="text-[11px] font-mono text-mpMuted pl-1">${filtered.length} shown</span>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <select onchange="state.rarityFilter = this.value; render();" class="bg-mpCard border border-mpBorder rounded-full px-3 py-1.5 text-xs font-semibold text-white outline-none">
-                <option value="ALL" ${state.rarityFilter === 'ALL' ? 'selected' : ''}>All Rarities</option>
-                <option value="MUR" ${state.rarityFilter === 'MUR' ? 'selected' : ''}>MUR</option>
-                <option value="SAR" ${state.rarityFilter === 'SAR' ? 'selected' : ''}>SAR</option>
-                <option value="MA" ${state.rarityFilter === 'MA' ? 'selected' : ''}>MA</option>
-                <option value="UR" ${state.rarityFilter === 'UR' ? 'selected' : ''}>UR</option>
-                <option value="SR" ${state.rarityFilter === 'SR' ? 'selected' : ''}>SR</option>
-                <option value="AR" ${state.rarityFilter === 'AR' ? 'selected' : ''}>AR</option>
-                <option value="RR" ${state.rarityFilter === 'RR' ? 'selected' : ''}>RR</option>
-              </select>
-              <select onchange="state.sortBy = this.value; render();" class="bg-mpCard border border-mpBorder rounded-full px-3 py-1.5 text-xs font-semibold text-white outline-none">
-                <option value="num" ${state.sortBy === 'num' ? 'selected' : ''}># Number</option>
-                <option value="price-desc" ${state.sortBy === 'price-desc' ? 'selected' : ''}>Price High→Low</option>
-                <option value="price-asc" ${state.sortBy === 'price-asc' ? 'selected' : ''}>Price Low→High</option>
-                <option value="name" ${state.sortBy === 'name' ? 'selected' : ''}>Name A–Z</option>
-              </select>
-            </div>
-          </div>
-
-          <div id="setCardsGrid" class="grid ${gridClass} gap-2.5 sm:gap-3.5">
-            ${filtered.map(c => renderCardTile(c, false)).join('')}
-          </div>
-
-          <div class="pt-4 flex items-center justify-between flex-wrap gap-2 border-t border-mpBorder">
-            <a href="${set.galleryUrl}" target="_blank" rel="noopener" class="text-xs font-semibold text-mpMuted hover:text-mpGold">Open ${set.name} gallery ↗</a>
-            <div class="flex items-center gap-2">
-              <button onclick="markAllInSet('${set.id}', true)" class="px-3 py-1.5 rounded-full bg-mpCard hover:bg-mpElevated border border-mpBorder text-xs font-semibold text-white">Mark All Owned</button>
-              <button onclick="markAllInSet('${set.id}', false)" class="px-3 py-1.5 rounded-full bg-mpCard hover:bg-mpElevated border border-mpBorder text-xs font-semibold text-red-400">Clear Set</button>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderCollectionView() {
-      const ownedCards = [];
-      MEGA_SETS.forEach(s => s.cards.forEach(c => { if (state.owned[c.id]) ownedCards.push(c); }));
-      ownedCards.sort((a, b) => getOwnedCardValueDkk(b) - getOwnedCardValueDkk(a));
-
-      return `
-        <div class="space-y-5">
-          <div class="flex items-center justify-between">
-            <div>
-              <h1 class="text-2xl font-black text-white">My Collection</h1>
-              <p class="text-xs sm:text-sm text-mpMuted">${ownedCards.length} owned cards across your 9 Japanese Mega sets</p>
-            </div>
-            <div class="flex items-center bg-mpCard p-1 rounded-full border border-mpBorder">
-              <button onclick="setPriceBadgeMode('raw')" class="px-3 py-1 rounded-full text-xs font-bold ${state.priceBadgeMode === 'raw' ? 'bg-mpGold text-black' : 'text-mpMuted'}">Raw €</button>
-              <button onclick="setPriceBadgeMode('psa10')" class="px-3 py-1 rounded-full text-xs font-bold ${state.priceBadgeMode === 'psa10' ? 'bg-mpGold text-black' : 'text-mpMuted'}">PSA 10 $</button>
-            </div>
-          </div>
-          ${ownedCards.length === 0
-            ? `<div class="bg-mpCard border border-mpBorder rounded-3xl p-10 text-center space-y-3"><p class="text-sm font-bold text-white">No cards bookmarked yet</p><button onclick="navigateHome()" class="px-4 py-2 rounded-full bg-mpGold text-black text-xs font-bold">Browse Mega Sets</button></div>`
-            : `<div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-2.5 sm:gap-3.5">${ownedCards.map(c => renderCardTile(c, true)).join('')}</div>`
-          }
-        </div>
-      `;
-    }
-
-    function renderPortfolioView() {
-      let totalDkk = 0, rawCount = 0, psa9Count = 0, psa10Count = 0;
-      const allOwned = [];
-
-      MEGA_SETS.forEach(s => s.cards.forEach(c => {
-        const entry = state.owned[c.id];
-        if (entry) {
-          const valDkk = getOwnedCardValueDkk(c);
-          totalDkk += valDkk;
-          if (entry.grade === 'psa10') psa10Count++;
-          else if (entry.grade === 'psa9') psa9Count++;
-          else rawCount++;
-          allOwned.push({ card: getCardEffective(c), set: s, entry, valDkk });
-        }
-      }));
-
-      allOwned.sort((a, b) => b.valDkk - a.valDkk);
-
-      return `
-        <div class="space-y-6">
-          <div>
-            <h1 class="text-2xl font-black text-white">Portfolio & Set Progress</h1>
-            <p class="text-xs sm:text-sm text-mpMuted">Valuation in DKK (1 EUR = ${EUR_TO_DKK} DKK • 1 USD = ${USD_TO_DKK} DKK)</p>
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div class="bg-mpCard border border-mpGold/40 rounded-3xl p-4"><div class="text-xs text-mpMuted">Total Value</div><div class="text-2xl font-black text-mpGold mt-1">${formatDkk(totalDkk)}</div></div>
-            <div class="bg-mpCard border border-mpBorder rounded-3xl p-4"><div class="text-xs text-mpMuted">Raw Cards</div><div class="text-2xl font-black text-white mt-1">${rawCount}</div></div>
-            <div class="bg-mpCard border border-mpBorder rounded-3xl p-4"><div class="text-xs text-mpMuted">PSA 9</div><div class="text-2xl font-black text-white mt-1">${psa9Count}</div></div>
-            <div class="bg-mpCard border border-mpBorder rounded-3xl p-4"><div class="text-xs text-mpMuted">PSA 10</div><div class="text-2xl font-black text-emerald-400 mt-1">${psa10Count}</div></div>
-          </div>
-          <div class="bg-mpCard border border-mpBorder rounded-3xl p-4 sm:p-5 space-y-3">
-            <h2 class="text-base font-extrabold text-white">Set Completion Breakdown</h2>
-            ${MEGA_SETS.map(s => {
-              const owned = s.cards.filter(c => !!state.owned[c.id]).length;
-              const total = s.cards.length;
-              const pct = total ? Math.round((owned / total) * 100) : 0;
-              const setValDkk = s.cards.reduce((sum, c) => sum + getOwnedCardValueDkk(c), 0);
-              return `
-                <div onclick="openSet('${s.id}')" class="p-3 rounded-2xl bg-mpBg hover:bg-mpElevated border border-mpBorder cursor-pointer">
-                  <div class="flex items-center justify-between text-xs font-bold mb-1.5">
-                    <span><strong class="text-mpGold">${s.code}</strong> ${s.name}</span>
-                    <span><span class="text-emerald-400 mr-2">${formatDkk(setValDkk)}</span>${owned}/${total} (${pct}%)</span>
-                  </div>
-                  <div class="w-full h-2 rounded-full bg-mpCard overflow-hidden"><div class="h-full bg-mpGold" style="width:${pct}%"></div></div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    function renderToolsView() {
-      const ownedCount = Object.keys(state.owned).length;
-      const editedCount = Object.keys(state.priceOverrides).length;
-      return `
-        <div class="max-w-2xl mx-auto space-y-5">
-          <div>
-            <h1 class="text-2xl font-black text-white">Backup & Sync</h1>
-            <p class="text-xs sm:text-sm text-mpMuted">${ownedCount} owned cards • ${editedCount} 1:1 price overrides saved locally.</p>
-          </div>
-          <div class="bg-mpCard border border-mpBorder rounded-3xl p-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <button onclick="exportBackupJson()" class="py-3 px-4 rounded-2xl bg-mpGold hover:bg-mpGoldDark text-black font-bold text-xs sm:text-sm">⬇ Export JSON Backup</button>
-            <label class="py-3 px-4 rounded-2xl bg-mpBg hover:bg-mpElevated border border-mpBorder text-white font-bold text-xs sm:text-sm text-center cursor-pointer">
-              ⬆ Import JSON Backup
-              <input type="file" accept=".json" onchange="importBackupJson(event)" class="hidden" />
-            </label>
-          </div>
-          <div class="bg-mpCard border border-mpBorder rounded-3xl p-5 space-y-3">
-            <h2 class="text-base font-bold text-white">TCGdex API Sync</h2>
-            <p class="text-xs text-mpMuted">Checks TCGdex for available set pricing and scan updates, while keeping your 1:1 manual edits and direct Cardmarket / PriceCharting / eBay links intact.</p>
-            <button onclick="syncAllSetsWithTCGdex()" class="w-full py-3 px-4 rounded-2xl bg-mpBg hover:bg-mpElevated border border-emerald-500/40 text-emerald-400 font-bold text-xs sm:text-sm">↻ Sync All 9 Mega Sets via TCGdex</button>
-          </div>
-        </div>
-      `;
-    }
-
-    function render() {
-      updateNavHighlights();
-      const main = document.getElementById('appMain');
-      if (state.tab === 'set') main.innerHTML = renderSetView();
-      else if (state.tab === 'collection') main.innerHTML = renderCollectionView();
-      else if (state.tab === 'portfolio') main.innerHTML = renderPortfolioView();
-      else if (state.tab === 'tools') main.innerHTML = renderToolsView();
-      else main.innerHTML = renderHomeView();
-    }
-
-    render();
-  </script>
-</body>
-</html>
+    function closeQuickJumpModal
