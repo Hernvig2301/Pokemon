@@ -1,0 +1,2369 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monprice — Japanese Mega Evolution TCG Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            jp: ['"Noto Sans JP"', 'sans-serif'],
+          },
+          colors: {
+            mpBg: '#141416',
+            mpCard: '#202024',
+            mpElevated: '#28282D',
+            mpBorder: '#2C2C32',
+            mpGold: '#F5A623',
+            mpGoldDark: '#D98A0C',
+            mpText: '#F5F5F7',
+            mpMuted: '#98989F'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #141416;
+      color: #F5F5F7;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #141416;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2C2C32;
+      border-radius: 9999px;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .card-holo {
+      background: linear-gradient(
+        125deg,
+        transparent 25%,
+        rgba(245, 166, 35, 0.18) 45%,
+        rgba(255, 255, 255, 0.14) 50%,
+        transparent 70%
+      );
+      background-size: 220% 220%;
+      transition: background-position 0.55s ease;
+    }
+    .group:hover .card-holo {
+      background-position: 100% 100%;
+    }
+    .card-uncollected {
+      filter: brightness(0.76) saturate(0.78);
+      transition: filter 0.2s ease, transform 0.2s ease;
+    }
+    .group:hover .card-uncollected {
+      filter: brightness(0.96) saturate(0.96);
+    }
+    .card-collected {
+      filter: brightness(1) saturate(1.06);
+      transition: filter 0.2s ease, transform 0.2s ease;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .live-dot {
+      animation: pulseDot 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#F5A623]/30 selection:text-[#F5A623] pb-28 lg:pb-12">
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none w-full max-w-md px-4"></div>
+
+  <!-- ===================================================================== -->
+  <!-- DESKTOP TOP NAVIGATION BAR (Visible >= lg)                            -->
+  <!-- ===================================================================== -->
+  <header class="hidden lg:block sticky top-0 z-30 bg-[#141416]/95 backdrop-blur-md border-b border-[#2C2C32]">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
+      <div onclick="switchTab('home')" class="flex items-center gap-3 cursor-pointer shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-[#202024] border border-[#2C2C32] flex items-center justify-center shadow">
+          <svg class="w-5 h-5 text-[#F5F5F7]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2" />
+            <circle cx="12" cy="12" r="2.6" fill="#F5A623" stroke="none" />
+          </svg>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-base font-black tracking-tight text-[#F5F5F7]">Monprice</span>
+          <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-[#F5A623]/15 text-[#F5A623]">JP Mega</span>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1.5 bg-[#202024] p-1 rounded-full border border-[#2C2C32]">
+        <button id="deskNavHome" onclick="switchTab('home')" class="px-4 py-1.5 rounded-full text-xs font-extrabold transition bg-[#38332A] text-[#F5A623]">
+          Home
+        </button>
+        <button id="deskNavCollection" onclick="switchTab('collection')" class="px-4 py-1.5 rounded-full text-xs font-semibold text-[#98989F] hover:text-[#F5F5F7] transition">
+          Collection
+        </button>
+        <button id="deskNavPortfolio" onclick="switchTab('portfolio')" class="px-4 py-1.5 rounded-full text-xs font-semibold text-[#98989F] hover:text-[#F5F5F7] transition">
+          Portfolio
+        </button>
+        <button id="deskNavBackup" onclick="openBackupModal()" class="px-4 py-1.5 rounded-full text-xs font-semibold text-[#98989F] hover:text-[#F5F5F7] transition">
+          Backup / Import
+        </button>
+      </nav>
+
+      <div class="flex items-center gap-3 flex-1 max-w-md justify-end">
+        <div class="relative flex-1 max-w-xs">
+          <input type="text" id="desktopSearchInput" oninput="handleGlobalSearch(this.value)"
+            placeholder="Search cards or sets..."
+            class="w-full bg-[#202024] focus:bg-[#28282D] text-xs text-[#F5F5F7] placeholder-[#98989F] rounded-full pl-4 pr-9 py-2.5 border border-[#2C2C32] focus:border-[#F5A623] focus:outline-none transition" />
+          <svg class="w-4 h-4 text-[#98989F] absolute right-3 top-2.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </div>
+        <button onclick="syncAllSetsFromTcgdex()" id="deskGlobalSyncBtn"
+          class="px-3.5 py-2 rounded-full bg-[#F5A623] hover:bg-[#D98A0C] text-[#141416] text-xs font-extrabold transition shrink-0 flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Sync TCGdex</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: HOME GRID (THE 10 JAPANESE MEGA EVOLUTION SETS)                -->
+  <!-- ===================================================================== -->
+  <main id="homeView" class="max-w-7xl w-full mx-auto px-4 lg:px-6 pt-4 lg:pt-7 space-y-5">
+    <!-- Mobile Top Search Bar (< lg) -->
+    <header class="flex lg:hidden items-center gap-2.5">
+      <div class="w-10 h-10 rounded-2xl bg-[#202024] border border-[#2C2C32] flex items-center justify-center shrink-0 shadow-md">
+        <svg class="w-5 h-5 text-[#F5F5F7]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2" />
+          <circle cx="12" cy="12" r="2.5" fill="#F5A623" stroke="none" />
+        </svg>
+      </div>
+
+      <div class="relative flex-1">
+        <input type="text" id="mobileSearchInput" oninput="handleGlobalSearch(this.value)"
+          placeholder="Search cards or sets..."
+          class="w-full bg-[#202024] focus:bg-[#28282D] text-sm text-[#F5F5F7] placeholder-[#98989F] rounded-full pl-4 pr-9 py-2.5 border border-[#2C2C32] focus:border-[#F5A623] focus:outline-none transition" />
+        <svg class="w-4 h-4 text-[#98989F] absolute right-3.5 top-3 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+      </div>
+
+      <button onclick="syncAllSetsFromTcgdex()" id="mobGlobalSyncBtn" title="Sync all sets from TCGdex API"
+        class="w-10 h-10 rounded-2xl bg-[#F5A623] active:scale-95 text-[#141416] flex items-center justify-center shrink-0 shadow-md transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+      </button>
+    </header>
+
+    <!-- Live API Sync Status Banner (Visible while syncing or after sync) -->
+    <div id="syncStatusBanner" class="hidden rounded-2xl bg-[#202024] border border-[#2C2C32] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2.5">
+        <span id="syncStatusDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 live-dot"></span>
+        <span id="syncStatusText" class="font-semibold text-[#F5F5F7]">Syncing with api.tcgdex.net...</span>
+      </div>
+      <button onclick="document.getElementById('syncStatusBanner').classList.add('hidden')" class="text-[#98989F] hover:text-[#F5F5F7] text-xs font-bold">
+        Dismiss
+      </button>
+    </div>
+
+    <!-- Cross-Set Search Results -->
+    <section id="globalSearchSection" class="hidden space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-bold text-[#F5F5F7]">Search results across all 10 Mega sets</h2>
+        <button onclick="clearGlobalSearch()" class="text-xs text-[#F5A623] font-semibold hover:underline">Clear search</button>
+      </div>
+      <div id="globalSearchGrid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-2.5 sm:gap-3.5"></div>
+    </section>
+
+    <!-- Mega Sets Grid -->
+    <section id="megaSetsSection" class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 px-0.5">
+        <div>
+          <h1 class="text-lg lg:text-2xl font-extrabold tracking-tight text-[#F5F5F7]">Mega Evolution Sets</h1>
+          <p class="hidden lg:block text-xs text-[#98989F] mt-0.5">Live TCGdex scans &amp; Cardmarket Raw EUR prices • Direct PriceCharting &amp; eBay PSA lookups</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button onclick="syncAllSetsFromTcgdex()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#202024] hover:bg-[#28282D] border border-[#2C2C32] text-xs font-bold text-emerald-400 transition">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>Sync All Sets (TCGdex)</span>
+          </button>
+          <span id="homeTotalCardsLabel" class="text-xs lg:text-sm font-semibold text-[#98989F]">Total 1,388 cards</span>
+        </div>
+      </div>
+
+      <div id="setsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4"></div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: SET DETAIL VIEW (CARDS, FILTERS & INLINE PRICES)              -->
+  <!-- ===================================================================== -->
+  <section id="setDetailView" class="hidden max-w-7xl w-full mx-auto px-4 lg:px-6 pt-3 lg:pt-6 space-y-4">
+    <!-- Sticky Header -->
+    <header class="sticky top-0 lg:top-16 z-20 bg-[#141416]/95 backdrop-blur-md py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3 min-w-0">
+        <button onclick="switchTab('home')" class="p-2 -ml-2 rounded-full hover:bg-[#202024] text-[#F5F5F7] transition" aria-label="Back">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <h2 id="detailHeaderTitle" class="text-base sm:text-xl font-extrabold text-[#F5F5F7] truncate">Aura Seeker</h2>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- Sync TCGdex API Button -->
+        <button id="detailSyncTcgdexBtn" onclick="syncCurrentSetFromTcgdex(false)"
+          class="px-3 py-1.5 rounded-full bg-[#202024] hover:bg-[#28282D] border border-emerald-500/40 text-xs font-extrabold text-emerald-400 flex items-center gap-1.5 transition"
+          title="Fetch official scans & Cardmarket Raw EUR prices from TCGdex API">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Sync TCGdex API</span>
+        </button>
+
+        <button onclick="toggleDetailSearchBar()" class="p-2.5 rounded-full hover:bg-[#202024] text-[#F5F5F7] transition" title="Search within set">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </button>
+
+        <button id="topBookmarkFilterBtn" onclick="cycleCollectionFilter()" class="p-2.5 rounded-full hover:bg-[#202024] transition" title="Cycle All / Owned / Missing">
+          <svg id="topBookmarkSvg" class="w-5 h-5 text-[#F5A623]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M5 4a2 2 0 012-2h10a2 2 0 012 2v17l-7-4-7 4V4z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- In-Set Search Input -->
+    <div id="detailSearchWrapper" class="hidden">
+      <div class="relative max-w-xl">
+        <input type="text" id="detailSearchInput" oninput="handleDetailSearch(this.value)"
+          placeholder="Search card name, Japanese title, or #number (e.g., 114/078 or Lucario)..."
+          class="w-full bg-[#202024] text-sm text-[#F5F5F7] placeholder-[#98989F] rounded-xl pl-4 pr-10 py-2.5 border border-[#2C2C32] focus:border-[#F5A623] focus:outline-none" />
+        <button onclick="clearDetailSearch()" class="absolute right-3 top-2.5 text-xs text-[#98989F] hover:text-[#F5F5F7]">✕</button>
+      </div>
+    </div>
+
+    <!-- Set Overview & Average Price Banner -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-4 items-stretch">
+      <!-- Left: Set Code, Flag, Progress Ring & Gallery Link -->
+      <div class="lg:col-span-5 rounded-2xl bg-[#202024] border border-[#2C2C32] p-4 flex flex-col justify-between space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-[#98989F] uppercase tracking-wider">Set</span>
+            <span id="detailSetBadge" class="px-2.5 py-0.5 rounded-full bg-[#28282D] text-[#F5F5F7] text-xs font-bold tracking-wide">M7</span>
+            <span class="inline-flex items-center justify-center w-6 h-4 rounded-[3px] bg-white overflow-hidden shadow-xs" title="Japanese Edition">
+              <svg viewBox="0 0 30 20" class="w-full h-full">
+                <rect width="30" height="20" fill="#ffffff"/>
+                <circle cx="15" cy="10" r="5.5" fill="#bc002d"/>
+              </svg>
+            </span>
+            <span id="detailTcgdexSyncedBadge" class="hidden items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-extrabold text-emerald-400">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span>TCGdex Live</span>
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <span id="detailProgressText" class="text-sm font-extrabold text-[#F5F5F7]">0 / 114</span>
+            <div id="detailProgressRingContainer" class="w-6 h-6 flex items-center justify-center"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[#98989F] pt-2 border-t border-[#2C2C32]">
+          <span id="detailReleaseDate">Released: Nov 2026</span>
+          <a id="detailGalleryDirectLink" href="https://www.pokecardex.com/en/series/jp/M7" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#28282D] hover:bg-[#323239] text-[#F5A623] font-bold transition">
+            <span id="detailGalleryLabel">Pokecardex Gallery</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Set Value & Owned Value -->
+      <div class="lg:col-span-7 rounded-2xl bg-[#202024] border border-[#2C2C32] p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="text-xs font-medium text-[#98989F]">Set Master Value (Raw EUR) &amp; Your Owned Value</div>
+          <div class="flex flex-wrap items-center gap-2.5 mt-1">
+            <svg class="w-6 h-6 text-[#F5A623]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 14l4-4 4 4 5-6" />
+            </svg>
+            <span id="detailAvgPriceDisplay" class="text-2xl font-extrabold text-[#F5F5F7] tracking-tight">€0</span>
+            <span id="detailOwnedValuePill" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-[#F5A623]/15 text-[#F5A623]">
+              Owned: 0 DKK
+            </span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <a id="detailCardmarketSetLink" href="https://www.cardmarket.com/en/Pokemon" target="_blank" rel="noopener noreferrer"
+            class="px-3 py-2 rounded-xl bg-[#28282D] hover:bg-[#323239] text-xs font-semibold text-sky-400 border border-[#2C2C32] transition">
+            Cardmarket ↗
+          </a>
+          <a id="detailPriceChartingSetLink" href="https://www.pricecharting.com/" target="_blank" rel="noopener noreferrer"
+            class="px-3 py-2 rounded-xl bg-[#28282D] hover:bg-[#323239] text-xs font-semibold text-[#F5A623] border border-[#2C2C32] transition">
+            PriceCharting (PSA) ↗
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-1">
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+        <!-- All / Owned / Missing -->
+        <div class="inline-flex rounded-xl bg-[#202024] border border-[#2C2C32] p-0.5 shrink-0">
+          <button id="segBtnAll" onclick="setCollectionFilter('all')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-[#F5A623] text-[#141416]">
+            All
+          </button>
+          <button id="segBtnOwned" onclick="setCollectionFilter('owned')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-[#98989F] hover:text-[#F5F5F7]">
+            Owned
+          </button>
+          <button id="segBtnMissing" onclick="setCollectionFilter('missing')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-[#98989F] hover:text-[#F5F5F7]">
+            Missing
+          </button>
+        </div>
+
+        <!-- Inline Card Price Display Toggle: Raw € (default) vs PSA 10 $ -->
+        <div class="inline-flex rounded-xl bg-[#202024] border border-[#2C2C32] p-0.5 shrink-0">
+          <button id="priceToggleRaw" onclick="setPriceDisplayMode('raw')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-[#38332A] text-[#F5A623]">
+            Raw €
+          </button>
+          <button id="priceTogglePsa10" onclick="setPriceDisplayMode('psa10')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-[#98989F] hover:text-[#F5F5F7]">
+            PSA 10 $
+          </button>
+        </div>
+
+        <!-- Rarity Filter -->
+        <div class="relative shrink-0">
+          <select id="rarityFilter" onchange="setRarityFilter(this.value)"
+            class="appearance-none bg-[#202024] border border-[#2C2C32] hover:border-zinc-500 text-xs font-semibold text-[#F5F5F7] rounded-xl pl-3.5 pr-8 py-2 focus:border-[#F5A623] focus:outline-none cursor-pointer">
+            <option value="ALL">All Rarities</option>
+            <option value="MUR">MUR / FUR / UR (Gold)</option>
+            <option value="SAR">SAR (Special Art)</option>
+            <option value="MA">MA (Mega Attack)</option>
+            <option value="SR">SR (Super Rare)</option>
+            <option value="AR">AR (Art Rare)</option>
+            <option value="RR">RR (Mega / ex)</option>
+            <option value="BASE">C / U / R (Base)</option>
+          </select>
+          <span class="pointer-events-none absolute right-2.5 top-2 text-[#98989F] text-xs">▾</span>
+        </div>
+
+        <!-- Overwrite Manual Overrides Sync Button -->
+        <button onclick="syncCurrentSetFromTcgdex(true)"
+          class="px-3 py-2 rounded-xl bg-[#202024] hover:bg-[#28282D] border border-[#2C2C32] text-xs font-semibold text-[#98989F] hover:text-[#F5F5F7] shrink-0 transition"
+          title="Force refresh all prices from TCGdex, overwriting manual edits">
+          Overwrite Manual Edits
+        </button>
+      </div>
+
+      <!-- Column Switcher & Sort -->
+      <div class="flex items-center justify-between md:justify-end gap-4">
+        <div class="flex items-center gap-1.5 bg-[#202024] border border-[#2C2C32] rounded-xl p-1">
+          <button id="gridBtn1" onclick="setGridColumns(1)" class="p-1.5 rounded-lg text-[#98989F] hover:text-[#F5F5F7] transition" title="Large View (1-col mobile / 2-col desktop)">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <rect x="5" y="6" width="14" height="12" rx="2" />
+              <path d="M7 3h10M7 21h10" />
+            </svg>
+          </button>
+
+          <button id="gridBtn2" onclick="setGridColumns(2)" class="p-1.5 rounded-lg text-[#98989F] hover:text-[#F5F5F7] transition" title="Medium View (2-col mobile / 4-col desktop)">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <rect x="4" y="4" width="6.5" height="6.5" rx="1.2" />
+              <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2" />
+              <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2" />
+              <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2" />
+            </svg>
+          </button>
+
+          <button id="gridBtn3" onclick="setGridColumns(3)" class="p-1.5 rounded-lg text-[#F5A623] bg-[#28282D] transition" title="Compact View (3-col mobile / 6-col desktop)">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <rect x="3.5" y="3.5" width="4" height="4" rx="0.8" />
+              <rect x="10" y="3.5" width="4" height="4" rx="0.8" />
+              <rect x="16.5" y="3.5" width="4" height="4" rx="0.8" />
+              <rect x="3.5" y="10" width="4" height="4" rx="0.8" />
+              <rect x="10" y="10" width="4" height="4" rx="0.8" />
+              <rect x="16.5" y="10" width="4" height="4" rx="0.8" />
+              <rect x="3.5" y="16.5" width="4" height="4" rx="0.8" />
+              <rect x="10" y="16.5" width="4" height="4" rx="0.8" />
+              <rect x="16.5" y="16.5" width="4" height="4" rx="0.8" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="relative">
+          <select id="detailSortSelect" onchange="setDetailSort(this.value)"
+            class="appearance-none bg-[#202024] border border-[#2C2C32] rounded-xl text-xs font-bold text-[#F5F5F7] pl-3 pr-7 py-2 focus:outline-none cursor-pointer">
+            <option value="number">Card #</option>
+            <option value="rawDesc">Raw € (High → Low)</option>
+            <option value="psaDesc">PSA 10 $ (High → Low)</option>
+            <option value="rawAsc">Raw € (Low → High)</option>
+          </select>
+          <span class="pointer-events-none absolute right-2 top-2 text-[#98989F] text-xs">▾</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card Grid -->
+    <div>
+      <div id="detailCardsGrid" class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-3.5"></div>
+
+      <div id="detailEmptyState" class="hidden rounded-2xl bg-[#202024] border border-[#2C2C32] p-10 text-center space-y-3 mt-4">
+        <p class="text-sm font-bold text-[#F5F5F7]">No cards match your current filter</p>
+        <p class="text-xs text-[#98989F]">Switch between All, Owned, and Missing or reset your search filters.</p>
+        <button onclick="resetDetailFilters()" class="px-4 py-2 rounded-xl bg-[#F5A623] text-[#141416] text-xs font-extrabold">
+          Reset Filters
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: PORTFOLIO & PER-SET BREAKDOWN                                 -->
+  <!-- ===================================================================== -->
+  <section id="portfolioView" class="hidden max-w-5xl w-full mx-auto px-4 lg:px-6 pt-5 lg:pt-8 space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-xl lg:text-2xl font-extrabold text-[#F5F5F7]">Portfolio Overview</h1>
+        <p class="text-xs text-[#98989F]">Combined valuation across Raw (Cardmarket €) and Graded (PriceCharting PSA 9 / PSA 10 $)</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="syncAllSetsFromTcgdex()" class="px-3.5 py-2 rounded-xl bg-[#202024] border border-emerald-500/40 text-xs font-bold text-emerald-400 hover:bg-[#28282D] transition">
+          Sync TCGdex API
+        </button>
+        <button onclick="openBackupModal()" class="px-3.5 py-2 rounded-xl bg-[#202024] border border-[#2C2C32] text-xs font-bold text-[#F5A623] hover:bg-[#28282D] transition">
+          Export / Import JSON
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 lg:gap-4">
+      <div class="rounded-2xl bg-[#202024] border border-[#2C2C32] p-4">
+        <div class="text-xs text-[#98989F]">Owned Cards</div>
+        <div id="statsTotalOwned" class="text-2xl font-extrabold text-[#F5F5F7] mt-1">0</div>
+        <div id="statsTotalSub" class="text-[11px] text-[#F5A623] mt-0.5">0 PSA • 0 Raw</div>
+      </div>
+      <div class="rounded-2xl bg-[#202024] border border-[#2C2C32] p-4">
+        <div class="text-xs text-[#98989F]">Total Value (DKK)</div>
+        <div id="statsTotalDkk" class="text-2xl font-extrabold text-[#F5A623] mt-1">0 DKK</div>
+        <div class="text-[11px] text-[#98989F] mt-0.5">Live converted</div>
+      </div>
+      <div class="rounded-2xl bg-[#202024] border border-[#2C2C32] p-4">
+        <div class="text-xs text-[#98989F]">Total Value (EUR / USD)</div>
+        <div id="statsTotalEur" class="text-xl font-extrabold text-[#F5F5F7] mt-1">€0</div>
+        <div id="statsTotalUsd" class="text-[11px] text-[#98989F] mt-0.5">$0 USD</div>
+      </div>
+      <div class="rounded-2xl bg-[#202024] border border-[#2C2C32] p-4">
+        <div class="text-xs text-[#98989F]">Missing Cards</div>
+        <div id="statsTotalMissing" class="text-2xl font-extrabold text-[#F5F5F7] mt-1">0</div>
+        <div class="text-[11px] text-[#98989F] mt-0.5">Across all 10 sets</div>
+      </div>
+    </div>
+
+    <div class="rounded-2xl bg-[#202024] border border-[#2C2C32] p-4 space-y-3">
+      <h2 class="text-sm font-bold text-[#F5F5F7]">Master Set Completion Breakdown</h2>
+      <div id="statsPerSetList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MOBILE FLOATING BOTTOM NAVIGATION (< lg)                              -->
+  <!-- ===================================================================== -->
+  <nav class="lg:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[92%] max-w-md">
+    <div class="bg-[#202024]/95 backdrop-blur-lg border border-[#2C2C32] rounded-full p-1.5 shadow-2xl flex items-center justify-between">
+      <button id="navBtnHome" onclick="switchTab('home')"
+        class="flex-1 py-2.5 rounded-full flex items-center justify-center transition bg-[#38332A] text-[#F5A623]" title="Home">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
+        </svg>
+      </button>
+
+      <button id="navBtnCollection" onclick="switchTab('collection')"
+        class="flex-1 py-2.5 rounded-full flex items-center justify-center text-[#98989F] hover:text-[#F5F5F7] transition" title="Owned Cards">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 4a2 2 0 012-2h10a2 2 0 012 2v17l-7-4-7 4V4z" />
+        </svg>
+      </button>
+
+      <button id="navBtnPortfolio" onclick="switchTab('portfolio')"
+        class="flex-1 py-2.5 rounded-full flex items-center justify-center text-[#98989F] hover:text-[#F5F5F7] transition" title="Portfolio">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 16v-5m5 5V8m5 8v-8" />
+        </svg>
+      </button>
+
+      <button id="navBtnBackup" onclick="openBackupModal()"
+        class="flex-1 py-2.5 rounded-full flex items-center justify-center text-[#98989F] hover:text-[#F5F5F7] transition" title="Backup / Import">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: CARD DETAIL MODAL (HIDDEN BY DEFAULT)                        -->
+  <!-- ===================================================================== -->
+  <div id="cardModal" class="fixed inset-0 z-40 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-xs p-0 sm:p-4">
+    <div class="w-full max-w-3xl bg-[#1A1A1E] border-t sm:border border-[#2C2C32] rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <!-- Modal Top Header -->
+      <div class="px-5 py-3.5 border-b border-[#2C2C32] flex items-center justify-between bg-[#141416]">
+        <div class="flex items-center gap-2">
+          <span id="modalSetPill" class="px-2.5 py-0.5 rounded-full bg-[#28282D] text-xs font-bold text-[#F5F5F7]">M7</span>
+          <span id="modalCardNum" class="text-xs font-mono font-bold text-[#98989F]">#114/078</span>
+          <span id="modalRarityPill" class="px-2 py-0.5 rounded text-xs font-extrabold bg-[#F5A623]/20 text-[#F5A623]">MUR</span>
+          <span id="modalLivePill" class="hidden items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/15 text-[10px] font-extrabold text-emerald-400">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            <span>TCGdex Live</span>
+          </span>
+          <span id="modalManualPill" class="hidden px-2 py-0.5 rounded-full bg-amber-500/15 text-[10px] font-extrabold text-amber-300">
+            Manual Edit
+          </span>
+        </div>
+        <button onclick="closeCardModal()" class="w-8 h-8 rounded-full bg-[#28282D] text-[#98989F] hover:text-[#F5F5F7] flex items-center justify-center">
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Content -->
+      <div class="p-5 overflow-y-auto grid grid-cols-1 md:grid-cols-12 gap-5">
+        <!-- Left Column: Card Artwork & Custom Image Upload/URL -->
+        <div class="md:col-span-5 flex flex-col items-center space-y-3">
+          <div id="modalArtworkSlot" class="w-44 sm:w-52 md:w-full max-w-[230px] aspect-[2.5/3.5] rounded-2xl overflow-hidden border border-[#2C2C32] shadow-xl"></div>
+
+          <div class="w-full rounded-xl bg-[#202024] border border-[#2C2C32] p-2.5 space-y-2">
+            <div class="flex items-center justify-between text-[11px] font-bold text-[#F5F5F7]">
+              <span>Card Scan (URL or File)</span>
+              <button onclick="clearCustomCardImage()" class="text-[10px] text-[#98989F] hover:text-rose-400">Reset</button>
+            </div>
+            <div class="flex gap-1.5">
+              <input type="text" id="customCardImgUrlInput" placeholder="Paste image URL (https://...)"
+                class="flex-1 min-w-0 bg-[#141416] border border-[#2C2C32] rounded-lg px-2.5 py-1.5 text-[11px] text-[#F5F5F7] placeholder-[#98989F] focus:border-[#F5A623] focus:outline-none" />
+              <button onclick="saveCustomCardImageUrl()" class="px-2.5 py-1.5 rounded-lg bg-[#F5A623] text-[#141416] text-[11px] font-extrabold shrink-0">
+                Save
+              </button>
+            </div>
+            <label class="block w-full text-center py-1.5 rounded-lg bg-[#28282D] hover:bg-[#323239] text-[11px] font-semibold text-[#F5F5F7] cursor-pointer transition">
+              Upload local scan
+              <input type="file" accept="image/*" onchange="handleCustomCardFileUpload(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Right Column: Status, Editable Prices & Direct Market Links -->
+        <div class="md:col-span-7 space-y-4">
+          <div>
+            <div id="modalJpName" class="font-jp text-xs text-[#F5A623] font-bold">メガルカリオZ ex</div>
+            <h3 id="modalEngName" class="text-xl font-extrabold text-[#F5F5F7] leading-tight">Mega Lucario Z ex</h3>
+            <p id="modalSubInfo" class="text-xs text-[#98989F] mt-0.5">Aura Seeker • Pokémon</p>
+          </div>
+
+          <!-- Collection Status Selector -->
+          <div class="rounded-2xl bg-[#202024] border border-[#2C2C32] p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-[#F5F5F7]">Collection Status</span>
+              <span id="modalStatusBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-zinc-800 text-[#98989F]">Missing</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <button id="statusBtnNone" onclick="setModalCardStatus('none')" class="py-2 px-2 rounded-xl text-xs font-bold border transition">Missing</button>
+              <button id="statusBtnRaw" onclick="setModalCardStatus('raw')" class="py-2 px-2 rounded-xl text-xs font-bold border transition">Owned • Raw</button>
+              <button id="statusBtnPsa9" onclick="setModalCardStatus('psa9')" class="py-2 px-2 rounded-xl text-xs font-bold border transition">Owned • PSA 9</button>
+              <button id="statusBtnPsa10" onclick="setModalCardStatus('psa10')" class="py-2 px-2 rounded-xl text-xs font-bold border transition">Owned • PSA 10</button>
+            </div>
+          </div>
+
+          <!-- Editable Live Raw & PSA Market Prices -->
+          <div class="rounded-2xl bg-[#202024] border border-[#2C2C32] p-3.5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#F5F5F7]">Raw &amp; PSA Prices (Editable)</span>
+              <button onclick="saveEditedCardPrices()" class="px-3 py-1 rounded-lg bg-[#F5A623] hover:bg-[#D98A0C] text-[#141416] text-xs font-extrabold transition">
+                Save Prices
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <!-- Cardmarket Raw (€) -->
+              <div class="rounded-xl bg-[#141416] p-2.5 border border-sky-500/30 space-y-1">
+                <label class="block text-[10px] font-extrabold text-sky-400">Cardmarket Raw (€)</label>
+                <div class="flex items-center gap-1">
+                  <span class="text-xs font-bold text-[#98989F]">€</span>
+                  <input type="number" step="0.01" min="0" id="editRawEurInput" oninput="previewModalDkk()"
+                    class="w-full bg-transparent text-sm font-extrabold text-[#F5F5F7] focus:outline-none" />
+                </div>
+                <div id="modalRawDkkPreview" class="text-[11px] font-semibold text-emerald-400">0 DKK</div>
+              </div>
+
+              <!-- PriceCharting PSA 9 ($) -->
+              <div class="rounded-xl bg-[#141416] p-2.5 border border-[#2C2C32] space-y-1">
+                <label class="block text-[10px] font-bold text-[#98989F]">PSA 9 Price ($)</label>
+                <div class="flex items-center gap-1">
+                  <span class="text-xs font-bold text-[#98989F]">$</span>
+                  <input type="number" step="1" min="0" id="editPsa9UsdInput" oninput="previewModalDkk()"
+                    class="w-full bg-transparent text-sm font-extrabold text-[#F5F5F7] focus:outline-none" />
+                </div>
+                <div id="modalPsa9DkkPreview" class="text-[11px] text-[#98989F]">0 DKK</div>
+              </div>
+
+              <!-- PriceCharting PSA 10 ($) -->
+              <div class="rounded-xl bg-[#262118] p-2.5 border border-[#F5A623]/40 space-y-1">
+                <label class="block text-[10px] font-extrabold text-[#F5A623]">PSA 10 Price ($)</label>
+                <div class="flex items-center gap-1">
+                  <span class="text-xs font-bold text-[#F5A623]">$</span>
+                  <input type="number" step="1" min="0" id="editPsa10UsdInput" oninput="previewModalDkk()"
+                    class="w-full bg-transparent text-sm font-extrabold text-[#F5F5F7] focus:outline-none" />
+                </div>
+                <div id="modalPsa10DkkPreview" class="text-[11px] font-bold text-[#F5A623]">0 DKK</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Direct External Lookup Buttons -->
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-bold text-[#98989F]">Direct Market &amp; PSA Lookups:</div>
+            <div class="grid grid-cols-2 gap-2">
+              <a id="modalCmDirectLink" href="#" target="_blank" rel="noopener noreferrer"
+                class="py-2.5 px-3 rounded-xl bg-[#202024] hover:bg-[#28282D] border border-sky-500/30 text-center text-xs font-bold text-sky-400 transition">
+                Cardmarket (Raw EUR) ↗
+              </a>
+              <a id="modalPcDirectLink" href="#" target="_blank" rel="noopener noreferrer"
+                class="py-2.5 px-3 rounded-xl bg-[#202024] hover:bg-[#28282D] border border-[#F5A623]/40 text-center text-xs font-bold text-[#F5A623] transition">
+                PriceCharting (PSA / eBay) ↗
+              </a>
+              <a id="modalEbaySoldLink" href="#" target="_blank" rel="noopener noreferrer"
+                class="py-2.5 px-3 rounded-xl bg-[#202024] hover:bg-[#28282D] border border-emerald-500/30 text-center text-xs font-bold text-emerald-400 transition">
+                eBay Sold Listings (PSA) ↗
+              </a>
+              <a id="modalGalleryDirectLink" href="#" target="_blank" rel="noopener noreferrer"
+                class="py-2.5 px-3 rounded-xl bg-[#202024] hover:bg-[#28282D] border border-[#2C2C32] text-center text-xs font-bold text-[#F5F5F7] transition">
+                Set Gallery Page ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: BULK IMPORT / EXPORT JSON BACKUP MODAL (HIDDEN BY DEFAULT)   -->
+  <!-- ===================================================================== -->
+  <div id="backupModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/80 backdrop-blur-xs p-4">
+    <div class="w-full max-w-lg bg-[#1A1A1E] border border-[#2C2C32] rounded-3xl shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-[#2C2C32] flex items-center justify-between bg-[#141416]">
+        <h3 class="text-base font-extrabold text-[#F5F5F7]">Bulk Import / Export JSON Backup</h3>
+        <button onclick="closeBackupModal()" class="w-8 h-8 rounded-full bg-[#28282D] text-[#98989F] hover:text-[#F5F5F7] flex items-center justify-center">✕</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <p class="text-xs text-[#98989F]">
+          Your collection (Raw, PSA 9, PSA 10), TCGdex cached scans/prices, and manual price edits are stored locally in your browser. Export JSON to sync between desktop and mobile:
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="downloadBackupFile()" class="px-4 py-2 rounded-xl bg-[#F5A623] text-[#141416] text-xs font-extrabold">Download JSON</button>
+          <button onclick="copyBackupToClipboard()" class="px-4 py-2 rounded-xl bg-[#28282D] text-[#F5F5F7] text-xs font-semibold">Copy JSON</button>
+          <button onclick="clearTcgdexCache()" class="px-3 py-2 rounded-xl bg-[#28282D] text-emerald-400 text-xs font-semibold">Clear API Cache</button>
+        </div>
+        <textarea id="backupJsonArea" rows="6" class="w-full bg-[#141416] border border-[#2C2C32] rounded-2xl p-3 font-mono text-xs text-amber-300 focus:outline-none"></textarea>
+        <div class="flex items-center justify-between">
+          <button onclick="resetAllData()" class="text-xs text-rose-400 hover:underline">Reset all data</button>
+          <button onclick="restoreBackupFromJson()" class="px-4 py-2 rounded-xl bg-emerald-500 text-[#141416] text-xs font-extrabold">Import JSON</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC + TCGDEX API v2 SYNC                     -->
+  <!-- ===================================================================== -->
+  <script>
+    const EUR_TO_DKK = 7.46;
+    const USD_TO_DKK = 6.95;
+    const USD_TO_EUR = 0.92;
+
+    const POKEDEX_IDS = {
+      bulbasaur: 1, ivysaur: 2, venusaur: 3, charmander: 4, charmeleon: 5, charizard: 6,
+      squirtle: 7, wartortle: 8, blastoise: 9, pikachu: 25, raichu: 26, clefairy: 35,
+      clefable: 36, jigglypuff: 39, meowth: 52, psyduck: 54, growlithe: 58, arcanine: 59,
+      alakazam: 65, machamp: 68, slowbro: 80, gengar: 94, kangaskhan: 115, starmie: 121,
+      scyther: 123, pinsir: 127, magikarp: 129, gyarados: 130, lapras: 131, eevee: 133,
+      vaporeon: 134, jolteon: 135, flareon: 136, aerodactyl: 142, snorlax: 143,
+      articuno: 144, zapdos: 145, moltres: 146, dratini: 147, dragonair: 148, dragonite: 149,
+      mewtwo: 150, mew: 151, chikorita: 152, meganium: 154, cyndaquil: 155, typhlosion: 157,
+      totodile: 158, feraligatr: 160, crobat: 169, pichu: 172, ampharos: 181, umbreon: 197,
+      espeon: 196, murkrow: 198, misdreavus: 200, steelix: 208, scizor: 212, heracross: 214,
+      houndoom: 229, tyranitar: 248, lugia: 249, 'ho-oh': 250, treecko: 252, sceptile: 254,
+      torchic: 255, blaziken: 257, mudkip: 258, swampert: 260, ralts: 280, kirlia: 281,
+      gardevoir: 282, sableye: 302, mawile: 303, aggron: 306, medicham: 308, manectric: 310,
+      sharpedo: 319, camerupt: 323, altaria: 334, banette: 354, absol: 359, glalie: 362,
+      salamence: 373, metagross: 376, latias: 380, latios: 381, kyogre: 382, groudon: 383,
+      rayquaza: 384, deoxys: 386, piplup: 393, prinplup: 394, empoleon: 395, staraptor: 398,
+      luxray: 405, roserade: 407, lopunny: 428, honchkrow: 430, garchomp: 445, riolu: 447,
+      lucario: 448, abomasnow: 460, weavile: 461, togekiss: 468, gallade: 475, froslass: 478,
+      rotom: 479, darkrai: 491, snivy: 495, serperior: 497, tepig: 498, emboar: 500,
+      oshawott: 501, samurott: 503, excadrill: 530, audino: 531, scolipede: 545, krookodile: 553,
+      scrafty: 560, zoroark: 571, chandelure: 609, haxorus: 612, hydreigon: 635, reshiram: 643,
+      zekrom: 644, kyurem: 646, keldeo: 647, meloetta: 648, genesect: 649, chespin: 650,
+      chesnaught: 652, fennekin: 653, delphox: 655, froakie: 656, greninja: 658, talonflame: 663,
+      pyroar: 668, floette: 670, malamar: 687, barbaracle: 689, dragalge: 691, hawlucha: 701,
+      dedenne: 702, goodra: 706, klefki: 707, noivern: 715, xerneas: 716, yveltal: 717,
+      zygarde: 718, diancie: 719, hoopa: 720, volcanion: 721, rowlet: 722, decidueye: 724,
+      litten: 725, incineroar: 727, popplio: 728, primarina: 730, mimikyu: 778, drampa: 780,
+      zeraora: 807, morpeko: 877, dragapult: 887, tatsugiri: 978, baxcalibur: 998,
+      'roaring moon': 1005, 'iron valiant': 1006, koraidon: 1007, miraidon: 1008,
+      ogerpon: 1017, terapagos: 1024
+    };
+
+    const CARD_THEMES = {
+      Darkness:  { grad: 'from-indigo-950 via-zinc-900 to-black', accent: '#A855F7', icon: '🌑' },
+      Psychic:   { grad: 'from-fuchsia-950 via-purple-950 to-zinc-950', accent: '#E879F9', icon: '🔮' },
+      Fighting:  { grad: 'from-orange-950 via-amber-950 to-stone-950', accent: '#FB923C', icon: '✊' },
+      Lightning: { grad: 'from-yellow-900 via-amber-950 to-neutral-950', accent: '#FACC15', icon: '⚡' },
+      Fire:      { grad: 'from-red-950 via-orange-950 to-zinc-950', accent: '#F87171', icon: '🔥' },
+      Water:     { grad: 'from-sky-950 via-blue-950 to-slate-950', accent: '#38BDF8', icon: '💧' },
+      Grass:     { grad: 'from-emerald-950 via-teal-950 to-zinc-950', accent: '#34D399', icon: '🌿' },
+      Dragon:    { grad: 'from-amber-900 via-emerald-950 to-zinc-950', accent: '#F5A623', icon: '🐉' },
+      Metal:     { grad: 'from-slate-800 via-zinc-900 to-black', accent: '#CBD5E1', icon: '⚙️' },
+      Colorless: { grad: 'from-zinc-800 via-stone-900 to-black', accent: '#E4E4E7', icon: '⭐' },
+      Trainer:   { grad: 'from-cyan-950 via-slate-900 to-zinc-950', accent: '#22D3EE', icon: '🎴' },
+      Energy:    { grad: 'from-amber-950 via-zinc-900 to-black', accent: '#FBBF24', icon: '✨' }
+    };
+
+    // Only the 10 Japanese Mega Sets requested by user
+    const RAW_SETS_CONFIG = [
+      {
+        id: 'M2',
+        code: 'M2',
+        name: 'Inferno X',
+        enAliases: ['inferno x', 'phantasmal flames', 'm2'],
+        jpLogo: 'インフェルノX',
+        logoStyle: 'from-orange-400 via-red-500 to-amber-300',
+        mainCount: 80,
+        totalCountOfficial: 116,
+        releaseDate: 'Released: Sep 26, 2025',
+        galleryLabel: 'Pokellector Gallery',
+        galleryUrl: 'https://jp.pokellector.com/Inferno-X-Expansion/',
+        keyCards: [
+          { numIdx: 13, name: 'Mega Charizard X ex', jpName: 'メガリザードンX ex', rarity: 'RR', type: 'Fire', rawEur: 9.50, psa10Usd: 55 },
+          { numIdx: 39, name: 'Mega Sharpedo ex', jpName: 'メガサメハダーex', rarity: 'RR', type: 'Darkness', rawEur: 4.80, psa10Usd: 38 },
+          { numIdx: 55, name: 'Mega Lopunny ex', jpName: 'メガミミロップex', rarity: 'RR', type: 'Colorless', rawEur: 4.50, psa10Usd: 36 },
+          { numIdx: 84, name: 'Piplup (AR)', jpName: 'ポッチャマ', rarity: 'AR', type: 'Water', rawEur: 14.00, psa10Usd: 68 },
+          { numIdx: 94, name: 'Mega Charizard X ex (SR)', jpName: 'メガリザードンX ex SR', rarity: 'SR', type: 'Fire', rawEur: 48.00, psa10Usd: 145 },
+          { numIdx: 106, name: 'Dawn (SR)', jpName: 'ヒカリ SR', rarity: 'SR', category: 'Trainer', type: 'Trainer', rawEur: 36.00, psa10Usd: 112 },
+          { numIdx: 110, name: 'Mega Charizard X ex (SAR)', jpName: 'メガリザードンX ex SAR', rarity: 'SAR', type: 'Fire', rawEur: 265.00, psa10Usd: 740 },
+          { numIdx: 111, name: 'Mega Sharpedo ex (SAR)', jpName: 'メガサメハダーex SAR', rarity: 'SAR', type: 'Darkness', rawEur: 52.00, psa10Usd: 155 },
+          { numIdx: 114, name: 'Dawn (SAR)', jpName: 'ヒカリ SAR', rarity: 'SAR', category: 'Trainer', type: 'Trainer', rawEur: 88.00, psa10Usd: 245 },
+          { numIdx: 116, name: 'Mega Charizard X ex (MUR)', jpName: 'メガリザードンX ex MUR', rarity: 'MUR', type: 'Fire', rawEur: 195.00, psa10Usd: 540 }
+        ],
+        fillerPool: [
+          { name: 'Charmander', jpName: 'ヒトカゲ', type: 'Fire' },
+          { name: 'Charmeleon', jpName: 'リザード', type: 'Fire' },
+          { name: 'Arcanine', jpName: 'ウインディ', type: 'Fire' },
+          { name: 'Moltres', jpName: 'ファイヤー', type: 'Fire' },
+          { name: 'Empoleon', jpName: 'エンペルト', type: 'Water' },
+          { name: 'Weavile', jpName: 'マニューラ', type: 'Darkness' },
+          { name: 'Houndoom', jpName: 'ヘルガー', type: 'Darkness' }
+        ]
+      },
+      {
+        id: 'M6',
+        code: 'M6',
+        name: 'Storm Emeralda',
+        enAliases: ['storm emeralda', 'm6'],
+        jpLogo: 'ストームエメラルダ',
+        logoStyle: 'from-emerald-300 via-teal-400 to-yellow-300',
+        mainCount: 76,
+        totalCountOfficial: 113,
+        releaseDate: 'Released: Jul 2026',
+        galleryLabel: 'Pokellector Gallery',
+        galleryUrl: 'https://jp.pokellector.com/Storm-Emeralda-Expansion/',
+        keyCards: [
+          { numIdx: 48, name: 'Mega Rayquaza ex', jpName: 'メガレックウザex', rarity: 'RR', type: 'Dragon', rawEur: 8.90, psa10Usd: 54 },
+          { numIdx: 52, name: 'Mega Altaria ex', jpName: 'メガチルタリスex', rarity: 'RR', type: 'Dragon', rawEur: 4.60, psa10Usd: 38 },
+          { numIdx: 80, name: 'Deoxys (AR)', jpName: 'デオキシス', rarity: 'AR', type: 'Psychic', rawEur: 14.00, psa10Usd: 68 },
+          { numIdx: 96, name: 'Mega Rayquaza ex (SR)', jpName: 'メガレックウザex SR', rarity: 'SR', type: 'Dragon', rawEur: 44.00, psa10Usd: 132 },
+          { numIdx: 108, name: 'Mega Rayquaza ex (SAR)', jpName: 'メガレックウザex SAR', rarity: 'SAR', type: 'Dragon', rawEur: 192.00, psa10Usd: 540 },
+          { numIdx: 110, name: 'Zinnia’s Resolve (SAR)', jpName: 'ヒガナの決意 SAR', rarity: 'SAR', category: 'Trainer', type: 'Trainer', rawEur: 52.00, psa10Usd: 148 },
+          { numIdx: 113, name: 'Mega Rayquaza ex (MUR)', jpName: 'メガレックウザex MUR', rarity: 'MUR', type: 'Dragon', rawEur: 148.00, psa10Usd: 410 }
+        ],
+        fillerPool: [
+          { name: 'Treecko', jpName: 'キモリ', type: 'Grass' },
+          { name: 'Sceptile', jpName: 'ジュカイン', type: 'Grass' },
+          { name: 'Salamence', jpName: 'ボーマンダ', type: 'Dragon' },
+          { name: 'Latias', jpName: 'ラティアス', type: 'Dragon' },
+          { name: 'Latios', jpName: 'ラティオス', type: 'Dragon' },
+          { name: 'Metagross', jpName: 'メタグロス', type: 'Metal' }
+        ]
+      },
+      {
+        id: 'M5',
+        code: 'M5',
+        name: 'Abyss Eye',
+        enAliases: ['abyss eye', 'm5'],
+        jpLogo: 'アビスアイ',
+        logoStyle: 'from-purple-400 via-fuchsia-400 to-emerald-300',
+        mainCount: 81,
+        totalCountOfficial: 118,
+        releaseDate: 'Released: May 22, 2026',
+        galleryLabel: 'Pokellector Gallery',
+        galleryUrl: 'https://jp.pokellector.com/Abyss-Eye-Expansion/',
+        keyCards: [
+          { numIdx: 14, name: 'Mega Chandelure ex', jpName: 'メガシャンデラex', rarity: 'RR', type: 'Fire', rawEur: 4.50, psa10Usd: 38 },
+          { numIdx: 29, name: 'Mega Zeraora ex', jpName: 'メガゼラオラex', rarity: 'RR', type: 'Lightning', rawEur: 5.80, psa10Usd: 42 },
+          { numIdx: 44, name: 'Mega Darkrai ex', jpName: 'メガダークライex', rarity: 'RR', type: 'Darkness', rawEur: 7.40, psa10Usd: 49 },
+          { numIdx: 86, name: 'Morpeko ex (AR)', jpName: 'モルペコex', rarity: 'AR', type: 'Darkness', rawEur: 16.50, psa10Usd: 74 },
+          { numIdx: 99, name: 'Misty’s Determination (SR)', jpName: 'カスミのやる気 SR', rarity: 'SR', category: 'Trainer', type: 'Trainer', rawEur: 46.00, psa10Usd: 135 },
+          { numIdx: 101, name: 'Gladion’s Resolve (SR)', jpName: 'グラジオの決戦 SR', rarity: 'SR', category: 'Trainer', type: 'Trainer', rawEur: 21.00, psa10Usd: 78 },
+          { numIdx: 103, name: 'Muku (SR)', jpName: 'ムク SR', rarity: 'SR', category: 'Trainer', type: 'Trainer', rawEur: 24.00, psa10Usd: 88 },
+          { numIdx: 111, name: 'Mega Chandelure ex (SAR)', jpName: 'メガシャンデラex SAR', rarity: 'SAR', type: 'Fire', rawEur: 62.00, psa10Usd: 175 },
+          { numIdx: 112, name: 'Mega Zeraora ex (SAR)', jpName: 'メガゼラオラex SAR', rarity: 'SAR', type: 'Lightning', rawEur: 84.00, psa10Usd: 240 },
+          { numIdx: 114, name: 'Mega Darkrai ex (SAR)', jpName: 'メガダークライex SAR', rarity: 'SAR', type: 'Darkness', rawEur: 138.00, psa10Usd: 395 },
+          { numIdx: 116, name: 'Muku (SAR)', jpName: 'ムク SAR', rarity: 'SAR', category: 'Trainer', type: 'Trainer', rawEur: 58.00, psa10Usd: 165 },
+          { numIdx: 118, name: 'Mega Darkrai ex (MUR)', jpName: 'メガダークライex MUR', rarity: 'MUR', type: 'Darkness', rawEur: 132.00, psa10Usd: 375 }
+        ],
+        fillerPool: [
+          { name: 'Darkrai', jpName: 'ダークライ', type: 'Darkness' },
+          { name: 'Zeraora', jpName: 'ゼラオラ', type: 'Lightning' },
+          { name: 'Chandelure', jpName: 'シャンデラ', type: 'Fire' },
+          { name: 'Umbreon', jpName: 'ブラッキー', type: 'Darkness' },
+          { name: 'Sableye', jpName: 'ヤミラミ', type: 'Darkness' },
+          { name: 'Banette', jpName: 'ジュペッタ', type: 'Psychic' }
+        ]
+      },
+      {
+        id: 'M4',
+        code: 'M4',
+        name: 'Ninja Spinner',
+        enAliases: ['ninja spinner', 'm4'],
+        jpLogo: 'ニンジャスピナー',
+        logoStyle: 'from-sky-400 via-blue-500 to-rose-400',
+        mainCount: 83,
+        totalCountOfficial: 120,
+        releaseDate: 'Released: Mar 2026',
+        galleryLabel: 'Pokellector Gallery',
+        galleryUrl: 'https://jp.pokellector.com/Ninja-Spinner-Expansion/',
+        keyCards: [
+          { numIdx: 25, name: 'Mega Greninja ex', jpName: 'メガゲッコウガex', rarity: 'RR', type: 'Water', rawEur: 8.20, psa10Usd: 52 },
+          { numIdx: 42, name: 'Mega Floette ex', jpName: 'メガフラエッテex', rarity: 'RR', type: 'Psychic', rawEur: 4.90, psa10Usd: 39 },
+          { numIdx: 58, name: 'Mega Dragalge ex', jpName: 'メガドラミドロex', rarity: 'RR', type: 'Dragon', rawEur: 4.50, psa10Usd: 36 },
+          { numIdx: 86, name: 'Froakie (AR)', jpName: 'ケロマツ', rarity: 'AR', type: 'Water', rawEur: 15.00, psa10Usd: 70 },
+          { numIdx: 100, name: 'Mega Greninja ex (SR)', jpName: 'メガゲッコウガex SR', rarity: 'SR', type: 'Water', rawEur: 38.00, psa10Usd: 118 },
+          { numIdx: 114, name: 'Mega Greninja ex (SAR)', jpName: 'メガゲッコウガex SAR', rarity: 'SAR', type: 'Water', rawEur: 175.00, psa10Usd: 495 },
+          { numIdx: 115, name: 'Mega Floette ex (SAR)', jpName: 'メガフラエッテex SAR', rarity: 'SAR', type: 'Psychic', rawEur: 68.00, psa10Usd: 195 },
+          { numIdx: 116, name: 'Mega Dragalge ex (SAR)', jpName: 'メガドラミドロex SAR', rarity: 'SAR', type: 'Dragon', rawEur: 48.00, psa10Usd: 142 },
+          { numIdx: 120, name: 'Mega Greninja ex (MUR)', jpName: 'メガゲッコウガex MUR', rarity: 'MUR', type: 'Water', rawEur: 140.00, psa10Usd: 390 }
+        ],
+        fillerPool: [
+          { name: 'Froakie', jpName: 'ケロマツ', type: 'Water' },
+          { name: 'Greninja', jpName: 'ゲッコウガ', type: 'Water' },
+          { name: 'Floette', jpName: 'フラエッテ', type: 'Psychic' },
+          { name: 'Dragalge', jpName: 'ドラミドロ', type: 'Dragon' },
+          { name: 'Talonflame', jpName: 'ファイアロー', type: 'Fire' },
+          { name: 'Hawlucha', jpName: 'ルチャブル', type: 'Fighting' }
+        ]
+      },
+      {
+        id: 'M3',
+        code: 'M3',
+        name: 'Nihil Zero',
+        enAliases: ['nihil zero', 'munikis zero', 'm3'],
+        jpLogo: 'ムニキスゼロ',
+        logoStyle: 'from-emerald-400 via-lime-300 to-zinc-300',
+        mainCount: 80,
+        totalCountOfficial: 117,
+        releaseDate: 'Released: Jan 2026',
+        galleryLabel: 'Pokellector Gallery',
+        galleryUrl: 'https://jp.pokellector.com/Munikis-Zero-Expansion/',
+        keyCards: [
+          { numIdx: 34, name: 'Mega Clefable ex', jpName: 'メガピクシーex', rarity: 'RR', type: 'Psychic', rawEur: 4.60, psa10Usd: 36 },
+          { numIdx: 44, name: 'Mega Starmie ex', jpName: 'メガスターミーex', rarity: 'RR', type: 'Water', rawEur: 5.10, psa10Usd: 40 },
+          { numIdx: 52, name: 'Mega Zygarde ex', jpName: 'メガジガルデex', rarity: 'RR', type: 'Fighting', rawEur: 7.80, psa10Usd: 48 },
+          { numIdx: 85, name: 'Zygarde (AR)', jpName: 'ジガルデ', rarity: 'AR', type: 'Fighting', rawEur: 12.50, psa10Usd: 62 },
+          { numIdx: 98, name: 'Mega Zygarde ex (SR)', jpName: 'メガジガルデex SR', rarity: 'SR', type: 'Fighting', rawEur: 32.00, psa10Usd: 105 },
+          { numIdx: 111, name: 'Mega Zygarde ex (SAR)', jpName: 'メガジガルデex SAR', rarity: 'SAR', type: 'Fighting', rawEur: 145.00, psa10Usd: 415 },
+          { numIdx: 112, name: 'Mega Clefable ex (SAR)', jpName: 'メガピクシーex SAR', rarity: 'SAR', type: 'Psychic', rawEur: 58.00, psa10Usd: 165 },
+          { numIdx: 117, name: 'Mega Zygarde ex (MUR)', jpName: 'メガジガルデex MUR', rarity: 'MUR', type: 'Fighting', rawEur: 135.00, psa10Usd: 380 }
+        ],
+        fillerPool: [
+          { name: 'Zygarde', jpName: 'ジガルデ', type: 'Fighting' },
+          { name: 'Clefairy', jpName: 'ピッピ', type: 'Psychic' },
+          { name: 'Clefable', jpName: 'ピクシー', type: 'Psychic' },
+          { name: 'Starmie', jpName: 'スターミー', type: 'Water' },
+          { name: 'Noivern', jpName: 'オンバーン', type: 'Dragon' },
+          { name: 'Xerneas', jpName: 'ゼルネアス', type: 'Psychic' }
+        ]
+      },
+      {
+        id: 'M2a',
+        code: 'M2a',
+        name: 'M2a MEGA Dream ex',
+        enAliases: ['mega dream ex', 'm2a'],
+        jpLogo: 'MEGAドリームex',
+        logoStyle: 'from-amber-300 via-fuchsia-400 to-cyan-300',
+        mainCount: 193,
+        totalCountOfficial: 250,
+        releaseDate: 'Released: Nov 28, 2025',
+        galleryLabel: 'Pokellector Gallery',
+        galleryUrl: 'https://jp.pokellector.com/MEGA-Dream-ex-Expansion/',
+        keyCards: [
+          { numIdx: 48, name: 'Mega Gengar ex', jpName: 'メガゲンガーex', rarity: 'RR', type: 'Darkness', rawEur: 8.50, psa10Usd: 54 },
+          { numIdx: 126, name: 'Mega Dragonite ex', jpName: 'メガカイリューex', rarity: 'RR', type: 'Dragon', rawEur: 9.20, psa10Usd: 58 },
+          { numIdx: 223, name: 'Mega Charizard X ex (MA)', jpName: 'メガリザードンX ex MA', rarity: 'MA', type: 'Fire', rawEur: 64.00, psa10Usd: 185 },
+          { numIdx: 226, name: 'Mega Lucario ex (MA)', jpName: 'メガルカリオex MA', rarity: 'MA', type: 'Fighting', rawEur: 48.00, psa10Usd: 145 },
+          { numIdx: 230, name: 'Mega Gengar ex (MA)', jpName: 'メガゲンガーex MA', rarity: 'MA', type: 'Darkness', rawEur: 55.00, psa10Usd: 162 },
+          { numIdx: 234, name: 'Pikachu ex (SAR)', jpName: 'ピカチュウex SAR', rarity: 'SAR', type: 'Lightning', rawEur: 142.00, psa10Usd: 395 },
+          { numIdx: 240, name: 'Mega Gengar ex (SAR)', jpName: 'メガゲンガーex SAR', rarity: 'SAR', type: 'Darkness', rawEur: 188.00, psa10Usd: 520 },
+          { numIdx: 246, name: 'Mega Dragonite ex (MUR)', jpName: 'メガカイリューex MUR', rarity: 'MUR', type: 'Dragon', rawEur: 175.00, psa10Usd: 485 },
+          { numIdx: 250, name: 'Mega Dragonite ex (SAR)', jpName: 'メガカイリューex SAR', rarity: 'SAR', type: 'Dragon', rawEur: 165.00, psa10Usd: 460 }
+        ],
+        fillerPool: [
+          { name: 'Pikachu', jpName: 'ピカチュウ', type: 'Lightning' },
+          { name: 'Gengar', jpName: 'ゲンガー', type: 'Darkness' },
+          { name: 'Dragonite', jpName: 'カイリュー', type: 'Dragon' },
+          { name: 'Mimikyu', jpName: 'ミミッキュ', type: 'Psychic' },
+          { name: 'Eevee', jpName: 'イーブイ', type: 'Colorless' },
+          { name: 'Umbreon', jpName: 'ブラッキー', type: 'Darkness' }
+        ]
+      },
+      {
+        id: 'M1L',
+        code: 'M1L',
+        name: 'Mega Brave',
+        enAliases: ['mega brave', 'mega evolution', 'm1l'],
+        jpLogo: 'メガブレイブ',
+        logoStyle: 'from-amber-400 via-orange-400 to-sky-400',
+        mainCount: 63,
+        totalCountOfficial: 92,
+        releaseDate: 'Released: Aug 1, 2025',
+        galleryLabel: 'Pokellector Gallery',
+        galleryUrl: 'https://jp.pokellector.com/Mega-Brave-Expansion/',
+        keyCards: [
+          { numIdx: 1, name: 'Mega Venusaur ex', jpName: 'メガフシギバナex', rarity: 'RR', type: 'Grass', rawEur: 5.50, psa10Usd: 42 },
+          { numIdx: 29, name: 'Mega Lucario ex', jpName: 'メガルカリオex', rarity: 'RR', type: 'Fighting', rawEur: 7.90, psa10Usd: 49 },
+          { numIdx: 42, name: 'Mega Absol ex', jpName: 'メガアブソルex', rarity: 'RR', type: 'Darkness', rawEur: 4.80, psa10Usd: 38 },
+          { numIdx: 64, name: 'Bulbasaur (AR)', jpName: 'フシギダネ', rarity: 'AR', type: 'Grass', rawEur: 13.50, psa10Usd: 64 },
+          { numIdx: 71, name: 'Riolu (AR)', jpName: 'リオル', rarity: 'AR', type: 'Fighting', rawEur: 12.00, psa10Usd: 60 },
+          { numIdx: 78, name: 'Mega Lucario ex (SR)', jpName: 'メガルカリオex SR', rarity: 'SR', type: 'Fighting', rawEur: 34.00, psa10Usd: 108 },
+          { numIdx: 87, name: 'Mega Venusaur ex (SAR)', jpName: 'メガフシギバナex SAR', rarity: 'SAR', type: 'Grass', rawEur: 78.00, psa10Usd: 220 },
+          { numIdx: 88, name: 'Mega Lucario ex (SAR)', jpName: 'メガルカリオex SAR', rarity: 'SAR', type: 'Fighting', rawEur: 148.00, psa10Usd: 410 },
+          { numIdx: 91, name: 'Lillie’s Determination (SAR)', jpName: 'リーリエの決心 SAR', rarity: 'SAR', category: 'Trainer', type: 'Trainer', rawEur: 165.00, psa10Usd: 460 },
+          { numIdx: 92, name: 'Mega Lucario ex (MUR)', jpName: 'メガルカリオex MUR', rarity: 'MUR', type: 'Fighting', rawEur: 155.00, psa10Usd: 435 }
+        ],
+        fillerPool: [
+          { name: 'Bulbasaur', jpName: 'フシギダネ', type: 'Grass' },
+          { name: 'Ivysaur', jpName: 'フシギソウ', type: 'Grass' },
+          { name: 'Riolu', jpName: 'リオル', type: 'Fighting' },
+          { name: 'Lucario', jpName: 'ルカリオ', type: 'Fighting' },
+          { name: 'Absol', jpName: 'アブソル', type: 'Darkness' },
+          { name: 'Steelix', jpName: 'ハガネール', type: 'Metal' }
+        ]
+      },
+      {
+        id: 'M1S',
+        code: 'M1S',
+        name: 'Mega Symphonia',
+        enAliases: ['mega symphonia', 'm1s'],
+        jpLogo: 'メガシンフォニア',
+        logoStyle: 'from-pink-300 via-fuchsia-400 to-indigo-300',
+        mainCount: 63,
+        totalCountOfficial: 92,
+        releaseDate: 'Released: Aug 1, 2025',
+        galleryLabel: 'Pokellector Gallery',
+        galleryUrl: 'https://jp.pokellector.com/Mega-Symphonia-Expansion/',
+        keyCards: [
+          { numIdx: 12, name: 'Mega Blastoise ex', jpName: 'メガカメックスex', rarity: 'RR', type: 'Water', rawEur: 5.80, psa10Usd: 44 },
+          { numIdx: 27, name: 'Mega Gardevoir ex', jpName: 'メガサーナイトex', rarity: 'RR', type: 'Psychic', rawEur: 7.50, psa10Usd: 48 },
+          { numIdx: 38, name: 'Mega Latias ex', jpName: 'メガラティアスex', rarity: 'RR', type: 'Dragon', rawEur: 5.20, psa10Usd: 40 },
+          { numIdx: 65, name: 'Squirtle (AR)', jpName: 'ゼニガメ', rarity: 'AR', type: 'Water', rawEur: 14.00, psa10Usd: 66 },
+          { numIdx: 70, name: 'Ralts (AR)', jpName: 'ラルトス', rarity: 'AR', type: 'Psychic', rawEur: 11.50, psa10Usd: 58 },
+          { numIdx: 78, name: 'Mega Gardevoir ex (SR)', jpName: 'メガサーナイトex SR', rarity: 'SR', type: 'Psychic', rawEur: 32.00, psa10Usd: 102 },
+          { numIdx: 87, name: 'Mega Gardevoir ex (SAR)', jpName: 'メガサーナイトex SAR', rarity: 'SAR', type: 'Psychic', rawEur: 138.00, psa10Usd: 385 },
+          { numIdx: 88, name: 'Mega Latias ex (SAR)', jpName: 'メガラティアスex SAR', rarity: 'SAR', type: 'Dragon', rawEur: 74.00, psa10Usd: 210 },
+          { numIdx: 91, name: 'Acerola’s Mischief (SAR)', jpName: 'アセロラのいたずら SAR', rarity: 'SAR', category: 'Trainer', type: 'Trainer', rawEur: 92.00, psa10Usd: 260 },
+          { numIdx: 92, name: 'Mega Gardevoir ex (MUR)', jpName: 'メガサーナイトex MUR', rarity: 'MUR', type: 'Psychic', rawEur: 145.00, psa10Usd: 405 }
+        ],
+        fillerPool: [
+          { name: 'Squirtle', jpName: 'ゼニガメ', type: 'Water' },
+          { name: 'Wartortle', jpName: 'カメール', type: 'Water' },
+          { name: 'Ralts', jpName: 'ラルトス', type: 'Psychic' },
+          { name: 'Gardevoir', jpName: 'サーナイト', type: 'Psychic' },
+          { name: 'Latias', jpName: 'ラティアス', type: 'Dragon' },
+          { name: 'Manectric', jpName: 'ライボルト', type: 'Lightning' }
+        ]
+      },
+      {
+        id: 'M6A',
+        code: 'M6A',
+        name: 'Pokémon 30th Celebration',
+        enAliases: ['30th celebration', 'm6a'],
+        jpLogo: '30th セレブレーション',
+        logoStyle: 'from-yellow-200 via-amber-400 to-orange-500',
+        mainCount: 103,
+        totalCountOfficial: 176,
+        releaseDate: 'Released: Oct 2026',
+        galleryLabel: 'Pokellector Gallery',
+        galleryUrl: 'https://jp.pokellector.com/30th-Celebration-Japanese-Expansion/',
+        keyCards: [
+          { numIdx: 25, name: 'Pikachu (30th Stamp)', jpName: 'ピカチュウ 30th', rarity: 'R', type: 'Lightning', rawEur: 11.00, psa10Usd: 62 },
+          { numIdx: 50, name: 'Mewtwo ex', jpName: 'ミュウツーex', rarity: 'RR', type: 'Psychic', rawEur: 7.50, psa10Usd: 48 },
+          { numIdx: 51, name: 'Mew ex', jpName: 'ミュウex', rarity: 'RR', type: 'Psychic', rawEur: 8.20, psa10Usd: 52 },
+          { numIdx: 115, name: 'Pikachu 30th (AR)', jpName: 'ピカチュウ AR', rarity: 'AR', type: 'Lightning', rawEur: 34.00, psa10Usd: 115 },
+          { numIdx: 134, name: 'Mewtwo ex (FUR)', jpName: 'ミュウツーex FUR', rarity: 'MUR', type: 'Psychic', rawEur: 165.00, psa10Usd: 465 },
+          { numIdx: 135, name: 'Mew ex (FUR)', jpName: 'ミュウex FUR', rarity: 'MUR', type: 'Psychic', rawEur: 185.00, psa10Usd: 510 },
+          { numIdx: 165, name: 'Mega Charizard X ex (30th SAR)', jpName: 'メガリザードンX ex SAR', rarity: 'SAR', type: 'Fire', rawEur: 225.00, psa10Usd: 620 },
+          { numIdx: 176, name: 'Pikachu 30th Gold (MUR)', jpName: 'ピカチュウ 30th MUR', rarity: 'MUR', type: 'Lightning', rawEur: 195.00, psa10Usd: 540 }
+        ],
+        fillerPool: [
+          { name: 'Pikachu', jpName: 'ピカチュウ', type: 'Lightning' },
+          { name: 'Charizard', jpName: 'リザードン', type: 'Fire' },
+          { name: 'Blastoise', jpName: 'カメックス', type: 'Water' },
+          { name: 'Venusaur', jpName: 'フシギバナ', type: 'Grass' },
+          { name: 'Mewtwo', jpName: 'ミュウツー', type: 'Psychic' },
+          { name: 'Mew', jpName: 'ミュウ', type: 'Psychic' }
+        ]
+      },
+      {
+        id: 'M7',
+        code: 'M7',
+        name: 'Aura Seeker',
+        enAliases: ['aura seeker', 'm7'],
+        jpLogo: 'ハドウシーカー',
+        logoStyle: 'from-cyan-300 via-pink-400 to-amber-300',
+        mainCount: 78,
+        totalCountOfficial: 114,
+        releaseDate: 'Released: Nov 2026',
+        galleryLabel: 'Pokecardex Gallery',
+        galleryUrl: 'https://www.pokecardex.com/en/series/jp/M7',
+        keyCards: [
+          { numIdx: 28, name: 'Mega Garchomp Z ex', jpName: 'メガガブリアスZ ex', rarity: 'RR', type: 'Dragon', rawEur: 7.20, psa10Usd: 48 },
+          { numIdx: 42, name: 'Mega Lucario Z ex', jpName: 'メガルカリオZ ex', rarity: 'RR', type: 'Fighting', rawEur: 8.90, psa10Usd: 56 },
+          { numIdx: 54, name: 'Mega Absol Z ex', jpName: 'メガアブソルZ ex', rarity: 'RR', type: 'Darkness', rawEur: 6.40, psa10Usd: 44 },
+          { numIdx: 83, name: 'Riolu (AR)', jpName: 'リオル', rarity: 'AR', type: 'Fighting', rawEur: 13.50, psa10Usd: 65 },
+          { numIdx: 96, name: 'Mega Lucario Z ex (SR)', jpName: 'メガルカリオZ ex SR', rarity: 'SR', type: 'Fighting', rawEur: 38.00, psa10Usd: 118 },
+          { numIdx: 108, name: 'Mega Absol Z ex (SAR)', jpName: 'メガアブソルZ ex SAR', rarity: 'SAR', type: 'Darkness', rawEur: 82.00, psa10Usd: 235 },
+          { numIdx: 110, name: 'Mega Lucario Z ex (SAR)', jpName: 'メガルカリオZ ex SAR', rarity: 'SAR', type: 'Fighting', rawEur: 168.00, psa10Usd: 470 },
+          { numIdx: 111, name: 'Mega Garchomp Z ex (SAR)', jpName: 'メガガブリアスZ ex SAR', rarity: 'SAR', type: 'Dragon', rawEur: 124.00, psa10Usd: 345 },
+          { numIdx: 114, name: 'Mega Lucario Z ex (MUR)', jpName: 'メガルカリオZ ex MUR', rarity: 'MUR', type: 'Fighting', rawEur: 175.00, psa10Usd: 490 }
+        ],
+        fillerPool: [
+          { name: 'Riolu', jpName: 'リオル', type: 'Fighting' },
+          { name: 'Lucario', jpName: 'ルカリオ', type: 'Fighting' },
+          { name: 'Garchomp', jpName: 'ガブリアス', type: 'Dragon' },
+          { name: 'Absol', jpName: 'アブソル', type: 'Darkness' },
+          { name: 'Gallade', jpName: 'エルレイド', type: 'Psychic' },
+          { name: 'Togekiss', jpName: 'トゲキッス', type: 'Psychic' }
+        ]
+      }
+    ];
+
+    function buildFullSetCards(setId, mainCount, totalCount, keyCards, fillerPool) {
+      const keyMap = {};
+      keyCards.forEach(k => { keyMap[k.numIdx] = k; });
+
+      const result = [];
+      for (let i = 1; i <= totalCount; i++) {
+        const numStr = `${String(i).padStart(3, '0')}/${String(mainCount).padStart(3, '0')}`;
+        if (keyMap[i]) {
+          const k = keyMap[i];
+          result.push({
+            id: `${setId}-${String(i).padStart(3, '0')}`,
+            num: numStr,
+            name: k.name,
+            jpName: k.jpName || k.name,
+            rarity: k.rarity,
+            category: k.category || 'Pokemon',
+            type: k.type || 'Colorless',
+            rawEur: k.rawEur,
+            psa10Usd: k.psa10Usd,
+            psa9Usd: k.psa9Usd || Math.round(k.psa10Usd * 0.45),
+            liveSynced: false,
+            manualOverride: false
+          });
+        } else {
+          const isSecret = i > mainCount;
+          const template = fillerPool[(i - 1) % fillerPool.length];
+          let rarity = template.rarity || (i % 7 === 0 ? 'R' : i % 3 === 0 ? 'U' : 'C');
+          let rawEur = rarity === 'R' ? 1.40 : rarity === 'U' ? 0.60 : 0.40;
+          let psa10Usd = rarity === 'R' ? 28 : 20;
+
+          if (isSecret) {
+            const secretIdx = i - mainCount;
+            if (secretIdx <= 12) {
+              rarity = 'AR';
+              rawEur = 9.50;
+              psa10Usd = 54;
+            } else {
+              rarity = 'SR';
+              rawEur = 18.00;
+              psa10Usd = 75;
+            }
+          }
+
+          result.push({
+            id: `${setId}-${String(i).padStart(3, '0')}`,
+            num: numStr,
+            name: isSecret ? `${template.name} (${rarity})` : template.name,
+            jpName: template.jpName || template.name,
+            rarity,
+            category: template.category || 'Pokemon',
+            type: template.type || 'Colorless',
+            rawEur,
+            psa10Usd,
+            psa9Usd: Math.round(psa10Usd * 0.45),
+            liveSynced: false,
+            manualOverride: false
+          });
+        }
+      }
+      return result;
+    }
+
+    const DEFAULT_MEGA_SETS = {};
+    RAW_SETS_CONFIG.forEach(cfg => {
+      DEFAULT_MEGA_SETS[cfg.id] = {
+        ...cfg,
+        cards: buildFullSetCards(cfg.id, cfg.mainCount, cfg.totalCountOfficial, cfg.keyCards, cfg.fillerPool)
+      };
+    });
+
+    const INITIAL_COLLECTION = {
+      'M7-114': 'psa10',
+      'M7-110': 'raw',
+      'M7-083': 'raw',
+      'M5-118': 'psa10',
+      'M5-114': 'raw',
+      'M6-113': 'psa10',
+      'M2-110': 'psa10',
+      'M2a-246': 'psa10',
+      'M1L-092': 'raw',
+      'M1S-092': 'raw',
+      'M4-114': 'raw',
+      'M3-117': 'raw',
+      'M6A-176': 'psa10'
+    };
+
+    const STORAGE_OWNED_KEY = 'monprice_en_mega_owned_v3';
+    const STORAGE_CARDS_KEY = 'monprice_en_mega_cards_v3';
+    const STORAGE_IMAGES_KEY = 'monprice_en_mega_images_v3';
+    const STORAGE_SYNC_META_KEY = 'monprice_en_mega_sync_meta_v3';
+
+    let appState = {
+      currentView: 'home',
+      activeSetId: 'M7',
+      globalSearch: '',
+      detailSearch: '',
+      collectionFilter: 'all',
+      priceDisplayMode: 'raw', // 'raw' (€ default) | 'psa10' ($)
+      rarityFilter: 'ALL',
+      gridColumns: 3,
+      sortBy: 'number',
+      ownedMap: {},
+      customCardsMap: {},
+      customImagesMap: {},
+      syncedSetsMeta: {}, // { [setId]: { syncedAt, sourceLang, matchedCardsCount } }
+      modalCardId: null
+    };
+
+    function initMonprice() {
+      try {
+        const savedOwned = localStorage.getItem(STORAGE_OWNED_KEY);
+        appState.ownedMap = savedOwned ? JSON.parse(savedOwned) : { ...INITIAL_COLLECTION };
+
+        const savedCards = localStorage.getItem(STORAGE_CARDS_KEY);
+        if (savedCards) appState.customCardsMap = JSON.parse(savedCards);
+
+        const savedImages = localStorage.getItem(STORAGE_IMAGES_KEY);
+        if (savedImages) appState.customImagesMap = JSON.parse(savedImages);
+
+        const savedSyncMeta = localStorage.getItem(STORAGE_SYNC_META_KEY);
+        if (savedSyncMeta) appState.syncedSetsMeta = JSON.parse(savedSyncMeta);
+
+        if (!savedOwned) persistState();
+      } catch (err) {
+        console.error('Storage initialization failed:', err);
+        appState.ownedMap = { ...INITIAL_COLLECTION };
+      }
+      renderHomeSetsGrid();
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_OWNED_KEY, JSON.stringify(appState.ownedMap));
+        localStorage.setItem(STORAGE_CARDS_KEY, JSON.stringify(appState.customCardsMap));
+        localStorage.setItem(STORAGE_IMAGES_KEY, JSON.stringify(appState.customImagesMap));
+        localStorage.setItem(STORAGE_SYNC_META_KEY, JSON.stringify(appState.syncedSetsMeta));
+      } catch (err) {
+        console.error('Persist failed:', err);
+      }
+    }
+
+    function getSetWithCards(setId) {
+      const base = DEFAULT_MEGA_SETS[setId];
+      const overrides = appState.customCardsMap[setId] || {};
+      const cards = base.cards.map(c => overrides[c.id] ? { ...c, ...overrides[c.id] } : c);
+
+      Object.values(overrides).forEach(ov => {
+        if (!cards.some(c => c.id === ov.id)) cards.push(ov);
+      });
+
+      const totalCountOfficial = Math.max(base.totalCountOfficial, cards.length);
+      return { ...base, cards, totalCountOfficial };
+    }
+
+    function findCardAnywhere(cardId) {
+      for (const sId of Object.keys(DEFAULT_MEGA_SETS)) {
+        const setObj = getSetWithCards(sId);
+        const card = setObj.cards.find(c => c.id === cardId);
+        if (card) return { card, set: setObj };
+      }
+      return null;
+    }
+
+    function getFallbackArtworkUrl(card) {
+      const lower = card.name.toLowerCase();
+      for (const [monName, dexId] of Object.entries(POKEDEX_IDS)) {
+        const regex = new RegExp(`\\b${monName}\\b`, 'i');
+        if (regex.test(lower)) {
+          return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${dexId}.png`;
+        }
+      }
+      return null;
+    }
+
+    function getInlinePriceLabel(card) {
+      if (appState.priceDisplayMode === 'psa10') {
+        return `$${Math.round(card.psa10Usd)}`;
+      }
+      return `€${card.rawEur < 10 ? card.rawEur.toFixed(2) : Math.round(card.rawEur)}`;
+    }
+
+    function buildCardVisualHtml(card, compact = false) {
+      const theme = CARD_THEMES[card.type] || CARD_THEMES.Colorless;
+      const isGoldMur = card.rarity === 'MUR' || card.rarity === 'UR';
+      const isFullArt = ['MUR', 'UR', 'SAR', 'MA', 'SR', 'AR'].includes(card.rarity);
+      const customOrTcgdexImg = appState.customImagesMap[card.id] || card.tcgdexImage;
+      const fallbackArt = getFallbackArtworkUrl(card);
+      const priceLabel = getInlinePriceLabel(card);
+      const isPsaMode = appState.priceDisplayMode === 'psa10';
+
+      if (customOrTcgdexImg) {
+        return `
+          <div class="w-full h-full relative bg-[#141416] select-none overflow-hidden">
+            <img src="${customOrTcgdexImg}" alt="${card.name}" loading="lazy"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              class="w-full h-full object-cover" />
+            <!-- Fallback container if TCGdex scan fails to load -->
+            <div style="display:none" class="w-full h-full bg-gradient-to-br ${theme.grad} flex-col items-center justify-center p-2 text-center">
+              ${fallbackArt ? `<img src="${fallbackArt}" alt="${card.name}" class="w-16 h-16 object-contain mb-1" />` : `<span class="text-2xl mb-1">${theme.icon}</span>`}
+              <span class="text-[10px] font-bold text-[#F5F5F7] line-clamp-2">${card.name}</span>
+            </div>
+
+            <!-- Subtle bottom price & number pill over official scan -->
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/70 to-transparent p-1.5 pt-6 pointer-events-none">
+              <div class="flex items-center gap-1">
+                ${card.liveSynced ? `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" title="Live TCGdex Price"></span>` : ''}
+                <span class="text-[9px] font-mono font-bold text-zinc-300 truncate">${card.num.split('/')[0]}</span>
+              </div>
+              <div class="mt-0.5 inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-black/80 border border-white/10">
+                <span class="text-[10px] font-extrabold ${isPsaMode ? 'text-emerald-400' : 'text-[#F5A623]'}">${priceLabel}</span>
+                ${card.liveSynced && !isPsaMode ? `<span class="text-[7px] font-black uppercase tracking-wider text-emerald-400">LIVE</span>` : ''}
+              </div>
+            </div>
+            <div class="absolute inset-0 card-holo pointer-events-none"></div>
+          </div>
+        `;
+      }
+
+      const bgGradient = isGoldMur
+        ? 'from-yellow-500 via-amber-400 to-yellow-700'
+        : theme.grad;
+
+      const textColor = isGoldMur ? 'text-stone-950' : 'text-[#F5F5F7]';
+      const subTextColor = isGoldMur ? 'text-stone-900/85' : 'text-zinc-300/85';
+
+      return `
+        <div class="w-full h-full bg-gradient-to-br ${bgGradient} relative flex flex-col justify-between p-1.5 sm:p-2 select-none overflow-hidden">
+          <svg class="absolute inset-0 w-full h-full opacity-35 pointer-events-none" viewBox="0 0 200 280" preserveAspectRatio="xMidYMid slice">
+            <circle cx="100" cy="116" r="66" fill="none" stroke="${isGoldMur ? '#78350F' : theme.accent}" stroke-width="1.3" stroke-dasharray="5 4" />
+            <polygon points="100,34 166,116 100,198 34,116" fill="none" stroke="${isGoldMur ? '#78350F' : theme.accent}" stroke-width="1" opacity="0.65" />
+          </svg>
+
+          <!-- Top Header: Japanese Name + Rarity Badge -->
+          <div class="relative z-10 flex items-center justify-between gap-1">
+            <span class="font-jp text-[8px] sm:text-[9px] font-black ${textColor} truncate px-1 py-0.5 rounded ${isGoldMur ? 'bg-amber-200/55' : 'bg-black/45'}">
+              ${card.jpName}
+            </span>
+            <span class="text-[8px] sm:text-[9px] font-extrabold px-1.5 py-0.5 rounded shrink-0 ${isGoldMur ? 'bg-stone-950 text-amber-300' : isFullArt ? 'bg-[#F5A623] text-[#141416]' : 'bg-black/55 text-zinc-200'}">
+              ${card.rarity}
+            </span>
+          </div>
+
+          <!-- Center Artwork -->
+          <div class="relative z-10 my-auto flex items-center justify-center min-h-0 py-0.5">
+            ${fallbackArt ? `
+              <img src="${fallbackArt}" alt="${card.name}" loading="lazy"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                class="${compact ? 'w-14 h-14 sm:w-20 sm:h-20' : 'w-20 h-20 sm:w-24 sm:h-24'} object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.65)] transition-transform duration-200 group-hover:scale-105" />
+              <div style="display:none" class="w-12 h-12 rounded-2xl bg-black/35 border border-white/15 items-center justify-center text-xl">
+                <span>${theme.icon}</span>
+              </div>
+            ` : `
+              <div class="${compact ? 'w-11 h-11 text-xl' : 'w-14 h-14 text-2xl'} rounded-2xl ${isGoldMur ? 'bg-amber-200/45 border-stone-900/20' : 'bg-black/35 border-white/15'} border flex items-center justify-center shadow-inner">
+                <span>${theme.icon}</span>
+              </div>
+            `}
+          </div>
+
+          <!-- Footer Info: Card Name, Number & Inline Price -->
+          <div class="relative z-10 rounded-lg p-1.5 ${isGoldMur ? 'bg-amber-100/85 border-stone-900/15' : 'bg-black/75 border-white/10'} border backdrop-blur-xs">
+            <div class="text-[9px] sm:text-[11px] font-extrabold ${textColor} truncate leading-tight">
+              ${card.name}
+            </div>
+            <div class="flex items-center justify-between mt-0.5 text-[8px] sm:text-[9px] font-mono ${subTextColor}">
+              <span>${card.num}</span>
+              <span class="inline-flex items-center gap-1 font-sans font-extrabold px-1 rounded ${isGoldMur ? 'bg-stone-950 text-amber-300' : isPsaMode ? 'bg-emerald-500/20 text-emerald-300' : 'bg-[#F5A623]/20 text-[#F5A623]'}">
+                ${card.liveSynced && !isPsaMode ? `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>` : ''}
+                <span>${priceLabel}</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="absolute inset-0 card-holo pointer-events-none"></div>
+        </div>
+      `;
+    }
+
+    function createCircularRingSvg(owned, total, size = 20) {
+      const pct = total > 0 ? Math.min(1, owned / total) : 0;
+      const r = 8;
+      const c = 2 * Math.PI * r;
+      const offset = c - pct * c;
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 22 22" class="-rotate-90 shrink-0">
+          <circle cx="11" cy="11" r="${r}" fill="none" stroke="#2C2C32" stroke-width="2.6" />
+          <circle cx="11" cy="11" r="${r}" fill="none" stroke="#F5A623" stroke-width="2.6"
+            stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}" />
+        </svg>
+      `;
+    }
+
+    function formatDkk(val) {
+      return Math.round(val).toLocaleString('en-US') + ' DKK';
+    }
+
+    function showToast(text) {
+      const box = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'bg-[#202024] border border-[#F5A623]/60 text-[#F5F5F7] text-xs font-bold px-4 py-2.5 rounded-full shadow-xl transition-all duration-300 text-center';
+      el.textContent = text;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-6px)';
+        setTimeout(() => el.remove(), 250);
+      }, 2800);
+    }
+
+    function setSyncBanner(visible, text, isWorking = false) {
+      const banner = document.getElementById('syncStatusBanner');
+      const dot = document.getElementById('syncStatusDot');
+      const label = document.getElementById('syncStatusText');
+      if (!banner) return;
+      if (!visible) {
+        banner.classList.add('hidden');
+        return;
+      }
+      banner.classList.remove('hidden');
+      label.textContent = text;
+      dot.className = isWorking
+        ? 'w-2.5 h-2.5 rounded-full bg-[#F5A623] live-dot'
+        : 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+    }
+
+    // =========================================================================
+    // LIVE TCGDEX API v2 INTEGRATION (api.tcgdex.net)
+    // =========================================================================
+    function extractCardmarketEurFromTcgdex(cardDetail) {
+      const pricing = cardDetail?.pricing;
+      if (!pricing) return null;
+
+      // 1. Direct Cardmarket pricing object (EUR)
+      if (pricing.cardmarket) {
+        const cm = pricing.cardmarket;
+        const val = cm.trend ?? cm.avg30 ?? cm.avg7 ?? cm.avg1 ?? cm.low;
+        if (typeof val === 'number' && val > 0) {
+          return Number(val.toFixed(2));
+        }
+      }
+
+      // 2. Fallback to TCGplayer marketPrice/midPrice converted from USD to EUR
+      if (pricing.tcgplayer) {
+        const tp = pricing.tcgplayer;
+        const variant = tp.holofoil || tp.normal || tp.reverseHolofoil || tp['1stEditionHolofoil'];
+        const usdVal = variant?.marketPrice ?? variant?.midPrice ?? variant?.lowPrice;
+        if (typeof usdVal === 'number' && usdVal > 0) {
+          return Number((usdVal * USD_TO_EUR).toFixed(2));
+        }
+      }
+
+      return null;
+    }
+
+    async function findMatchingTcgdexSet(setCfg) {
+      const endpoints = [
+        { lang: 'ja', url: 'https://api.tcgdex.net/v2/ja/sets' },
+        { lang: 'en', url: 'https://api.tcgdex.net/v2/en/sets' }
+      ];
+
+      const codeLower = setCfg.code.toLowerCase();
+      const nameLower = setCfg.name.toLowerCase();
+      const aliases = (setCfg.enAliases || []).map(a => a.toLowerCase());
+
+      for (const ep of endpoints) {
+        try {
+          const res = await fetch(ep.url);
+          if (!res.ok) continue;
+          const setsList = await res.json();
+          if (!Array.isArray(setsList)) continue;
+
+          // Match by exact ID, code, or set name/alias
+          const match = setsList.find(s => {
+            const sId = (s.id || '').toLowerCase();
+            const sName = (s.name || '').toLowerCase();
+            return (
+              sId === codeLower ||
+              sId === `sv-${codeLower}` ||
+              sName === nameLower ||
+              aliases.some(alias => sName.includes(alias))
+            );
+          });
+
+          if (match && match.id) {
+            const detailRes = await fetch(`https://api.tcgdex.net/v2/${ep.lang}/sets/${encodeURIComponent(match.id)}`);
+            if (detailRes.ok) {
+              const setDetail = await detailRes.json();
+              return { lang: ep.lang, setDetail };
+            }
+          }
+        } catch (err) {
+          console.warn(`TCGdex lookup failed for ${ep.lang}:`, err);
+        }
+      }
+      return null;
+    }
+
+    async function syncSingleSetFromTcgdex(setId, overwriteManual = false, silent = false) {
+      const setCfg = DEFAULT_MEGA_SETS[setId];
+      if (!setCfg) return { synced: 0, foundSet: false };
+
+      if (!silent) {
+        setSyncBanner(true, `Fetching ${setCfg.name} (${setCfg.code}) from api.tcgdex.net...`, true);
+      }
+
+      const found = await findMatchingTcgdexSet(setCfg);
+      if (!found || !Array.isArray(found.setDetail?.cards)) {
+        if (!silent) {
+          setSyncBanner(true, `${setCfg.name} (${setCfg.code}) is not indexed in TCGdex yet — keeping local prices & direct Cardmarket/PriceCharting links.`, false);
+          showToast(`${setCfg.name}: Not yet indexed in TCGdex`);
+        }
+        return { synced: 0, foundSet: false };
+      }
+
+      const { lang, setDetail } = found;
+      const remoteCards = setDetail.cards;
+      if (!appState.customCardsMap[setId]) appState.customCardsMap[setId] = {};
+
+      let syncedCount = 0;
+
+      // Batch fetch card details in chunks of 12 to avoid rate limiting
+      const chunkSize = 12;
+      for (let i = 0; i < remoteCards.length; i += chunkSize) {
+        const chunk = remoteCards.slice(i, i + chunkSize);
+        await Promise.all(chunk.map(async (briefCard) => {
+          try {
+            const rawLocalId = String(briefCard.localId || '').replace(/\D/g, '');
+            if (!rawLocalId) return;
+            const paddedIdx = rawLocalId.padStart(3, '0');
+            const localCardId = `${setId}-${paddedIdx}`;
+
+            const existing = appState.customCardsMap[setId][localCardId] ||
+              setCfg.cards.find(c => c.id === localCardId);
+            if (!existing) return;
+
+            const cardRes = await fetch(`https://api.tcgdex.net/v2/${lang}/cards/${encodeURIComponent(briefCard.id)}`);
+            if (!cardRes.ok) return;
+            const cardDetail = await cardRes.json();
+
+            const tcgdexImage = cardDetail.image ? `${cardDetail.image}/high.webp` : null;
+            const liveEur = extractCardmarketEurFromTcgdex(cardDetail);
+
+            const updatedCard = {
+              ...existing,
+              name: lang === 'en' && cardDetail.name ? cardDetail.name : existing.name,
+              jpName: lang === 'ja' && cardDetail.name ? cardDetail.name : existing.jpName,
+              tcgdexImage: tcgdexImage || existing.tcgdexImage,
+              liveSynced: true
+            };
+
+            if (liveEur !== null && (!existing.manualOverride || overwriteManual)) {
+              updatedCard.rawEur = liveEur;
+              updatedCard.manualOverride = false;
+            }
+
+            appState.customCardsMap[setId][localCardId] = updatedCard;
+            syncedCount++;
+          } catch (e) {
+            // Skip individual card fetch failure gracefully
+          }
+        }));
+      }
+
+      appState.syncedSetsMeta[setId] = {
+        syncedAt: new Date().toISOString(),
+        sourceLang: lang,
+        matchedCardsCount: syncedCount
+      };
+      persistState();
+
+      if (!silent) {
+        setSyncBanner(true, `Synced ${syncedCount} cards for ${setCfg.name} from TCGdex (${lang.toUpperCase()}).`, false);
+        showToast(`Synced ${syncedCount} cards from TCGdex`);
+        if (appState.currentView === 'detail' && appState.activeSetId === setId) {
+          renderSetDetail();
+        }
+        if (appState.currentView === 'home') {
+          renderHomeSetsGrid();
+        }
+      }
+
+      return { synced: syncedCount, foundSet: true };
+    }
+
+    async function syncCurrentSetFromTcgdex(overwriteManual = false) {
+      const btn = document.getElementById('detailSyncTcgdexBtn');
+      if (btn) btn.classList.add('opacity-60', 'pointer-events-none');
+      showToast('Syncing with api.tcgdex.net...');
+      await syncSingleSetFromTcgdex(appState.activeSetId, overwriteManual, false);
+      if (btn) btn.classList.remove('opacity-60', 'pointer-events-none');
+    }
+
+    async function syncAllSetsFromTcgdex() {
+      setSyncBanner(true, 'Scanning all 10 Japanese Mega sets on api.tcgdex.net...', true);
+      showToast('Syncing all sets with TCGdex...');
+
+      let totalSyncedCards = 0;
+      let matchedSetsCount = 0;
+
+      for (const cfg of RAW_SETS_CONFIG) {
+        setSyncBanner(true, `Checking ${cfg.name} (${cfg.code}) on api.tcgdex.net...`, true);
+        const res = await syncSingleSetFromTcgdex(cfg.id, false, true);
+        if (res.foundSet) matchedSetsCount++;
+        totalSyncedCards += res.synced;
+      }
+
+      renderHomeSetsGrid();
+      if (appState.currentView === 'detail') renderSetDetail();
+      if (appState.currentView === 'portfolio') renderPortfolioView();
+
+      setSyncBanner(
+        true,
+        `TCGdex sync complete: ${totalSyncedCards} cards updated across ${matchedSetsCount} indexed sets. Unindexed new sets retain local prices & direct market links.`,
+        false
+      );
+      showToast(`Synced ${totalSyncedCards} cards from TCGdex`);
+    }
+
+    // =========================================================================
+    // NAVIGATION & RENDERING
+    // =========================================================================
+    function switchTab(tab) {
+      document.getElementById('homeView').classList.add('hidden');
+      document.getElementById('setDetailView').classList.add('hidden');
+      document.getElementById('portfolioView').classList.add('hidden');
+
+      ['navBtnHome', 'navBtnCollection', 'navBtnPortfolio'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) btn.className = 'flex-1 py-2.5 rounded-full flex items-center justify-center text-[#98989F] hover:text-[#F5F5F7] transition';
+      });
+      ['deskNavHome', 'deskNavCollection', 'deskNavPortfolio'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) btn.className = 'px-4 py-1.5 rounded-full text-xs font-semibold text-[#98989F] hover:text-[#F5F5F7] transition';
+      });
+
+      const activeMobileClass = 'flex-1 py-2.5 rounded-full flex items-center justify-center transition bg-[#38332A] text-[#F5A623]';
+      const activeDeskClass = 'px-4 py-1.5 rounded-full text-xs font-extrabold transition bg-[#38332A] text-[#F5A623]';
+
+      if (tab === 'home') {
+        appState.currentView = 'home';
+        document.getElementById('homeView').classList.remove('hidden');
+        document.getElementById('navBtnHome').className = activeMobileClass;
+        document.getElementById('deskNavHome').className = activeDeskClass;
+        renderHomeSetsGrid();
+      } else if (tab === 'collection') {
+        appState.currentView = 'detail';
+        appState.collectionFilter = 'owned';
+        document.getElementById('setDetailView').classList.remove('hidden');
+        document.getElementById('navBtnCollection').className = activeMobileClass;
+        document.getElementById('deskNavCollection').className = activeDeskClass;
+        renderSetDetail();
+      } else if (tab === 'portfolio') {
+        appState.currentView = 'portfolio';
+        document.getElementById('portfolioView').classList.remove('hidden');
+        document.getElementById('navBtnPortfolio').className = activeMobileClass;
+        document.getElementById('deskNavPortfolio').className = activeDeskClass;
+        renderPortfolioView();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openSetDetail(setId) {
+      appState.activeSetId = setId;
+      appState.currentView = 'detail';
+      appState.collectionFilter = 'all';
+      document.getElementById('homeView').classList.add('hidden');
+      document.getElementById('portfolioView').classList.add('hidden');
+      document.getElementById('setDetailView').classList.remove('hidden');
+      renderSetDetail();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderHomeSetsGrid() {
+      const setsArray = RAW_SETS_CONFIG.map(cfg => getSetWithCards(cfg.id));
+      const totalCardsSum = setsArray.reduce((acc, s) => acc + s.totalCountOfficial, 0);
+      document.getElementById('homeTotalCardsLabel').textContent = `Total ${totalCardsSum.toLocaleString('en-US')} cards`;
+
+      const grid = document.getElementById('setsGrid');
+      grid.innerHTML = setsArray.map(setObj => {
+        const ownedInSet = setObj.cards.filter(c => appState.ownedMap[c.id]).length;
+        const ringSvg = createCircularRingSvg(ownedInSet, setObj.totalCountOfficial, 18);
+        const isLiveSynced = Boolean(appState.syncedSetsMeta[setObj.id]);
+
+        return `
+          <div onclick="openSetDetail('${setObj.id}')"
+            class="cursor-pointer rounded-2xl bg-[#202024] hover:bg-[#28282D] active:scale-[0.98] border border-[#2C2C32] hover:border-[#F5A623]/60 p-3.5 sm:p-4 flex flex-col justify-between min-h-[172px] transition shadow-md">
+            
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-[#28282D] text-[#F5F5F7] text-[11px] font-bold tracking-wide">
+                  ${setObj.code}
+                </span>
+                ${isLiveSynced ? `<span class="w-2 h-2 rounded-full bg-emerald-400" title="Synced with TCGdex API"></span>` : ''}
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-bold text-[#F5F5F7]">${ownedInSet} / ${setObj.totalCountOfficial}</span>
+                ${ringSvg}
+              </div>
+            </div>
+
+            <div class="my-4 text-center px-1">
+              <div class="font-jp text-sm sm:text-base font-black tracking-tight bg-gradient-to-r ${setObj.logoStyle} bg-clip-text text-transparent leading-snug">
+                ${setObj.jpLogo}
+              </div>
+            </div>
+
+            <div class="text-center space-y-0.5">
+              <div class="text-xs sm:text-sm font-bold text-[#F5F5F7] leading-tight line-clamp-2">
+                ${setObj.name}
+              </div>
+              <div class="text-[11px] font-medium text-[#98989F]">
+                ${setObj.totalCountOfficial} cards
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleGlobalSearch(val) {
+      const deskIn = document.getElementById('desktopSearchInput');
+      const mobIn = document.getElementById('mobileSearchInput');
+      if (deskIn && deskIn.value !== val) deskIn.value = val;
+      if (mobIn && mobIn.value !== val) mobIn.value = val;
+
+      appState.globalSearch = val.trim().toLowerCase();
+
+      if (appState.currentView !== 'home') {
+        switchTab('home');
+      }
+
+      const searchSec = document.getElementById('globalSearchSection');
+      const setsSec = document.getElementById('megaSetsSection');
+
+      if (!appState.globalSearch) {
+        searchSec.classList.add('hidden');
+        setsSec.classList.remove('hidden');
+        return;
+      }
+
+      searchSec.classList.remove('hidden');
+      setsSec.classList.add('hidden');
+
+      const matches = [];
+      RAW_SETS_CONFIG.forEach(cfg => {
+        const s = getSetWithCards(cfg.id);
+        s.cards.forEach(c => {
+          if (
+            c.name.toLowerCase().includes(appState.globalSearch) ||
+            c.jpName.toLowerCase().includes(appState.globalSearch) ||
+            c.num.toLowerCase().includes(appState.globalSearch) ||
+            s.name.toLowerCase().includes(appState.globalSearch) ||
+            s.code.toLowerCase().includes(appState.globalSearch)
+          ) {
+            matches.push({ card: c, set: s });
+          }
+        });
+      });
+
+      const grid = document.getElementById('globalSearchGrid');
+      if (matches.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-[#98989F]">No cards found matching "${val}".</div>`;
+        return;
+      }
+
+      grid.innerHTML = matches.slice(0, 60).map(({ card, set }) => {
+        const isOwned = Boolean(appState.ownedMap[card.id]);
+        return `
+          <div onclick="openCardModal('${card.id}')" class="group cursor-pointer rounded-xl overflow-hidden bg-[#202024] border ${isOwned ? 'border-[#F5A623]' : 'border-[#2C2C32]'} relative aspect-[2.5/3.5]">
+            ${buildCardVisualHtml(card, true)}
+            <span class="absolute top-1.5 left-1.5 z-20 px-1.5 py-0.5 rounded bg-black/80 text-[9px] font-bold text-[#F5F5F7]">${set.code}</span>
+            ${isOwned ? `
+              <div class="absolute bottom-1.5 right-1.5 z-20 w-6 h-6 rounded-md bg-[#F5A623] text-[#141416] flex items-center justify-center shadow">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M5 4a2 2 0 012-2h10a2 2 0 012 2v17l-7-4-7 4V4z"/></svg>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function clearGlobalSearch() {
+      handleGlobalSearch('');
+    }
+
+    function renderSetDetail() {
+      const setObj = getSetWithCards(appState.activeSetId);
+      const cards = setObj.cards;
+
+      document.getElementById('detailHeaderTitle').textContent = setObj.name;
+      document.getElementById('detailSetBadge').textContent = setObj.code;
+      document.getElementById('detailReleaseDate').textContent = setObj.releaseDate;
+
+      const syncedBadge = document.getElementById('detailTcgdexSyncedBadge');
+      if (appState.syncedSetsMeta[setObj.id]) {
+        syncedBadge.classList.remove('hidden');
+        syncedBadge.classList.add('inline-flex');
+      } else {
+        syncedBadge.classList.add('hidden');
+        syncedBadge.classList.remove('inline-flex');
+      }
+
+      const galleryLink = document.getElementById('detailGalleryDirectLink');
+      galleryLink.href = setObj.galleryUrl;
+      document.getElementById('detailGalleryLabel').textContent = setObj.galleryLabel;
+
+      const ownedCards = cards.filter(c => appState.ownedMap[c.id]);
+      const ownedCount = ownedCards.length;
+      document.getElementById('detailProgressText').textContent = `${ownedCount} / ${setObj.totalCountOfficial}`;
+      document.getElementById('detailProgressRingContainer').innerHTML = createCircularRingSvg(ownedCount, setObj.totalCountOfficial, 22);
+
+      const masterRawEur = cards.reduce((acc, c) => acc + c.rawEur, 0);
+      let userOwnedDkk = 0;
+      ownedCards.forEach(c => {
+        const grade = appState.ownedMap[c.id];
+        if (grade === 'psa10') userOwnedDkk += c.psa10Usd * USD_TO_DKK;
+        else if (grade === 'psa9') userOwnedDkk += c.psa9Usd * USD_TO_DKK;
+        else userOwnedDkk += c.rawEur * EUR_TO_DKK;
+      });
+
+      document.getElementById('detailAvgPriceDisplay').textContent = `€${Math.round(masterRawEur).toLocaleString('en-US')}`;
+      document.getElementById('detailOwnedValuePill').textContent = `Owned: ${formatDkk(userOwnedDkk)}`;
+
+      const encodedSet = encodeURIComponent(`Pokemon Japanese ${setObj.name}`);
+      document.getElementById('detailCardmarketSetLink').href = `https://www.cardmarket.com/en/Pokemon/Products/Search?searchString=${encodedSet}`;
+      document.getElementById('detailPriceChartingSetLink').href = `https://www.pricecharting.com/search-products?q=${encodedSet}&type=prices`;
+
+      updateDetailFilterUI();
+
+      let filtered = cards.filter(card => {
+        const isOwned = Boolean(appState.ownedMap[card.id]);
+        if (appState.collectionFilter === 'owned' && !isOwned) return false;
+        if (appState.collectionFilter === 'missing' && isOwned) return false;
+
+        if (appState.rarityFilter !== 'ALL') {
+          if (appState.rarityFilter === 'MUR') {
+            if (!['MUR', 'FUR', 'UR'].includes(card.rarity)) return false;
+          } else if (appState.rarityFilter === 'BASE') {
+            if (!['C', 'U', 'R'].includes(card.rarity)) return false;
+          } else if (card.rarity !== appState.rarityFilter) {
+            return false;
+          }
+        }
+
+        if (appState.detailSearch) {
+          const q = appState.detailSearch.toLowerCase();
+          if (
+            !card.name.toLowerCase().includes(q) &&
+            !card.jpName.toLowerCase().includes(q) &&
+            !card.num.toLowerCase().includes(q)
+          ) return false;
+        }
+
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        if (appState.sortBy === 'rawDesc') return b.rawEur - a.rawEur;
+        if (appState.sortBy === 'rawAsc') return a.rawEur - b.rawEur;
+        if (appState.sortBy === 'psaDesc') return b.psa10Usd - a.psa10Usd;
+        return a.num.localeCompare(b.num);
+      });
+
+      const grid = document.getElementById('detailCardsGrid');
+      const emptyBox = document.getElementById('detailEmptyState');
+
+      if (appState.gridColumns === 1) {
+        grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-3.5';
+      } else if (appState.gridColumns === 2) {
+        grid.className = 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3';
+      } else {
+        grid.className = 'grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2.5 sm:gap-3.5';
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyBox.classList.remove('hidden');
+        return;
+      }
+
+      emptyBox.classList.add('hidden');
+      grid.innerHTML = filtered.map(card => {
+        const ownedStatus = appState.ownedMap[card.id];
+        const isOwned = Boolean(ownedStatus);
+
+        return `
+          <div class="group relative rounded-xl overflow-hidden bg-[#202024] border ${isOwned ? 'border-[#F5A623]/80 shadow-md shadow-[#F5A623]/10' : 'border-[#2C2C32]'} aspect-[2.5/3.5] transition-transform duration-150 hover:scale-[1.02]">
+            <div onclick="openCardModal('${card.id}')" class="w-full h-full cursor-pointer ${isOwned ? 'card-collected' : 'card-uncollected'}">
+              ${buildCardVisualHtml(card, appState.gridColumns === 3)}
+            </div>
+
+            ${ownedStatus === 'psa10' || ownedStatus === 'psa9' ? `
+              <span class="absolute top-1.5 left-1.5 z-20 px-1.5 py-0.5 rounded bg-[#141416]/90 border border-[#F5A623] text-[#F5A623] text-[9px] font-extrabold pointer-events-none">
+                ${ownedStatus.toUpperCase()}
+              </span>
+            ` : ''}
+
+            <button onclick="quickToggleBookmark(event, '${card.id}')"
+              title="${isOwned ? 'Remove from collection' : 'Mark as Owned'}"
+              class="absolute bottom-1.5 right-1.5 z-20 w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center shadow-lg transition active:scale-90 ${
+                isOwned
+                  ? 'bg-[#F5A623] text-[#141416]'
+                  : 'bg-[#141416]/85 hover:bg-[#28282D] text-[#98989F] border border-white/15'
+              }">
+              <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="${isOwned ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 4a2 2 0 012-2h10a2 2 0 012 2v17l-7-4-7 4V4z" />
+              </svg>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateDetailFilterUI() {
+      const topSvg = document.getElementById('topBookmarkSvg');
+      const colButtons = {
+        all: document.getElementById('segBtnAll'),
+        owned: document.getElementById('segBtnOwned'),
+        missing: document.getElementById('segBtnMissing')
+      };
+
+      Object.entries(colButtons).forEach(([key, btn]) => {
+        if (!btn) return;
+        btn.className = key === appState.collectionFilter
+          ? 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-[#F5A623] text-[#141416]'
+          : 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-[#98989F] hover:text-[#F5F5F7]';
+      });
+
+      const rawBtn = document.getElementById('priceToggleRaw');
+      const psaBtn = document.getElementById('priceTogglePsa10');
+      if (rawBtn && psaBtn) {
+        rawBtn.className = appState.priceDisplayMode === 'raw'
+          ? 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-[#38332A] text-[#F5A623]'
+          : 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-[#98989F] hover:text-[#F5F5F7]';
+        psaBtn.className = appState.priceDisplayMode === 'psa10'
+          ? 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition bg-[#38332A] text-[#F5A623]'
+          : 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-[#98989F] hover:text-[#F5F5F7]';
+      }
+
+      if (appState.collectionFilter === 'missing') {
+        topSvg.setAttribute('fill', 'none');
+        topSvg.setAttribute('stroke', '#F5A623');
+        topSvg.setAttribute('stroke-width', '2');
+      } else {
+        topSvg.setAttribute('fill', '#F5A623');
+      }
+    }
+
+    function setCollectionFilter(mode) {
+      appState.collectionFilter = mode;
+      renderSetDetail();
+    }
+
+    function cycleCollectionFilter() {
+      const order = ['all', 'owned', 'missing'];
+      appState.collectionFilter = order[(order.indexOf(appState.collectionFilter) + 1) % order.length];
+      renderSetDetail();
+    }
+
+    function setPriceDisplayMode(mode) {
+      appState.priceDisplayMode = mode;
+      renderSetDetail();
+    }
+
+    function setRarityFilter(val) {
+      appState.rarityFilter = val;
+      renderSetDetail();
+    }
+
+    function setDetailSort(val) {
+      appState.sortBy = val;
+      renderSetDetail();
+    }
+
+    function setGridColumns(cols) {
+      appState.gridColumns = cols;
+      [1, 2, 3].forEach(c => {
+        const btn = document.getElementById(`gridBtn${c}`);
+        btn.className = c === cols
+          ? 'p-1.5 rounded-lg text-[#F5A623] bg-[#28282D] transition'
+          : 'p-1.5 rounded-lg text-[#98989F] hover:text-[#F5F5F7] transition';
+      });
+      renderSetDetail();
+    }
+
+    function toggleDetailSearchBar() {
+      const wrap = document.getElementById('detailSearchWrapper');
+      wrap.classList.toggle('hidden');
+      if (!wrap.classList.contains('hidden')) {
+        document.getElementById('detailSearchInput').focus();
+      }
+    }
+
+    function handleDetailSearch(val) {
+      appState.detailSearch = val.trim();
+      renderSetDetail();
+    }
+
+    function clearDetailSearch() {
+      document.getElementById('detailSearchInput').value = '';
+      appState.detailSearch = '';
+      renderSetDetail();
+    }
+
+    function resetDetailFilters() {
+      appState.collectionFilter = 'all';
+      appState.rarityFilter = 'ALL';
+      appState.detailSearch = '';
+      document.getElementById('rarityFilter').value = 'ALL';
+      document.getElementById('detailSearchInput').value = '';
+      renderSetDetail();
+    }
+
+    function quickToggleBookmark(event, cardId) {
+      event.stopPropagation();
+      if (appState.ownedMap[cardId]) {
+        delete appState.ownedMap[cardId];
+        showToast('Marked as Missing');
+      } else {
+        appState.ownedMap[cardId] = 'raw';
+        showToast('Added to Collection (Owned • Raw)');
+      }
+      persistState();
+      renderSetDetail();
+    }
+
+    function renderPortfolioView() {
+      const allSets = RAW_SETS_CONFIG.map(cfg => getSetWithCards(cfg.id));
+      let totalOwned = 0;
+      let totalPsa = 0;
+      let totalRaw = 0;
+      let totalValueDkk = 0;
+      let totalCardsAvailable = 0;
+
+      const listHtml = allSets.map(s => {
+        totalCardsAvailable += s.totalCountOfficial;
+        const ownedInSet = s.cards.filter(c => appState.ownedMap[c.id]);
+        totalOwned += ownedInSet.length;
+
+        ownedInSet.forEach(c => {
+          const st = appState.ownedMap[c.id];
+          if (st === 'psa10') {
+            totalPsa++;
+            totalValueDkk += c.psa10Usd * USD_TO_DKK;
+          } else if (st === 'psa9') {
+            totalPsa++;
+            totalValueDkk += c.psa9Usd * USD_TO_DKK;
+          } else {
+            totalRaw++;
+            totalValueDkk += c.rawEur * EUR_TO_DKK;
+          }
+        });
+
+        const pct = Math.round((ownedInSet.length / s.totalCountOfficial) * 100);
+        return `
+          <div onclick="openSetDetail('${s.id}')" class="cursor-pointer space-y-1.5 bg-[#141416] hover:bg-[#28282D] border border-[#2C2C32] p-3.5 rounded-xl transition">
+            <div class="flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-full bg-[#28282D] font-bold text-[#F5F5F7]">${s.code}</span>
+                <span class="font-bold text-[#F5F5F7]">${s.name}</span>
+              </div>
+              <span class="font-bold text-[#F5A623]">${ownedInSet.length} / ${s.totalCountOfficial} (${pct}%)</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[#202024] overflow-hidden">
+              <div class="h-full bg-[#F5A623] rounded-full" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('statsTotalOwned').textContent = totalOwned;
+      document.getElementById('statsTotalSub').textContent = `${totalPsa} PSA Graded • ${totalRaw} Raw`;
+      document.getElementById('statsTotalDkk').textContent = formatDkk(totalValueDkk);
+      document.getElementById('statsTotalEur').textContent = `€${Math.round(totalValueDkk / EUR_TO_DKK).toLocaleString('en-US')}`;
+      document.getElementById('statsTotalUsd').textContent = `$${Math.round(totalValueDkk / USD_TO_DKK).toLocaleString('en-US')} USD`;
+      document.getElementById('statsTotalMissing').textContent = Math.max(0, totalCardsAvailable - totalOwned).toLocaleString('en-US');
+      document.getElementById('statsPerSetList').innerHTML = listHtml;
+    }
+
+    // =========================================================================
+    // CARD DETAIL MODAL LOGIC
+    // =========================================================================
+    function openCardModal(cardId) {
+      const found = findCardAnywhere(cardId);
+      if (!found) return;
+      const { card, set } = found;
+      appState.modalCardId = cardId;
+
+      document.getElementById('modalSetPill').textContent = set.code;
+      document.getElementById('modalCardNum').textContent = `#${card.num}`;
+      document.getElementById('modalRarityPill').textContent = card.rarity;
+
+      const livePill = document.getElementById('modalLivePill');
+      if (card.liveSynced) {
+        livePill.classList.remove('hidden');
+        livePill.classList.add('inline-flex');
+      } else {
+        livePill.classList.add('hidden');
+        livePill.classList.remove('inline-flex');
+      }
+
+      const manualPill = document.getElementById('modalManualPill');
+      if (card.manualOverride) manualPill.classList.remove('hidden');
+      else manualPill.classList.add('hidden');
+
+      document.getElementById('modalArtworkSlot').innerHTML = buildCardVisualHtml(card, false);
+      document.getElementById('customCardImgUrlInput').value = appState.customImagesMap[cardId] || '';
+
+      document.getElementById('modalJpName').textContent = card.jpName;
+      document.getElementById('modalEngName').textContent = card.name;
+      document.getElementById('modalSubInfo').textContent = `${set.name} • ${card.category}`;
+
+      document.getElementById('editRawEurInput').value = card.rawEur.toFixed(2);
+      document.getElementById('editPsa9UsdInput').value = Math.round(card.psa9Usd);
+      document.getElementById('editPsa10UsdInput').value = Math.round(card.psa10Usd);
+      previewModalDkk();
+
+      const cleanName = card.name.replace(/\s*\(.*?\)/g, '');
+      const cardNumShort = card.num.split('/')[0];
+      const cmQuery = encodeURIComponent(`${cleanName} ${cardNumShort}`);
+      const pcQuery = encodeURIComponent(`Pokemon Japanese ${set.name} ${cleanName} ${cardNumShort}`);
+
+      document.getElementById('modalCmDirectLink').href = `https://www.cardmarket.com/en/Pokemon/Products/Search?searchString=${cmQuery}`;
+      document.getElementById('modalPcDirectLink').href = `https://www.pricecharting.com/search-products?q=${pcQuery}&type=prices`;
+      document.getElementById('modalEbaySoldLink').href = `https://www.ebay.com/sch/i.html?_nkw=${pcQuery}+PSA&_sacat=0&LH_Sold=1&LH_Complete=1`;
+      document.getElementById('modalGalleryDirectLink').href = set.galleryUrl;
+
+      refreshCardModalStatusButtons();
+
+      const modal = document.getElementById('cardModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function previewModalDkk() {
+      const raw = parseFloat(document.getElementById('editRawEurInput').value) || 0;
+      const psa9 = parseFloat(document.getElementById('editPsa9UsdInput').value) || 0;
+      const psa10 = parseFloat(document.getElementById('editPsa10UsdInput').value) || 0;
+
+      document.getElementById('modalRawDkkPreview').textContent = formatDkk(raw * EUR_TO_DKK);
+      document.getElementById('modalPsa9DkkPreview').textContent = formatDkk(psa9 * USD_TO_DKK);
+      document.getElementById('modalPsa10DkkPreview').textContent = formatDkk(psa10 * USD_TO_DKK);
+    }
+
+    function saveEditedCardPrices() {
+      const id = appState.modalCardId;
+      if (!id) return;
+      const found = findCardAnywhere(id);
+      if (!found) return;
+
+      const rawEur = Math.max(0, parseFloat(document.getElementById('editRawEurInput').value) || 0);
+      const psa9Usd = Math.max(0, parseFloat(document.getElementById('editPsa9UsdInput').value) || 0);
+      const psa10Usd = Math.max(0, parseFloat(document.getElementById('editPsa10UsdInput').value) || 0);
+
+      const setId = found.set.id;
+      if (!appState.customCardsMap[setId]) appState.customCardsMap[setId] = {};
+      appState.customCardsMap[setId][id] = {
+        ...found.card,
+        rawEur,
+        psa9Usd,
+        psa10Usd,
+        manualOverride: true
+      };
+
+      persistState();
+      document.getElementById('modalManualPill').classList.remove('hidden');
+      document.getElementById('modalArtworkSlot').innerHTML = buildCardVisualHtml(appState.customCardsMap[setId][id], false);
+      if (appState.currentView === 'detail') renderSetDetail();
+      if (appState.currentView === 'portfolio') renderPortfolioView();
+      showToast('Card prices saved (protected from auto-overwrite)');
+    }
+
+    function saveCustomCardImageUrl() {
+      const id = appState.modalCardId;
+      if (!id) return;
+      const url = document.getElementById('customCardImgUrlInput').value.trim();
+      if (!url) {
+        showToast('Enter a valid image URL');
+        return;
+      }
+      appState.customImagesMap[id] = url;
+      persistState();
+      const found = findCardAnywhere(id);
+      if (found) document.getElementById('modalArtworkSlot').innerHTML = buildCardVisualHtml(found.card, false);
+      if (appState.currentView === 'detail') renderSetDetail();
+      showToast('Custom card scan saved');
+    }
+
+    function handleCustomCardFileUpload(event) {
+      const id = appState.modalCardId;
+      const file = event.target.files?.[0];
+      if (!id || !file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        appState.customImagesMap[id] = e.target.result;
+        persistState();
+        const found = findCardAnywhere(id);
+        if (found) document.getElementById('modalArtworkSlot').innerHTML = buildCardVisualHtml(found.card, false);
+        if (appState.currentView === 'detail') renderSetDetail();
+        showToast('Card image uploaded');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearCustomCardImage() {
+      const id = appState.modalCardId;
+      if (!id) return;
+      delete appState.customImagesMap[id];
+      document.getElementById('customCardImgUrlInput').value = '';
+      persistState();
+      const found = findCardAnywhere(id);
+      if (found) document.getElementById('modalArtworkSlot').innerHTML = buildCardVisualHtml(found.card, false);
+      if (appState.currentView === 'detail') renderSetDetail();
+      showToast('Default scan/artwork restored');
+    }
+
+    function refreshCardModalStatusButtons() {
+      const current = appState.ownedMap[appState.modalCardId] || 'none';
+      const badge = document.getElementById('modalStatusBadge');
+
+      if (current === 'none') {
+        badge.textContent = 'Missing';
+        badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-zinc-800 text-[#98989F]';
+      } else {
+        const names = { raw: 'Owned • Raw', psa9: 'Owned • PSA 9', psa10: 'Owned • PSA 10' };
+        badge.textContent = names[current];
+        badge.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#F5A623] text-[#141416]';
+      }
+
+      const map = {
+        none: 'statusBtnNone',
+        raw: 'statusBtnRaw',
+        psa9: 'statusBtnPsa9',
+        psa10: 'statusBtnPsa10'
+      };
+      Object.entries(map).forEach(([key, btnId]) => {
+        const el = document.getElementById(btnId);
+        el.className = key === current
+          ? 'py-2 px-2 rounded-xl text-xs font-extrabold border transition bg-[#F5A623] text-[#141416] border-[#F5A623]'
+          : 'py-2 px-2 rounded-xl text-xs font-semibold border transition bg-[#141416] text-[#F5F5F7] border-[#2C2C32] hover:border-zinc-500';
+      });
+    }
+
+    function setModalCardStatus(status) {
+      const id = appState.modalCardId;
+      if (!id) return;
+
+      if (status === 'none') {
+        delete appState.ownedMap[id];
+        showToast('Marked as Missing');
+      } else {
+        appState.ownedMap[id] = status;
+        showToast(`Saved to collection (${status.toUpperCase()})`);
+      }
+      persistState();
+      refreshCardModalStatusButtons();
+      if (appState.currentView === 'detail') renderSetDetail();
+      if (appState.currentView === 'home') renderHomeSetsGrid();
+    }
+
+    function closeCardModal() {
+      const modal = document.getElementById('cardModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      appState.modalCardId = null;
+    }
+
+    // =========================================================================
+    // JSON BACKUP & RESTORE MODAL LOGIC
+    // =========================================================================
+    function openBackupModal() {
+      const payload = {
+        app: 'Monprice JP Mega',
+        exportedAt: new Date().toISOString(),
+        ownedMap: appState.ownedMap,
+        customCardsMap: appState.customCardsMap,
+        customImagesMap: appState.customImagesMap,
+        syncedSetsMeta: appState.syncedSetsMeta
+      };
+      document.getElementById('backupJsonArea').value = JSON.stringify(payload, null, 2);
+      const modal = document.getElementById('backupModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBackupModal() {
+      const modal = document.getElementById('backupModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyBackupToClipboard() {
+      const area = document.getElementById('backupJsonArea');
+      area.select();
+      document.execCommand('copy');
+      showToast('JSON copied to clipboard');
+    }
+
+    function downloadBackupFile() {
+      const content = document.getElementById('backupJsonArea').value;
+      const blob = new Blob([content], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `monprice-jp-collection-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Backup file downloaded');
+    }
+
+    function restoreBackupFromJson() {
+      try {
+        const parsed = JSON.parse(document.getElementById('backupJsonArea').value);
+        if (parsed && typeof parsed.ownedMap === 'object') {
+          appState.ownedMap = parsed.ownedMap;
+          if (parsed.customCardsMap) appState.customCardsMap = parsed.customCardsMap;
+          if (parsed.customImagesMap) appState.customImagesMap = parsed.customImagesMap;
+          if (parsed.syncedSetsMeta) appState.syncedSetsMeta = parsed.syncedSetsMeta;
+          persistState();
+          closeBackupModal();
+          renderHomeSetsGrid();
+          if (appState.currentView === 'detail') renderSetDetail();
+          if (appState.currentView === 'portfolio') renderPortfolioView();
+          showToast('Collection restored successfully');
+        } else {
+          showToast('Invalid JSON backup format');
+        }
+      } catch (err) {
+        showToast('Could not parse JSON');
+      }
+    }
+
+    function clearTcgdexCache() {
+      appState.syncedSetsMeta = {};
+      Object.keys(appState.customCardsMap).forEach(setId => {
+        Object.keys(appState.customCardsMap[setId]).forEach(cardId => {
+          const card = appState.customCardsMap[setId][cardId];
+          if (card && !card.manualOverride) {
+            delete appState.customCardsMap[setId][cardId];
+          } else if (card) {
+            delete card.tcgdexImage;
+            card.liveSynced = false;
+          }
+        });
+      });
+      persistState();
+      renderHomeSetsGrid();
+      if (appState.currentView === 'detail') renderSetDetail();
+      showToast('TCGdex API cache cleared (manual edits preserved)');
+    }
+
+    function resetAllData() {
+      appState.ownedMap = { ...INITIAL_COLLECTION };
+      appState.customCardsMap = {};
+      appState.customImagesMap = {};
+      appState.syncedSetsMeta = {};
+      persistState();
+      closeBackupModal();
+      switchTab('home');
+      showToast('Reset to default collection');
+    }
+
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeCardModal();
+        closeBackupModal();
+      }
+    });
+
+    ['cardModal', 'backupModal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', e => {
+        if (e.target.id === id) {
+          document.getElementById(id).classList.add('hidden');
+          document.getElementById(id).classList.remove('flex');
+        }
+      });
+    });
+
+    window.onload = initMonprice;
+  </script>
+</body>
+</html>
