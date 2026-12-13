@@ -236,7 +236,7 @@
         jpName: 'ハドウシーカー',
         regularCount: 78,
         totalCards: 114,
-        releaseDate: 'Sep 18, 2026',
+        releaseDate: 'Nov 27, 2026',
         accent: '#38BDF8',
         badgeBg: 'from-sky-500/30 to-fuchsia-500/20',
         galleryUrl: 'https://www.pokecardex.com/en/series/jp/M7',
@@ -245,16 +245,46 @@
       }
     ];
 
+    // Confirmed M7 (Aura Seeker) 1..114 entries: [name, rarity]
+    const M7_CATALOG = [
+      ['Bellsprout', 'C'], ['Weepinbell', 'C'], ['Victreebel', 'U'], ['Yanma', 'C'], ['Yanmega', 'U'],
+      ['Treecko', 'C'], ['Grovyle', 'C'], ['Sceptile ex', 'RR'], ['Karrablast', 'C'], ['Shelmet', 'C'],
+      ['Accelgor', 'U'], ['Vulpix', 'C'], ['Ninetales', 'U'], ['Squirtle', 'C'], ['Wartortle', 'C'],
+      ['Blastoise', 'R'], ['Wooper', 'C'], ['Quagsire', 'U'], ['Buizel', 'C'], ['Floatzel ex', 'RR'],
+      ['Cryogonal', 'C'], ['Oricorio', 'C'], ['Pawmi', 'C'], ['Pawmo', 'C'], ['Pawmot', 'R'],
+      ['Natu', 'C'], ['Xatu', 'U'], ['Meditite', 'C'], ['Medicham', 'U'], ['Mega Absol Z ex', 'RR'],
+      ['Sigilyph ex', 'RR'], ['Meloetta', 'C'], ['Oranguru', 'R'], ['Hatenna', 'C'], ['Hattrem', 'C'],
+      ['Hatterene', 'U'], ['Machop', 'C'], ['Machoke', 'C'], ['Machamp', 'U'], ['Hitmontop', 'C'],
+      ['Trapinch', 'C'], ['Barboach', 'C'], ['Whiscash', 'U'], ['Riolu', 'C'], ['Throh', 'C'],
+      ['Hawlucha', 'U'], ['Falinks', 'U'], ['Kubfu', 'C'], ['Single Strike Urshifu', 'R'], ['Rapid Strike Urshifu', 'R'],
+      ['Inkay', 'C'], ['Malamar', 'U'], ['Glimmet', 'C'], ['Mega Glimmora ex', 'RR'], ['Ting-Lu', 'R'],
+      ['Mawile', 'U'], ['Mega Lucario Z ex', 'RR'], ['Escavalier', 'U'], ['Togedemaru ex', 'RR'], ['Varoom', 'C'],
+      ['Revavroom', 'R'], ['Orthworm', 'C'], ['Vibrava', 'C'], ['Flygon', 'U'], ['Gible', 'C'],
+      ['Gabite', 'C'], ['Mega Garchomp Z ex', 'RR'], ['Drampa', 'U'], ['Meowth', 'C'], ['Persian', 'U'],
+      ['Kecleon', 'U'], ['Munchlax', 'C'], ['Regigigas', 'R'], ['Kizuna no Tasuki', 'U'], ['M7 #75', 'U'],
+      ['M7 #76', 'U'], ['M7 #77', 'U'], ['M7 #78', 'U'],
+      ['Bellsprout', 'AR'], ['Ninetales', 'AR'], ['Blastoise', 'AR'], ['Buizel', 'AR'], ['Oranguru', 'AR'],
+      ['Hatterene', 'AR'], ['Riolu', 'AR'], ['Hawlucha', 'AR'], ['Falinks', 'AR'], ['Glimmet', 'AR'],
+      ['Persian', 'AR'], ['Regigigas', 'AR'],
+      ['Sceptile ex', 'SR'], ['Floatzel ex', 'SR'], ['Mega Absol Z ex', 'SR'], ['Sigilyph ex', 'SR'], ['Mega Glimmora ex', 'SR'],
+      ['Mega Lucario Z ex', 'SR'], ['Togedemaru ex', 'SR'], ['Mega Garchomp Z ex', 'SR'], ['Pokegear 3.0', 'SR'], ['Kizuna no Tasuki', 'SR'],
+      ['Korrina\'s Earnestness', 'SR'], ['M7 #102', 'SR'], ['M7 #103', 'SR'], ['M7 #104', 'SR'], ['M7 #105', 'SR'],
+      ['M7 #106', 'SR'], ['M7 #107', 'SR'],
+      ['Mega Absol Z ex', 'SAR'], ['Sigilyph ex', 'SAR'], ['Mega Lucario Z ex', 'SAR'], ['Mega Garchomp Z ex', 'SAR'], ['Korrina\'s Earnestness', 'SAR'],
+      ['Crasher Wake\'s Fervor', 'SAR'],
+      ['Mega Lucario Z ex', 'MUR']
+    ];
+
     const FEATURED_CHASERS = {
       M2: ['Mega Charizard X ex', 'Moltres', 'Reshiram', 'Oricorio ex', 'Ceruledge', 'Suicune', 'Mega Sharpedo ex', 'Dawn'],
-      M6: ['Mega Rayquaza', 'Mega Golisopod', 'Kyogre', 'Raikou', 'Giratina', 'Mega Golurk', 'Groudon', 'Zinnias Trust'],
-      M5: ['Mega Darkrai ex', 'Mega Zeraora ex', 'Mega Chandelure ex', 'Morpeko ex', 'Mega Excadrill ex', 'Mistys Spirit', 'Gladions Showdown', 'Gwynn'],
-      M4: ['Mega Greninja ex', 'Mega Floette ex', 'Deoxys', 'Gourgeist ex', 'Cobalion ex', 'Mega Dragalge ex', 'AZs Relaxation', 'Emma'],
+      M6: ['Mega Rayquaza', 'Mega Golisopod', 'Kyogre', 'Raikou', 'Giratina', 'Mega Golurk', 'Groudon', 'Zinnia\'s Trust'],
+      M5: ['Mega Darkrai ex', 'Mega Zeraora ex', 'Mega Chandelure ex', 'Morpeko ex', 'Mega Excadrill ex', 'Misty\'s Spirit', 'Gladion\'s Showdown', 'Gwynn'],
+      M4: ['Mega Greninja ex', 'Mega Floette ex', 'Deoxys', 'Gourgeist ex', 'Cobalion ex', 'Mega Dragalge ex', 'AZ\'s Relaxation', 'Emma'],
       M3: ['Mega Zygarde ex', 'Mega Starmie ex', 'Mega Clefable ex', 'Mega Skarmory ex', 'Meowth ex', 'Yveltal ex', 'Jacinthe', 'Lumiose City'],
-      M2a: ['Mega Dragonite ex', 'Mega Gengar ex', 'Mega Charizard X ex', 'Pikachu ex', 'Team Rockets Mewtwo ex', 'Lillies Clefairy ex', 'Reshiram ex', 'Zekrom ex'],
+      M2a: ['Mega Dragonite ex', 'Mega Gengar ex', 'Mega Charizard X ex', 'Pikachu ex', 'Team Rocket\'s Mewtwo ex', 'Lillie\'s Clefairy ex', 'Reshiram ex', 'Zekrom ex'],
       M1L: ['Mega Lucario ex', 'Mega Venusaur ex', 'Lillie', 'Mega Absol ex', 'Mega Camerupt ex', 'Mega Mawile ex', 'Riolu', 'Bulbasaur'],
-      M1S: ['Mega Gardevoir ex', 'Mega Latias ex', 'Acerolas Mischief', 'Wally', 'Mega Kangaskhan ex', 'Mega Manectric ex', 'Mega Abomasnow ex', 'Latios'],
-      M7: ['Mega Lucario Z ex', 'Mega Garchomp Z ex', 'Umbreon ex', 'Gengar ex', 'Mewtwo ex', 'Pikachu ex', 'Cinderace ex', 'Korrinas Aura']
+      M1S: ['Mega Gardevoir ex', 'Mega Latias ex', 'Acerola\'s Mischief', 'Wally', 'Mega Kangaskhan ex', 'Mega Manectric ex', 'Mega Abomasnow ex', 'Latios'],
+      M7: ['Mega Lucario Z ex', 'Mega Garchomp Z ex', 'Mega Absol Z ex', 'Mega Glimmora ex', 'Sceptile ex', 'Blastoise', 'Ninetales', 'Riolu']
     };
 
     function inferRarity(indexOneBased, regularCount, totalCards, name) {
@@ -292,11 +322,16 @@
         const chasers = FEATURED_CHASERS[set.id] || ['Mega ex'];
         const cards = [];
         for (let i = 1; i <= set.totalCards; i++) {
+          const catalogEntry = set.id === 'M7' ? M7_CATALOG[i - 1] : null;
           const isHigh = i > set.regularCount;
-          const name = isHigh
-            ? `${chasers[(i - set.regularCount - 1) % chasers.length]} (${set.code})`
-            : `${chasers[(i - 1) % chasers.length]} #${i}`;
-          const rarity = inferRarity(i, set.regularCount, set.totalCards, name);
+          const name = catalogEntry
+            ? catalogEntry[0]
+            : (isHigh
+              ? `${chasers[(i - set.regularCount - 1) % chasers.length]} (${set.code})`
+              : `${chasers[(i - 1) % chasers.length]} #${i}`);
+          const rarity = catalogEntry
+            ? catalogEntry[1]
+            : inferRarity(i, set.regularCount, set.totalCards, name);
           const prices = basePricesForRarity(rarity);
           const num = `${String(i).padStart(3, '0')}/${String(set.regularCount).padStart(3, '0')}`;
           const scanUrl = set.id === 'M7'
@@ -330,7 +365,7 @@
 
     let state = {
       tab: 'home',
-      activeSetId: 'M5',
+      activeSetId: 'M7',
       globalSearch: '',
       setSearch: '',
       ownershipFilter: 'all',
@@ -348,7 +383,7 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          state = { ...state, ...parsed };
+          state = { ...state, ...parsed, globalSearch: '', setSearch: '' };
         }
       } catch (e) {
         console.warn('Storage load error:', e);
@@ -362,7 +397,8 @@
           priceOverrides: state.priceOverrides,
           imageOverrides: state.imageOverrides,
           priceBadgeMode: state.priceBadgeMode,
-          gridCols: state.gridCols
+          gridCols: state.gridCols,
+          activeSetId: state.activeSetId
         }));
       } catch (e) {
         console.warn('Storage save error:', e);
@@ -525,6 +561,23 @@
         : 'New JP Mega sets (M1–M7) are not in TCGdex yet — direct Cardmarket/PSA links & 1:1 price editor are active.');
     }
 
+    function refreshActiveGridOnly() {
+      if (state.tab === 'set') {
+        const grid = document.getElementById('setCardsGrid');
+        const countEl = document.getElementById('setFilteredCount');
+        const set = MEGA_SETS.find(s => s.id === state.activeSetId) || MEGA_SETS[0];
+        const filtered = getFilteredSetCards(set);
+        if (grid) grid.innerHTML = filtered.map(c => renderCardTile(c, false)).join('');
+        if (countEl) countEl.textContent = `${filtered.length} shown`;
+      } else if (state.tab === 'home' && state.globalSearch.trim().length >= 2) {
+        const container = document.getElementById('globalSearchResultsGrid');
+        const label = document.getElementById('globalSearchCount');
+        const matching = getGlobalSearchMatches(state.globalSearch.trim());
+        if (container) container.innerHTML = matching.slice(0, 120).map(c => renderCardTile(c, true)).join('');
+        if (label) label.textContent = `Results for "${state.globalSearch.trim()}" (${matching.length})`;
+      }
+    }
+
     function toggleBookmark(cardId, event) {
       if (event) event.stopPropagation();
       if (state.owned[cardId]) delete state.owned[cardId];
@@ -596,23 +649,58 @@
       state.setSearch = '';
       state.ownershipFilter = 'all';
       state.rarityFilter = 'ALL';
+      saveState();
       window.scrollTo({ top: 0, behavior: 'smooth' });
       render();
     }
 
+    function getGlobalSearchMatches(q) {
+      const lower = q.toLowerCase();
+      const matching = [];
+      MEGA_SETS.forEach(s => s.cards.forEach(c => {
+        if (
+          c.name.toLowerCase().includes(lower) ||
+          c.num.toLowerCase().includes(lower) ||
+          c.rarity.toLowerCase().includes(lower) ||
+          s.name.toLowerCase().includes(lower) ||
+          s.code.toLowerCase().includes(lower)
+        ) {
+          matching.push(c);
+        }
+      }));
+      return matching;
+    }
+
     function handleGlobalSearch(val) {
-      state.globalSearch = val.trim();
+      const prevLen = state.globalSearch.trim().length;
+      state.globalSearch = val;
+      const trimmed = val.trim();
       const btn = document.getElementById('clearGlobalSearchBtn');
-      if (state.globalSearch) btn.classList.remove('hidden');
+      if (trimmed) btn.classList.remove('hidden');
       else btn.classList.add('hidden');
-      render();
+
+      if (trimmed.length >= 2 && prevLen >= 2 && state.tab === 'home' && document.getElementById('globalSearchResultsGrid')) {
+        refreshActiveGridOnly();
+      } else if (trimmed.length >= 2 || prevLen >= 2) {
+        if (trimmed.length >= 2) state.tab = 'home';
+        render();
+      }
     }
 
     function clearGlobalSearch() {
       state.globalSearch = '';
-      document.getElementById('globalSearchInput').value = '';
+      const inp = document.getElementById('globalSearchInput');
+      if (inp) {
+        inp.value = '';
+        inp.focus();
+      }
       document.getElementById('clearGlobalSearchBtn').classList.add('hidden');
       render();
+    }
+
+    function handleSetSearch(val) {
+      state.setSearch = val;
+      refreshActiveGridOnly();
     }
 
     function setOwnershipFilter(filter) {
@@ -884,24 +972,19 @@
       const totalOwnedAll = Object.keys(state.owned).length;
       const totalValueDkk = MEGA_SETS.reduce((acc, s) => acc + s.cards.reduce((sum, c) => sum + getOwnedCardValueDkk(c), 0), 0);
 
-      if (state.globalSearch.length >= 2) {
-        const q = state.globalSearch.toLowerCase();
-        const matching = [];
-        MEGA_SETS.forEach(s => s.cards.forEach(c => {
-          if (c.name.toLowerCase().includes(q) || c.num.toLowerCase().includes(q) || s.name.toLowerCase().includes(q) || s.code.toLowerCase().includes(q)) {
-            matching.push(c);
-          }
-        }));
+      const trimmedSearch = state.globalSearch.trim();
+      if (trimmedSearch.length >= 2) {
+        const matching = getGlobalSearchMatches(trimmedSearch);
         return `
           <div class="space-y-4">
-            <div class="flex items-center justify-between">
-              <h1 class="text-lg font-extrabold text-white">Results for "${state.globalSearch}" (${matching.length})</h1>
+            <div class="flex items-center justify-between gap-2">
+              <h1 id="globalSearchCount" class="text-lg font-extrabold text-white">Results for "${trimmedSearch}" (${matching.length})</h1>
               <div class="flex items-center gap-1 bg-mpCard p-1 rounded-xl border border-mpBorder">
                 <button onclick="setPriceBadgeMode('raw')" class="px-2.5 py-1 rounded-lg text-xs font-bold ${state.priceBadgeMode === 'raw' ? 'bg-mpGold text-black' : 'text-mpMuted'}">Raw €</button>
                 <button onclick="setPriceBadgeMode('psa10')" class="px-2.5 py-1 rounded-lg text-xs font-bold ${state.priceBadgeMode === 'psa10' ? 'bg-mpGold text-black' : 'text-mpMuted'}">PSA 10 $</button>
               </div>
             </div>
-            <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-2.5 sm:gap-3.5">
+            <div id="globalSearchResultsGrid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-2.5 sm:gap-3.5">
               ${matching.slice(0, 120).map(c => renderCardTile(c, true)).join('')}
             </div>
           </div>
@@ -973,13 +1056,7 @@
       `;
     }
 
-    function renderSetView() {
-      const set = MEGA_SETS.find(s => s.id === state.activeSetId) || MEGA_SETS[0];
-      const ownedCount = set.cards.filter(c => !!state.owned[c.id]).length;
-      const totalCount = set.cards.length;
-      const masterRawEur = set.cards.reduce((sum, c) => sum + getCardEffective(c).rawEur, 0);
-      const ownedDkk = set.cards.reduce((sum, c) => sum + getOwnedCardValueDkk(c), 0);
-
+    function getFilteredSetCards(set) {
       let filtered = set.cards.map(getCardEffective);
       if (state.ownershipFilter === 'owned') filtered = filtered.filter(c => !!state.owned[c.id]);
       else if (state.ownershipFilter === 'missing') filtered = filtered.filter(c => !state.owned[c.id]);
@@ -988,13 +1065,28 @@
 
       if (state.setSearch.trim()) {
         const q = state.setSearch.trim().toLowerCase();
-        filtered = filtered.filter(c => c.name.toLowerCase().includes(q) || c.num.toLowerCase().includes(q));
+        filtered = filtered.filter(c =>
+          c.name.toLowerCase().includes(q) ||
+          c.num.toLowerCase().includes(q) ||
+          c.rarity.toLowerCase().includes(q)
+        );
       }
 
       if (state.sortBy === 'price-desc') filtered.sort((a, b) => (state.priceBadgeMode === 'psa10' ? b.psa10Usd - a.psa10Usd : b.rawEur - a.rawEur));
       else if (state.sortBy === 'price-asc') filtered.sort((a, b) => (state.priceBadgeMode === 'psa10' ? a.psa10Usd - b.psa10Usd : a.rawEur - b.rawEur));
       else if (state.sortBy === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name));
       else filtered.sort((a, b) => a.index - b.index);
+
+      return filtered;
+    }
+
+    function renderSetView() {
+      const set = MEGA_SETS.find(s => s.id === state.activeSetId) || MEGA_SETS[0];
+      const ownedCount = set.cards.filter(c => !!state.owned[c.id]).length;
+      const totalCount = set.cards.length;
+      const masterRawEur = set.cards.reduce((sum, c) => sum + getCardEffective(c).rawEur, 0);
+      const ownedDkk = set.cards.reduce((sum, c) => sum + getOwnedCardValueDkk(c), 0);
+      const filtered = getFilteredSetCards(set);
 
       const gridClass = state.gridCols === 2
         ? 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4'
@@ -1055,7 +1147,7 @@
           </div>
 
           <div class="flex flex-col sm:flex-row gap-2">
-            <input type="text" value="${state.setSearch}" oninput="state.setSearch = this.value; render();" placeholder="Search ${set.name} by name or #..." class="flex-1 bg-mpCard border border-mpBorder focus:border-mpGold rounded-full px-4 py-2 text-xs sm:text-sm text-white placeholder-mpMuted outline-none" />
+            <input id="setSearchInput" type="text" value="${state.setSearch}" oninput="handleSetSearch(this.value)" placeholder="Search ${set.name} by name or #..." class="flex-1 bg-mpCard border border-mpBorder focus:border-mpGold rounded-full px-4 py-2 text-xs sm:text-sm text-white placeholder-mpMuted outline-none" />
             <div class="flex items-center gap-2 justify-between sm:justify-end">
               <div class="flex items-center bg-mpCard p-1 rounded-full border border-mpBorder">
                 <button onclick="setPriceBadgeMode('raw')" class="px-3 py-1 rounded-full text-xs font-bold ${state.priceBadgeMode === 'raw' ? 'bg-mpGold text-black' : 'text-mpMuted'}">Raw €</button>
@@ -1072,6 +1164,7 @@
               <button onclick="setOwnershipFilter('all')" class="px-3 py-1.5 rounded-full text-xs font-bold border ${state.ownershipFilter === 'all' ? 'bg-white text-black border-white' : 'bg-mpCard text-mpMuted border-mpBorder'}">All (${totalCount})</button>
               <button onclick="setOwnershipFilter('owned')" class="px-3 py-1.5 rounded-full text-xs font-bold border ${state.ownershipFilter === 'owned' ? 'bg-mpGold text-black border-mpGold' : 'bg-mpCard text-mpMuted border-mpBorder'}">Owned (${ownedCount})</button>
               <button onclick="setOwnershipFilter('missing')" class="px-3 py-1.5 rounded-full text-xs font-bold border ${state.ownershipFilter === 'missing' ? 'bg-red-500/20 text-red-300 border-red-500/40' : 'bg-mpCard text-mpMuted border-mpBorder'}">Missing (${totalCount - ownedCount})</button>
+              <span id="setFilteredCount" class="text-[11px] font-mono text-mpMuted pl-1">${filtered.length} shown</span>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               <select onchange="state.rarityFilter = this.value; render();" class="bg-mpCard border border-mpBorder rounded-full px-3 py-1.5 text-xs font-semibold text-white outline-none">
@@ -1092,7 +1185,7 @@
             </div>
           </div>
 
-          <div class="grid ${gridClass} gap-2.5 sm:gap-3.5">
+          <div id="setCardsGrid" class="grid ${gridClass} gap-2.5 sm:gap-3.5">
             ${filtered.map(c => renderCardTile(c, false)).join('')}
           </div>
 
