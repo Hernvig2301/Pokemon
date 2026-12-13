@@ -320,18 +320,15 @@
       186: ['Postwick', 'U'], 187: ['Mystery Garden', 'U'], 188: ['Mine at Night', 'U'],
       190: ["Team Rocket's Factory", 'U'], 191: ['Ignition Energy', 'U'], 192: ['Prism Energy', 'U'],
       193: ["Team Rocket's Energy", 'U'],
-      // 20 Art Rares (194–213)
       194: ['Beautifly', 'AR'], 195: ['Dustox', 'AR'], 196: ['Budew', 'AR'], 197: ["Ethan's Magcargo", 'AR'],
       198: ['Numel', 'AR'], 199: ['Psyduck', 'AR', { rawEur: 15.00, psa9Usd: 26, psa10Usd: 68 }],
       200: ['Snorunt', 'AR'], 201: ['Heliolisk', 'AR'], 202: ['Misdreavus', 'AR'], 203: ['Togekiss', 'AR'],
       204: ["Hop's Trevenant", 'AR'], 205: ["Team Rocket's Mimikyu", 'AR'], 206: ["Team Rocket's Dugtrio", 'AR'],
       207: ['Medicham', 'AR'], 208: ["Cynthia's Spiritomb", 'AR'], 209: ['Galarian Obstagoon', 'AR'],
       210: ["N's Zekrom", 'AR'], 211: ['Dratini', 'AR'], 212: ['Noibat', 'AR'], 213: ['Bouffalant', 'AR'],
-      // 9 Super Rares (214–222)
       214: ["N's PP Up", 'SR'], 215: ['Ultra Ball', 'SR'], 216: ['Night Stretcher', 'SR'],
       217: ['Mega Signal', 'SR'], 218: ['Power Protein', 'SR'], 219: ['Canari', 'SR'],
       220: ['Surfer', 'SR'], 221: ['Anthea & Concordia', 'SR'], 222: ['Jamming Tower', 'SR'],
-      // 10 Mega Attack Rares (223–232)
       223: ['Mega Charizard X ex', 'MA', { rawEur: 39.00, psa9Usd: 62, psa10Usd: 155 }],
       224: ['Mega Froslass ex', 'MA', { rawEur: 8.50, psa9Usd: 20, psa10Usd: 48 }],
       225: ['Mega Eelektross ex', 'MA', { rawEur: 8.50, psa9Usd: 20, psa10Usd: 48 }],
@@ -342,7 +339,6 @@
       230: ['Mega Gengar ex', 'MA', { rawEur: 31.00, psa9Usd: 52, psa10Usd: 130 }],
       231: ['Mega Scrafty ex', 'MA', { rawEur: 8.50, psa9Usd: 20, psa10Usd: 48 }],
       232: ['Mega Dragonite ex', 'MA', { rawEur: 16.50, psa9Usd: 32, psa10Usd: 82 }],
-      // 17 Special Art Rares (233–249)
       233: ['Mega Froslass ex', 'SAR', { rawEur: 25.00, psa9Usd: 42, psa10Usd: 98 }],
       234: ['Pikachu ex', 'SAR', { rawEur: 215.00, psa9Usd: 280, psa10Usd: 640 }],
       235: ['Mega Eelektross ex', 'SAR', { rawEur: 14.00, psa9Usd: 28, psa10Usd: 68 }],
@@ -360,14 +356,48 @@
       247: ["Iris's Fighting Spirit", 'SAR', { rawEur: 21.00, psa9Usd: 38, psa10Usd: 90 }],
       248: ['Canari', 'SAR', { rawEur: 32.00, psa9Usd: 50, psa10Usd: 120 }],
       249: ['Surfer', 'SAR', { rawEur: 11.00, psa9Usd: 24, psa10Usd: 56 }],
-      // 1 Mega Ultra Rare (250)
       250: ['Mega Dragonite ex', 'MUR', { rawEur: 225.00, psa9Usd: 290, psa10Usd: 680 }]
+    };
+
+    // M5 (Abyss Eye) verified entries: index -> [name, rarity]
+    const M5_KNOWN = {
+      1: ['Tropius', 'C'], 2: ['Grubbin', 'C'], 3: ['Fomantis', 'C'], 4: ['Lurantis ex', 'RR'],
+      5: ['Poltchageist', 'C'], 6: ['Sinistcha', 'U'], 11: ['Armarouge', 'R'], 12: ['Goldeen', 'C'],
+      13: ['Seaking', 'U'], 14: ['Wailmer', 'C'], 15: ['Wailord ex', 'RR'], 19: ['Primarina', 'R'],
+      22: ['Electrike', 'C'], 23: ['Manectric', 'U'], 24: ['Charjabug', 'C'], 25: ['Vikavolt', 'U'],
+      26: ['Mega Zeraora ex', 'RR'], 27: ['Miraidon', 'U'], 28: ['Slowpoke', 'C'], 29: ['Slowbro', 'U'],
+      30: ['Jynx', 'C'], 33: ['Spiritomb', 'R'], 34: ['Litwick', 'C'], 35: ['Lampent', 'C'],
+      36: ['Mega Chandelure ex', 'RR'], 37: ['Dhelmise', 'U'], 38: ['Marshadow', 'U'], 39: ['Annihilape', 'U'],
+      43: ['Rampardos ex', 'RR'], 44: ['Drilbur', 'C'], 45: ['Koraidon', 'U'], 46: ['Mega Darkrai ex', 'RR'],
+      48: ['Mandibuzz', 'C'], 49: ['Inkay', 'C'], 50: ['Malamar', 'U'], 51: ['Nickit', 'C'],
+      53: ['Morpeko ex', 'RR'], 57: ['Chi-Yu', 'R'], 60: ['Bastiodon', 'R'], 61: ['Bronzor', 'C'],
+      62: ['Bronzong', 'U'], 63: ['Mega Excadrill ex', 'RR'], 64: ['Pikipek', 'C'], 65: ['Trumbeak', 'C'],
+      68: ['Silvally', 'R'], 69: ['Bombirdier', 'C'], 70: ['Dark Bell', 'U'], 71: ['Antique Skull Fossil', 'C'],
+      72: ['Antique Shield Fossil', 'C'], 73: ['Tremendous Bomb', 'U'], 74: ['Backtrack Badge', 'U'],
+      75: ["Misty's Vitality", 'U'], 76: ["Gladion's Final Battle", 'U'], 80: ['Voltaic Lightning Energy', 'R'],
+      81: ['Shadowy Darkness Energy', 'R'],
+      // 12 Art Rares (082–093)
+      82: ['Fomantis', 'AR'], 83: ['Armarouge', 'AR'], 84: ['Goldeen', 'AR'], 85: ['Primarina', 'AR'],
+      86: ['Manectric', 'AR'], 87: ['Slowbro', 'AR'], 88: ['Dhelmise', 'AR'], 89: ['Thievul', 'AR'],
+      90: ['Zarude', 'AR'], 91: ['Bastiodon', 'AR'], 92: ['Toucannon', 'AR'], 93: ['Silvally', 'AR'],
+      // 18 Super Rares (094–111)
+      94: ['Lurantis ex', 'SR'], 95: ['Wailord ex', 'SR'], 96: ['Mega Zeraora ex', 'SR'],
+      97: ['Mega Chandelure ex', 'SR'], 98: ['Rampardos ex', 'SR'], 99: ['Mega Darkrai ex', 'SR'],
+      100: ['Morpeko ex', 'SR'], 101: ['Mega Excadrill ex', 'SR'], 102: ['Iron Defender', 'SR'],
+      103: ['Energy Switch', 'SR'], 104: ['Crushing Hammer', 'SR'], 105: ['Dark Bell', 'SR'],
+      106: ['Tremendous Bomb', 'SR'], 107: ['Brave Bangle', 'SR'], 108: ["Misty's Vitality", 'SR'],
+      109: ["Gladion's Final Battle", 'SR'], 110: ['Rust Syndicate Grunt', 'SR'], 111: ['Gwynn', 'SR'],
+      // 6 Special Art Rares (112–117)
+      112: ['Mega Zeraora ex', 'SAR'], 113: ['Mega Chandelure ex', 'SAR'], 114: ['Mega Darkrai ex', 'SAR'],
+      115: ['Morpeko ex', 'SAR'], 116: ["Gladion's Final Battle", 'SAR'], 117: ['Gwynn', 'SAR'],
+      // 1 Mega Ultra Rare (118)
+      118: ['Mega Darkrai ex', 'MUR']
     };
 
     const FEATURED_CHASERS = {
       M2: ['Mega Charizard X ex', 'Moltres', 'Reshiram', 'Oricorio ex', 'Ceruledge', 'Suicune', 'Mega Sharpedo ex', 'Dawn'],
       M6: ['Mega Rayquaza', 'Mega Golisopod', 'Kyogre', 'Raikou', 'Giratina', 'Mega Golurk', 'Groudon', "Zinnia's Trust"],
-      M5: ['Mega Darkrai ex', 'Mega Zeraora ex', 'Mega Chandelure ex', 'Morpeko ex', 'Mega Excadrill ex', "Misty's Spirit", "Gladion's Showdown", 'Gwynn'],
+      M5: ['Mega Darkrai ex', 'Mega Zeraora ex', 'Mega Chandelure ex', 'Morpeko ex', 'Mega Excadrill ex', "Misty's Vitality", "Gladion's Final Battle", 'Gwynn'],
       M4: ['Mega Greninja ex', 'Mega Floette ex', 'Deoxys', 'Gourgeist ex', 'Cobalion ex', 'Mega Dragalge ex', "AZ's Relaxation", 'Emma'],
       M3: ['Mega Zygarde ex', 'Mega Starmie ex', 'Mega Clefable ex', 'Mega Skarmory ex', 'Meowth ex', 'Yveltal ex', 'Jacinthe', 'Lumiose City'],
       M2a: ['Mega Dragonite ex', 'Mega Gengar ex', 'Mega Charizard X ex', 'Pikachu ex', "Team Rocket's Mewtwo ex", "Lillie's Clefairy ex", 'Reshiram ex', 'Zekrom ex'],
@@ -408,7 +438,7 @@
     }
 
     function buildSets() {
-      const SETS_WITH_SCANS = new Set(['M7', 'M2a']);
+      const SETS_WITH_SCANS = new Set();
       MEGA_SETS.forEach(set => {
         const chasers = FEATURED_CHASERS[set.id] || ['Mega ex'];
         const cards = [];
@@ -422,11 +452,14 @@
             name = M2A_KNOWN[i][0];
             rarity = M2A_KNOWN[i][1];
             customPrices = M2A_KNOWN[i][2] || null;
+          } else if (set.id === 'M5' && M5_KNOWN[i]) {
+            name = M5_KNOWN[i][0];
+            rarity = M5_KNOWN[i][1];
           } else {
             const isHigh = i > set.regularCount;
             name = isHigh
               ? `${chasers[(i - set.regularCount - 1) % chasers.length]} (${set.code})`
-              : (set.id === 'M2a' ? `M2a #${i}` : `${chasers[(i - 1) % chasers.length]} #${i}`);
+              : ((set.id === 'M2a' || set.id === 'M5') ? `${set.code} #${i}` : `${chasers[(i - 1) % chasers.length]} #${i}`);
             rarity = inferRarity(i, set.regularCount, set.totalCards, name);
           }
 
@@ -460,7 +493,7 @@
 
     let state = {
       tab: 'home',
-      activeSetId: 'M2a',
+      activeSetId: 'M5',
       globalSearch: '',
       setSearch: '',
       ownershipFilter: 'all',
@@ -575,16 +608,8 @@
     }
 
     function renderCardArtwork(card, set) {
-      if (card.imageUrl) {
-        return `
-          <img src="${card.imageUrl}" loading="lazy"
-            onerror="if('${card.fallbackImageUrl}' && this.src!=='${card.fallbackImageUrl}'){this.src='${card.fallbackImageUrl}';}else{this.style.display='none';}"
-            alt="${card.name}"
-            class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200" />
-        `;
-      }
       const accent = set ? set.accent : '#F5A623';
-      return `
+      const fallbackHtml = `
         <div class="w-full h-full p-2.5 flex flex-col justify-between bg-gradient-to-b from-[#25252B] to-[#17171B] border-b border-mpBorder/60">
           <div class="flex items-center justify-between text-[9px] font-mono text-mpMuted">
             <span>${card.num}</span>
@@ -592,11 +617,24 @@
           </div>
           <div class="text-center px-1 my-auto">
             <div class="text-[11px] font-extrabold text-white leading-tight line-clamp-2">${card.name}</div>
-            <div class="text-[9px] text-mpMuted mt-1">No scan linked</div>
+            <div class="text-[9px] text-mpMuted mt-1">${card.rarity}</div>
           </div>
           <div class="text-center text-[9px] font-semibold text-mpMuted/80">JP Mega</div>
         </div>
       `;
+
+      if (card.imageUrl) {
+        return `
+          <div class="relative w-full h-full">
+            ${fallbackHtml}
+            <img src="${card.imageUrl}" loading="lazy"
+              onerror="if('${card.fallbackImageUrl}' && this.src!=='${card.fallbackImageUrl}'){this.src='${card.fallbackImageUrl}';}else{this.remove();}"
+              alt="${card.name}"
+              class="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200" />
+          </div>
+        `;
+      }
+      return fallbackHtml;
     }
 
     async function syncSetWithTCGdex(setId, silent = false) {
@@ -1135,7 +1173,7 @@
                   <div class="my-5 flex flex-col items-center text-center z-10 relative">
                     <div class="w-16 h-22 rounded-xl overflow-hidden border border-white/10 shadow-lg mb-3 bg-mpBg">
                       ${cover.imageUrl
-                        ? `<img src="${cover.imageUrl}" onerror="this.style.display='none'" alt="${set.name}" class="w-full h-full object-cover" />`
+                        ? `<img src="${cover.imageUrl}" onerror="this.remove()" alt="${set.name}" class="w-full h-full object-cover" />`
                         : `<div class="w-full h-full flex items-center justify-center font-black text-xs" style="color:${set.accent}">${set.code}</div>`
                       }
                     </div>
