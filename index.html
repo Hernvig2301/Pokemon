@@ -247,7 +247,74 @@
         galleryUrl: 'https://www.pokecardex.com/en/series/jp/M7',
         tcgdexCandidates: ['M7', 'm7'],
         cards: []
+      },
+      {
+        id: 'MIMIKYU',
+        code: 'MIM',
+        name: 'Mimikyu Collection',
+        jpName: 'ミミッキュコレクション',
+        regularCount: 50,
+        totalCards: 50,
+        releaseDate: 'Custom Tag',
+        accent: '#FACC15',
+        badgeBg: 'from-yellow-500/30 to-purple-500/20',
+        galleryUrl: 'https://tcgrepublic.com/product/tag_page.html?p=1&tags=10182',
+        tcgdexCandidates: [],
+        cards: []
       }
+    ];
+
+    const MIMIKYU_CATALOG = [
+      { name: 'Mimikyu', number: '289/SM-P', variant: 'P', rarity: 'P', src: 'https://tcgrepublic.com/media/binary/000/076/096/76096.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '198/SM-P', variant: 'Sealed', rarity: 'P', src: 'https://tcgrepublic.com/media/binary/000/218/139/218139.jpg.l2_thumbnail.jpg' },
+      { name: 'ゲンガー＆ミミッキュGX', number: '103/095', variant: 'SR Foil', rarity: 'SR', src: 'https://tcgrepublic.com/media/binary/000/078/380/78380.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '198/SM-P', variant: 'P', rarity: 'P', src: 'https://tcgrepublic.com/media/binary/000/263/502/263502.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '198/SM-P', variant: 'P', rarity: 'P', src: 'https://tcgrepublic.com/media/binary/000/075/987/75987.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu GX', number: '010/026', variant: 'Foil', rarity: 'RR', src: 'https://tcgrepublic.com/media/binary/000/087/530/87530.jpg.l2_thumbnail.jpg' },
+      { name: 'ゲンガー＆ミミッキュGX', number: '113/095', variant: 'HR Foil', rarity: 'UR', src: 'https://tcgrepublic.com/media/binary/000/078/390/78390.jpg.l2_thumbnail.jpg' },
+      { name: 'ゲンガー＆ミミッキュGX', number: '102/095', variant: 'SR Foil', rarity: 'SR', src: 'https://tcgrepublic.com/media/binary/000/078/381/78381.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '009/SM-P', variant: 'P', rarity: 'P', src: 'https://tcgrepublic.com/media/binary/000/075/976/75976.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu GX', number: '060/050', variant: 'HR Foil', rarity: 'UR', src: 'https://tcgrepublic.com/media/binary/000/199/767/199767.jpg.l2_thumbnail.jpg' },
+      { name: 'ゲンガー＆ミミッキュGX', number: '038/095', variant: 'RR Foil', rarity: 'RR', src: 'https://tcgrepublic.com/media/binary/000/078/370/78370.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '009/SM-P', variant: 'P Foil', rarity: 'P', src: 'https://tcgrepublic.com/media/binary/000/244/157/244157.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '058/049', variant: 'CHR Foil', rarity: 'AR', src: 'https://tcgrepublic.com/media/binary/000/077/709/77709.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu GX', number: '054/050', variant: 'SR Foil', rarity: 'SR', src: 'https://tcgrepublic.com/media/binary/000/183/422/183422.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu VMAX', number: '234/184', variant: 'CSR Foil', rarity: 'SAR', src: 'https://tcgrepublic.com/media/binary/000/250/216/250216.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '264/SM-P', variant: 'P', rarity: 'P', src: 'https://tcgrepublic.com/media/binary/000/076/121/76121.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu V', number: '233/184', variant: 'CSR Foil', rarity: 'SAR', src: 'https://tcgrepublic.com/media/binary/000/250/218/250218.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '264/SM-P', variant: 'P', rarity: 'P', src: 'https://tcgrepublic.com/media/binary/000/232/235/232235.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '294/SM-P', variant: 'P', rarity: 'P', src: 'https://tcgrepublic.com/media/binary/000/180/800/180800.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu V', number: '073/070', variant: 'SR Foil', rarity: 'SR', src: 'https://tcgrepublic.com/media/binary/000/189/122/189122.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '341/190', variant: 'AR Foil', rarity: 'AR', src: 'https://tcgrepublic.com/media/binary/000/500/378/500378.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '095/150', variant: 'Mirror card', rarity: 'R', src: 'https://tcgrepublic.com/media/binary/000/080/499/80499.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '294/SM-P', variant: 'P', rarity: 'P', src: 'https://tcgrepublic.com/media/binary/000/076/091/76091.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '265/190', variant: 'S Foil', rarity: 'SR', src: 'https://tcgrepublic.com/media/binary/000/500/520/500520.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '043/114', variant: 'Foil', rarity: 'R', src: 'https://tcgrepublic.com/media/binary/000/080/832/80832.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '020/050', variant: 'R Foil', rarity: 'R', src: 'https://tcgrepublic.com/media/binary/000/079/786/79786.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu GX', number: '038/050', variant: 'RR Foil', rarity: 'RR', src: 'https://tcgrepublic.com/media/binary/000/078/615/78615.jpg.l2_thumbnail.jpg' },
+      { name: "Team Rocket's Mimikyu", number: '079/193', variant: 'Team Rocket Mirror', rarity: 'R', src: 'https://tcgrepublic.com/media/binary/000/728/208/728208.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu VMAX', number: '077/184', variant: 'RRR Foil', rarity: 'RR', src: 'https://tcgrepublic.com/media/binary/000/250/183/250183.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu V', number: '197/414', variant: 'Regular', rarity: 'RR', src: 'https://tcgrepublic.com/media/binary/000/253/780/253780.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '028/049', variant: 'C', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/077/663/77663.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '063/173', variant: 'Regular', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/080/192/80192.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu ex', number: '054/175', variant: 'Foil', rarity: 'RR', src: 'https://tcgrepublic.com/media/binary/000/615/623/615623.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '006/021', variant: 'Regular', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/704/949/704949.jpg.l2_thumbnail.jpg' },
+      { name: "Team Rocket's Mimikyu", number: '205/193', variant: 'AR Foil', rarity: 'AR', src: 'https://tcgrepublic.com/media/binary/000/728/641/728641.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu ex', number: '006/023', variant: 'Foil', rarity: 'RR', src: 'https://tcgrepublic.com/media/binary/000/379/082/379082.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '088/190', variant: 'Foil', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/500/396/500396.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '051/131', variant: 'Regular', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/087/436/87436.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '063/173', variant: 'Mirror card', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/080/191/80191.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu V', number: '076/184', variant: 'RR Foil', rarity: 'RR', src: 'https://tcgrepublic.com/media/binary/000/250/246/250246.jpg.l2_thumbnail.jpg' },
+      { name: "Team Rocket's Mimikyu", number: '079/193', variant: 'Psychic Energy Mirror', rarity: 'R', src: 'https://tcgrepublic.com/media/binary/000/728/209/728209.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu V', number: '027/070', variant: 'RR Foil', rarity: 'RR', src: 'https://tcgrepublic.com/media/binary/000/189/111/189111.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '050/100', variant: 'U', rarity: 'U', src: 'https://tcgrepublic.com/media/binary/000/319/562/319562.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '034/071', variant: 'R Foil', rarity: 'R', src: 'https://tcgrepublic.com/media/binary/000/407/966/407966.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '008/022', variant: 'Regular', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/592/573/592573.jpg.l2_thumbnail.jpg' },
+      { name: "Team Rocket's Mimikyu", number: '341/742', variant: 'Regular', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/734/106/734106.jpg.l2_thumbnail.jpg' },
+      { name: "Team Rocket's Mimikyu", number: '042/098', variant: 'U', rarity: 'U', src: 'https://tcgrepublic.com/media/binary/000/661/466/661466.jpg.l2_thumbnail.jpg' },
+      { name: "Team Rocket's Mimikyu", number: '079/193', variant: 'Regular', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/727/764/727764.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '095/150', variant: 'Regular', rarity: 'R', src: 'https://tcgrepublic.com/media/binary/000/080/500/80500.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '042/100', variant: 'U', rarity: 'U', src: 'https://tcgrepublic.com/media/binary/000/075/515/75515.jpg.l2_thumbnail.jpg' }
     ];
 
     const M7_CATALOG = [
@@ -778,12 +845,36 @@
         case 'RR':  return { rawEur: 2.20,   psa9Usd: 12,  psa10Usd: 28 };
         case 'R':   return { rawEur: 0.65,   psa9Usd: 9,   psa10Usd: 22 };
         case 'U':   return { rawEur: 0.30,   psa9Usd: 8,   psa10Usd: 18 };
+        case 'P':   return { rawEur: 4.50,   psa9Usd: 14,  psa10Usd: 36 };
         default:    return { rawEur: 0.20,   psa9Usd: 7,   psa10Usd: 16 };
       }
     }
 
     function buildSets() {
       MEGA_SETS.forEach(set => {
+        if (set.id === 'MIMIKYU') {
+          const cards = MIMIKYU_CATALOG.map((item, idx) => {
+            const i = idx + 1;
+            const cardId = `MIMIKYU-${i}`;
+            const prices = BUILTIN_PRICE_OVERRIDES[cardId] || basePricesForRarity(item.rarity);
+            return {
+              id: cardId,
+              setId: set.id,
+              index: i,
+              num: `${String(i).padStart(2, '0')}/50 • ${item.number}`,
+              name: item.variant && item.variant !== 'Regular' ? `${item.name} (${item.variant})` : item.name,
+              rarity: item.rarity,
+              imageUrl: item.src,
+              fallbackImageUrl: item.src,
+              ...prices
+            };
+          });
+          set.totalCards = cards.length;
+          set.regularCount = cards.length;
+          set.cards = cards;
+          return;
+        }
+
         const cdnFolder = set.code.toUpperCase();
         const knownMap = SET_KNOWN_MAPS[set.id] || null;
         const cards = [];
@@ -1149,6 +1240,7 @@
         case 'SR':  return 'bg-sky-500/20 text-sky-300 border-sky-500/40';
         case 'AR':  return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
         case 'RR':  return 'bg-purple-500/20 text-purple-300 border-purple-500/40';
+        case 'P':   return 'bg-yellow-400/20 text-yellow-200 border-yellow-400/40';
         default:    return 'bg-white/5 text-mpMuted border-white/10';
       }
     }
@@ -1207,6 +1299,10 @@
     async function syncSetWithTCGdex(setId, silent = false) {
       const set = MEGA_SETS.find(s => s.id === setId);
       if (!set) return false;
+      if (!set.tcgdexCandidates || set.tcgdexCandidates.length === 0) {
+        if (!silent) showToast(`${set.name} bruger brugerdefinerede kort og redigeres 1:1.`);
+        return false;
+      }
       if (!silent) showToast(`Henter Cardmarket-priser fra TCGdex for ${set.name} (${set.code})...`);
 
       for (const candidate of set.tcgdexCandidates) {
@@ -1271,7 +1367,7 @@
     }
 
     async function syncAllSetsWithTCGdex() {
-      showToast('Henter live Cardmarket-priser fra TCGdex på alle 9 sæt (tager ca. 10 sek.)...');
+      showToast('Henter live Cardmarket-priser fra TCGdex på sætene (tager ca. 10 sek.)...');
       let count = 0;
       for (const s of MEGA_SETS) {
         if (await syncSetWithTCGdex(s.id, true)) count++;
@@ -1737,7 +1833,7 @@
         <div class="space-y-6">
           <div class="bg-mpCard border border-mpBorder rounded-3xl p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <div class="text-xs font-bold uppercase tracking-wider text-mpGold">Japanese Mega Evolution Era • 9 Sets</div>
+              <div class="text-xs font-bold uppercase tracking-wider text-mpGold">Japanese Mega Evolution Era • ${MEGA_SETS.length} Sets</div>
               <h1 class="text-2xl sm:text-3xl font-black text-white mt-1">Mega Sets</h1>
               <p class="text-xs sm:text-sm text-mpMuted mt-1">Track owned vs. missing cards, Cardmarket Raw (€) and PriceCharting / eBay PSA prices.</p>
             </div>
@@ -1758,7 +1854,7 @@
           </div>
 
           <div class="flex items-center justify-between">
-            <h2 class="text-lg font-extrabold text-white">Mega</h2>
+            <h2 class="text-lg font-extrabold text-white">Mega & Special Collections</h2>
             <span class="text-xs font-semibold text-mpMuted">Total <strong class="text-white">${totalCardsAll}</strong></span>
           </div>
 
@@ -1766,7 +1862,7 @@
             ${MEGA_SETS.map(set => {
               const ownedCount = set.cards.filter(c => !!state.owned[c.id]).length;
               const total = set.cards.length;
-              const cover = getCardEffective(set.cards[total - 1] || set.cards[0]);
+              const cover = getCardEffective(set.id === 'MIMIKYU' ? set.cards[0] : (set.cards[total - 1] || set.cards[0]));
               const masterEur = set.cards.reduce((sum, c) => sum + getCardEffective(c).rawEur, 0);
 
               return `
@@ -1845,7 +1941,7 @@
               <span class="font-jp text-xs text-mpMuted hidden sm:inline">(${set.jpName})</span>
             </button>
             <div class="flex items-center gap-2">
-              <button onclick="syncSetWithTCGdex('${set.id}')" class="px-3 py-1.5 rounded-full bg-mpCard hover:bg-mpElevated border border-mpBorder text-xs font-semibold text-emerald-400">↻ Sync TCGdex</button>
+              ${set.tcgdexCandidates.length > 0 ? `<button onclick="syncSetWithTCGdex('${set.id}')" class="px-3 py-1.5 rounded-full bg-mpCard hover:bg-mpElevated border border-mpBorder text-xs font-semibold text-emerald-400">↻ Sync TCGdex</button>` : ''}
               <button onclick="setOwnershipFilter(state.ownershipFilter === 'owned' ? 'all' : 'owned')" class="px-3 py-1.5 rounded-full text-xs font-bold border ${state.ownershipFilter === 'owned' ? 'bg-mpGold text-black border-mpGold' : 'bg-mpCard text-mpGold border-mpBorder'}">Owned</button>
             </div>
           </div>
@@ -1918,6 +2014,7 @@
                 <option value="SR" ${state.rarityFilter === 'SR' ? 'selected' : ''}>SR</option>
                 <option value="AR" ${state.rarityFilter === 'AR' ? 'selected' : ''}>AR</option>
                 <option value="RR" ${state.rarityFilter === 'RR' ? 'selected' : ''}>RR</option>
+                <option value="P" ${state.rarityFilter === 'P' ? 'selected' : ''}>Promo (P)</option>
               </select>
               <select onchange="state.sortBy = this.value; render();" class="bg-mpCard border border-mpBorder rounded-full px-3 py-1.5 text-xs font-semibold text-white outline-none">
                 <option value="num" ${state.sortBy === 'num' ? 'selected' : ''}># Number</option>
@@ -1933,7 +2030,7 @@
           </div>
 
           <div class="pt-4 flex items-center justify-between flex-wrap gap-2 border-t border-mpBorder">
-            <a href="${set.galleryUrl}" target="_blank" rel="noopener" class="text-xs font-semibold text-mpMuted hover:text-mpGold">Open ${set.name} gallery ↗</a>
+            <a href="${set.galleryUrl}" target="_blank" rel="noopener" class="text-xs font-semibold text-mpMuted hover:text-mpGold">Open ${set.name} source ↗</a>
             <div class="flex items-center gap-2">
               <button onclick="markAllInSet('${set.id}', true)" class="px-3 py-1.5 rounded-full bg-mpCard hover:bg-mpElevated border border-mpBorder text-xs font-semibold text-white">Mark All Owned</button>
               <button onclick="markAllInSet('${set.id}', false)" class="px-3 py-1.5 rounded-full bg-mpCard hover:bg-mpElevated border border-mpBorder text-xs font-semibold text-red-400">Clear Set</button>
@@ -1953,7 +2050,7 @@
           <div class="flex items-center justify-between">
             <div>
               <h1 class="text-2xl font-black text-white">My Collection</h1>
-              <p class="text-xs sm:text-sm text-mpMuted">${ownedCards.length} owned cards across your 9 Japanese Mega sets</p>
+              <p class="text-xs sm:text-sm text-mpMuted">${ownedCards.length} owned cards across your ${MEGA_SETS.length} sets</p>
             </div>
             <div class="flex items-center bg-mpCard p-1 rounded-full border border-mpBorder">
               <button onclick="setPriceBadgeMode('raw')" class="px-3 py-1 rounded-full text-xs font-bold ${state.priceBadgeMode === 'raw' ? 'bg-mpGold text-black' : 'text-mpMuted'}">Raw €</button>
@@ -2083,7 +2180,7 @@
               <span class="text-[11px] font-semibold text-emerald-400">Aktiv</span>
             </div>
             <p class="text-xs text-mpMuted">Seneste kørsel: <strong class="text-white">${escapeAttr(lastAutoRun)}</strong>. Dine 1:1 manuelle priser på M5, M7 og øvrige kort bevares altid.</p>
-            <button onclick="syncAllSetsWithTCGdex()" class="w-full py-3 px-4 rounded-2xl bg-mpBg hover:bg-mpElevated border border-emerald-500/40 text-emerald-400 font-bold text-xs sm:text-sm">↻ Sync All 9 Mega Sets via TCGdex</button>
+            <button onclick="syncAllSetsWithTCGdex()" class="w-full py-3 px-4 rounded-2xl bg-mpBg hover:bg-mpElevated border border-emerald-500/40 text-emerald-400 font-bold text-xs sm:text-sm">↻ Sync Mega Sets via TCGdex</button>
           </div>
         </div>
       `;
