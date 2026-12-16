@@ -116,7 +116,7 @@
     </div>
   </div>
 
-  <!-- Firebase Realtime Database SDK (compat for single-file HTML) -->
+  <!-- Firebase Realtime Database SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
@@ -265,15 +265,15 @@
       ['Mawile', 'U'], ['Mega Lucario Z ex', 'RR'], ['Escavalier', 'U'], ['Togedemaru ex', 'RR'], ['Varoom', 'C'],
       ['Revavroom', 'R'], ['Orthworm', 'C'], ['Vibrava', 'C'], ['Flygon', 'U'], ['Gible', 'C'],
       ['Gabite', 'C'], ['Mega Garchomp Z ex', 'RR'], ['Drampa', 'U'], ['Meowth', 'C'], ['Persian', 'U'],
-      ['Kecleon', 'U'], ['Munchlax', 'C'], ['Regigigas', 'R'], ['Kizuna no Tasuki', 'U'], ['M7 #75', 'U'],
-      ['M7 #76', 'U'], ['M7 #77', 'U'], ['M7 #78', 'U'],
+      ['Kecleon', 'U'], ['Munchlax', 'C'], ['Regigigas', 'R'], ['Kizuna no Tasuki', 'U'], ["Korrina's Earnestness", 'U'],
+      ["Crasher Wake's Fervor", 'U'], ['Reporter', 'U'], ['Fight Arena', 'U'],
       ['Bellsprout', 'AR'], ['Ninetales', 'AR'], ['Blastoise', 'AR'], ['Buizel', 'AR'], ['Oranguru', 'AR'],
       ['Hatterene', 'AR'], ['Riolu', 'AR'], ['Hawlucha', 'AR'], ['Falinks', 'AR'], ['Glimmet', 'AR'],
       ['Persian', 'AR'], ['Regigigas', 'AR'],
       ['Sceptile ex', 'SR'], ['Floatzel ex', 'SR'], ['Mega Absol Z ex', 'SR'], ['Sigilyph ex', 'SR'], ['Mega Glimmora ex', 'SR'],
-      ['Mega Lucario Z ex', 'SR'], ['Togedemaru ex', 'SR'], ['Mega Garchomp Z ex', 'SR'], ['Pokegear 3.0', 'SR'], ['Kizuna no Tasuki', 'SR'],
-      ["Korrina's Earnestness", 'SR'], ['M7 #102', 'SR'], ['M7 #103', 'SR'], ['M7 #104', 'SR'], ['M7 #105', 'SR'],
-      ['M7 #106', 'SR'], ['M7 #107', 'SR'],
+      ['Mega Lucario Z ex', 'SR'], ['Togedemaru ex', 'SR'], ['Mega Garchomp Z ex', 'SR'], ['Pokegear 3.0', 'SR'], ['Bond Sash', 'SR'],
+      ["Korrina's Earnestness", 'SR'], ["Crasher Wake's Fervor", 'SR'], ['Reporter', 'SR'], ['Fight Arena', 'SR'], ['Telepathic Psychic Energy', 'SR'],
+      ['Shadowy Darkness Energy', 'SR'], ['Magnetic Metal Energy', 'SR'],
       ['Mega Absol Z ex', 'SAR'], ['Sigilyph ex', 'SAR'], ['Mega Lucario Z ex', 'SAR'], ['Mega Garchomp Z ex', 'SAR'], ["Korrina's Earnestness", 'SAR'],
       ["Crasher Wake's Fervor", 'SAR'],
       ['Mega Lucario Z ex', 'MUR']
@@ -342,10 +342,10 @@
       19: ['Dewgong', 'R'], 21: ['Mega Starmie ex', 'RR'], 27: ['Luxray', 'R'], 30: ['Mega Clefable ex', 'RR'],
       32: ['Espurr', 'C'], 33: ['Meowstic', 'U'], 34: ['Spritzee', 'C'], 35: ['Aromatisse', 'U'],
       36: ['Nosepass', 'C'], 37: ['Probopass', 'C'], 39: ['Hippowdon', 'U'], 40: ['Landorus', 'R'],
-      42: ['Barbaracle', 'U'], 46: ['Mega Zygarde ex', 'RR'], 52: ['Yveltal ex', 'RR'], 53: ['Chien-Pao', 'R'],
-      54: ['Mega Skarmory ex', 'RR'], 57: ['Aegislash', 'U'], 59: ['Rattata', 'C'], 60: ['Raticate', 'U'],
-      61: ['Meowth ex', 'RR'], 62: ['Snorlax', 'C'], 63: ['Bunnelby', 'C'], 64: ['Diggersby', 'U'],
-      65: ['Fletchling', 'C'], 66: ['Furfrou', 'C'], 67: ['Energy Swatter', 'U'],
+      42: ['Barbaracle', 'U'], 46: ['Mega Zygarde ex', 'RR'], 49: ['Gengar', 'C'], 52: ['Yveltal ex', 'RR'],
+      53: ['Chien-Pao', 'R'], 54: ['Mega Skarmory ex', 'RR'], 57: ['Aegislash', 'U'], 59: ['Rattata', 'C'],
+      60: ['Raticate', 'U'], 61: ['Meowth ex', 'RR'], 62: ['Snorlax', 'C'], 63: ['Bunnelby', 'C'],
+      64: ['Diggersby', 'U'], 65: ['Fletchling', 'C'], 66: ['Furfrou', 'C'], 67: ['Energy Swatter', 'U'],
       68: ['Antique Jaw Fossil', 'C'], 69: ['Antique Sail Fossil', 'C'],
       78: ['Growing Grass Energy', 'R'], 79: ['Telepathic Psychic Energy', 'R'], 80: ['Rocky Fighting Energy', 'R'],
       81: ['Spewpa', 'AR'], 94: ['Salazzle ex', 'SR'], 95: ['Mega Starmie ex', 'SR'],
@@ -473,18 +473,24 @@
     const M5_KNOWN = {
       1: ['Tropius', 'C'], 2: ['Grubbin', 'C'], 3: ['Fomantis', 'C'], 4: ['Lurantis ex', 'RR'],
       5: ['Poltchageist', 'C'], 6: ['Sinistcha', 'U'], 11: ['Armarouge', 'R'], 12: ['Goldeen', 'C'],
-      13: ['Seaking', 'U'], 14: ['Wailmer', 'C'], 15: ['Wailord ex', 'RR'], 19: ['Primarina', 'R'],
-      22: ['Electrike', 'C'], 23: ['Manectric', 'U'], 24: ['Charjabug', 'C'], 25: ['Vikavolt', 'U'],
-      26: ['Mega Zeraora ex', 'RR'], 27: ['Miraidon', 'U'], 28: ['Slowpoke', 'C'], 29: ['Slowbro', 'U'],
-      30: ['Jynx', 'C'], 33: ['Spiritomb', 'R'], 34: ['Litwick', 'C'], 35: ['Lampent', 'C'],
-      36: ['Mega Chandelure ex', 'RR'], 37: ['Dhelmise', 'U'], 38: ['Marshadow', 'U'], 39: ['Annihilape', 'U'],
-      43: ['Rampardos ex', 'RR'], 44: ['Drilbur', 'C'], 45: ['Koraidon', 'U'], 46: ['Mega Darkrai ex', 'RR'],
-      48: ['Mandibuzz', 'C'], 49: ['Inkay', 'C'], 50: ['Malamar', 'U'], 51: ['Nickit', 'C'],
-      53: ['Morpeko ex', 'RR'], 57: ['Chi-Yu', 'R'], 60: ['Bastiodon', 'R'], 61: ['Bronzor', 'C'],
-      62: ['Bronzong', 'U'], 63: ['Mega Excadrill ex', 'RR'], 64: ['Pikipek', 'C'], 65: ['Trumbeak', 'C'],
-      68: ['Silvally', 'R'], 69: ['Bombirdier', 'C'], 70: ['Dark Bell', 'U'], 71: ['Antique Skull Fossil', 'C'],
+      13: ['Seaking', 'U'], 14: ['Wailmer', 'C'], 15: ['Wailord ex', 'RR'], 16: ['Relicanth', 'C'],
+      17: ['Popplio', 'C'], 18: ['Brionne', 'U'], 19: ['Primarina', 'R'], 20: ['Finizen', 'C'],
+      21: ['Palafin', 'U'], 22: ['Electrike', 'C'], 23: ['Manectric', 'U'], 24: ['Charjabug', 'C'],
+      25: ['Vikavolt', 'U'], 26: ['Mega Zeraora ex', 'RR'], 27: ['Miraidon', 'U'], 28: ['Slowpoke', 'C'],
+      29: ['Slowbro', 'U'], 30: ['Jynx', 'C'], 31: ['Shuppet', 'C'], 32: ['Banette', 'U'],
+      33: ['Spiritomb', 'R'], 34: ['Litwick', 'C'], 35: ['Lampent', 'C'], 36: ['Mega Chandelure ex', 'RR'],
+      37: ['Dhelmise', 'U'], 38: ['Marshadow', 'U'], 39: ['Annihilape', 'U'], 40: ['Mankey', 'C'],
+      41: ['Primeape', 'U'], 42: ['Cranidos', 'C'], 43: ['Rampardos ex', 'RR'], 44: ['Drilbur', 'C'],
+      45: ['Koraidon', 'U'], 46: ['Mega Darkrai ex', 'RR'], 47: ['Vullaby', 'C'], 48: ['Mandibuzz', 'C'],
+      49: ['Inkay', 'C'], 50: ['Malamar', 'U'], 51: ['Nickit', 'C'], 52: ['Thievul', 'U'],
+      53: ['Morpeko ex', 'RR'], 54: ['Zarude', 'R'], 55: ['Maschiff', 'C'], 56: ['Mabosstiff', 'U'],
+      57: ['Chi-Yu', 'R'], 58: ['Skarmory', 'C'], 59: ['Shieldon', 'C'], 60: ['Bastiodon', 'R'],
+      61: ['Bronzor', 'C'], 62: ['Bronzong', 'U'], 63: ['Mega Excadrill ex', 'RR'], 64: ['Pikipek', 'C'],
+      65: ['Trumbeak', 'C'], 66: ['Toucannon', 'U'], 67: ['Type: Null', 'C'], 68: ['Silvally', 'R'],
+      69: ['Bombirdier', 'C'], 70: ['Dark Bell', 'U'], 71: ['Antique Skull Fossil', 'C'],
       72: ['Antique Shield Fossil', 'C'], 73: ['Tremendous Bomb', 'U'], 74: ['Backtrack Badge', 'U'],
-      75: ["Misty's Vitality", 'U'], 76: ["Gladion's Final Battle", 'U'], 80: ['Voltaic Lightning Energy', 'R'],
+      75: ["Misty's Vitality", 'U'], 76: ["Gladion's Final Battle", 'U'], 77: ['Rust Syndicate Grunt', 'U'],
+      78: ['Gwynn', 'U'], 79: ['Fossil Excavation Site', 'U'], 80: ['Voltaic Lightning Energy', 'R'],
       81: ['Shadowy Darkness Energy', 'R'],
       82: ['Fomantis', 'AR'], 83: ['Armarouge', 'AR'], 84: ['Goldeen', 'AR'], 85: ['Primarina', 'AR'],
       86: ['Manectric', 'AR'], 87: ['Slowbro', 'AR'], 88: ['Dhelmise', 'AR'], 89: ['Thievul', 'AR'],
@@ -498,6 +504,242 @@
       112: ['Mega Zeraora ex', 'SAR'], 113: ['Mega Chandelure ex', 'SAR'], 114: ['Mega Darkrai ex', 'SAR'],
       115: ['Morpeko ex', 'SAR'], 116: ["Gladion's Final Battle", 'SAR'], 117: ['Gwynn', 'SAR'],
       118: ['Mega Darkrai ex', 'MUR']
+    };
+
+    const BUILTIN_PRICE_OVERRIDES = {
+      "M3-49": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.2 },
+      "M5-1": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-2": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-3": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-4": { "manual": true, "psa10Usd": 18.5, "psa9Usd": 13.03, "rawEur": 0.02 },
+      "M5-5": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-6": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-7": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-8": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-9": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-10": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-11": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-12": { "manual": true, "psa10Usd": 28.29, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-13": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-14": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-15": { "manual": true, "psa10Usd": 26, "psa9Usd": 11.54, "rawEur": 0.02 },
+      "M5-16": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-17": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-18": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-19": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-20": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-21": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-22": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-23": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-24": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-25": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-26": { "manual": true, "psa10Usd": 47.82, "psa9Usd": 12, "rawEur": 0.09 },
+      "M5-27": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-28": { "manual": true, "psa10Usd": 26, "psa9Usd": 18.5, "rawEur": 0.02 },
+      "M5-29": { "manual": true, "psa10Usd": 18.75, "psa9Usd": 11.81, "rawEur": 0.02 },
+      "M5-30": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-31": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-32": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-33": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-34": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-35": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-36": { "manual": true, "psa10Usd": 43, "psa9Usd": 10.5, "rawEur": 0.02 },
+      "M5-37": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-38": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-39": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-40": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-41": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-42": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-43": { "manual": true, "psa10Usd": 0, "psa9Usd": 6.61, "rawEur": 0.02 },
+      "M5-44": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-45": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-46": { "manual": true, "psa10Usd": 28.2, "psa9Usd": 10.93, "rawEur": 0.03 },
+      "M5-47": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-48": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-49": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-50": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-51": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-52": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-53": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-54": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-55": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-56": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-57": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-58": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-59": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-60": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-61": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-62": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-63": { "manual": true, "psa10Usd": 35, "psa9Usd": 13, "rawEur": 0.05 },
+      "M5-64": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-65": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-66": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-67": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-68": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-69": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-70": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-71": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-72": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-73": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-74": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-75": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-76": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-77": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-78": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.02 },
+      "M5-79": { "manual": true, "psa10Usd": 37, "psa9Usd": 12, "rawEur": 0.02 },
+      "M5-80": { "manual": true, "psa10Usd": 39.35, "psa9Usd": 12.7, "rawEur": 0.02 },
+      "M5-81": { "manual": true, "psa10Usd": 41, "psa9Usd": 13, "rawEur": 0.02 },
+      "M5-82": { "manual": true, "psa10Usd": 27.3, "psa9Usd": 0, "rawEur": 1.1 },
+      "M5-83": { "manual": true, "psa10Usd": 28.25, "psa9Usd": 12.72, "rawEur": 1 },
+      "M5-84": { "manual": true, "psa10Usd": 24.25, "psa9Usd": 13.5, "rawEur": 1.9 },
+      "M5-85": { "manual": true, "psa10Usd": 35, "psa9Usd": 14, "rawEur": 0.5 },
+      "M5-86": { "manual": true, "psa10Usd": 26, "psa9Usd": 11.62, "rawEur": 0.74 },
+      "M5-87": { "manual": true, "psa10Usd": 31.53, "psa9Usd": 12, "rawEur": 2.15 },
+      "M5-88": { "manual": true, "psa10Usd": 23.05, "psa9Usd": 14, "rawEur": 1 },
+      "M5-89": { "manual": true, "psa10Usd": 26.58, "psa9Usd": 11.5, "rawEur": 0.58 },
+      "M5-90": { "manual": true, "psa10Usd": 29.64, "psa9Usd": 9.61, "rawEur": 0.4 },
+      "M5-91": { "manual": true, "psa10Usd": 19.5, "psa9Usd": 13.75, "rawEur": 0.5 },
+      "M5-92": { "manual": true, "psa10Usd": 36, "psa9Usd": 13, "rawEur": 0.95 },
+      "M5-93": { "manual": true, "psa10Usd": 24.92, "psa9Usd": 11.7, "rawEur": 0.5 },
+      "M5-94": { "manual": true, "psa10Usd": 31, "psa9Usd": 16.2, "rawEur": 1 },
+      "M5-95": { "manual": true, "psa10Usd": 32, "psa9Usd": 9, "rawEur": 1.9 },
+      "M5-96": { "manual": true, "psa10Usd": 31.78, "psa9Usd": 12.5, "rawEur": 3.35 },
+      "M5-97": { "manual": true, "psa10Usd": 85, "psa9Usd": 17, "rawEur": 2.8 },
+      "M5-98": { "manual": true, "psa10Usd": 40, "psa9Usd": 13, "rawEur": 1 },
+      "M5-99": { "manual": true, "psa10Usd": 33.06, "psa9Usd": 15.77, "rawEur": 3.4 },
+      "M5-100": { "manual": true, "psa10Usd": 63, "psa9Usd": 40, "rawEur": 1.4 },
+      "M5-101": { "manual": true, "psa10Usd": 50, "psa9Usd": 9.5, "rawEur": 2 },
+      "M5-102": { "manual": true, "psa10Usd": 38.48, "psa9Usd": 9, "rawEur": 0.05 },
+      "M5-103": { "manual": true, "psa10Usd": 39.62, "psa9Usd": 12.78, "rawEur": 0.04 },
+      "M5-104": { "manual": true, "psa10Usd": 39.32, "psa9Usd": 12.71, "rawEur": 0.1 },
+      "M5-105": { "manual": true, "psa10Usd": 38.76, "psa9Usd": 12.54, "rawEur": 0.14 },
+      "M5-106": { "manual": true, "psa10Usd": 37.25, "psa9Usd": 12.05, "rawEur": 0.1 },
+      "M5-107": { "manual": true, "psa10Usd": 38.45, "psa9Usd": 12.44, "rawEur": 0.09 },
+      "M5-108": { "manual": true, "psa10Usd": 84.75, "psa9Usd": 26, "rawEur": 7 },
+      "M5-109": { "manual": true, "psa10Usd": 105, "psa9Usd": 87.5, "rawEur": 2 },
+      "M5-110": { "manual": true, "psa10Usd": 199, "psa9Usd": 11.42, "rawEur": 1 },
+      "M5-111": { "manual": true, "psa10Usd": 69, "psa9Usd": 18, "rawEur": 5 },
+      "M5-112": { "manual": true, "psa10Usd": 51.89, "psa9Usd": 22, "rawEur": 10 },
+      "M5-113": { "manual": true, "psa10Usd": 33, "psa9Usd": 20.5, "rawEur": 12 },
+      "M5-114": { "manual": true, "psa10Usd": 161.5, "psa9Usd": 141, "rawEur": 70 },
+      "M5-115": { "manual": true, "psa10Usd": 63, "psa9Usd": 40, "rawEur": 20 },
+      "M5-116": { "manual": true, "psa10Usd": 42.94, "psa9Usd": 18.5, "rawEur": 8.5 },
+      "M5-117": { "manual": true, "psa10Usd": 63.73, "psa9Usd": 29.3, "rawEur": 13 },
+      "M5-118": { "manual": true, "psa10Usd": 572, "psa9Usd": 477, "rawEur": 159 },
+      "M7-1": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-2": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-3": { "manual": true, "psa10Usd": 18, "psa9Usd": 8, "rawEur": 0.02 },
+      "M7-4": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-5": { "manual": true, "psa10Usd": 18, "psa9Usd": 8, "rawEur": 0.02 },
+      "M7-6": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-7": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-8": { "manual": true, "psa10Usd": 28, "psa9Usd": 12, "rawEur": 0.4 },
+      "M7-9": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-10": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-11": { "manual": true, "psa10Usd": 18, "psa9Usd": 8, "rawEur": 0.02 },
+      "M7-12": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-13": { "manual": true, "psa10Usd": 18, "psa9Usd": 8, "rawEur": 0.02 },
+      "M7-14": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-15": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-16": { "manual": true, "psa10Usd": 22, "psa9Usd": 9, "rawEur": 0.04 },
+      "M7-17": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-18": { "manual": true, "psa10Usd": 18, "psa9Usd": 8, "rawEur": 0.02 },
+      "M7-19": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-20": { "manual": true, "psa10Usd": 28, "psa9Usd": 12, "rawEur": 0.2 },
+      "M7-21": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-22": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-23": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-24": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-25": { "manual": true, "psa10Usd": 22, "psa9Usd": 9, "rawEur": 0.02 },
+      "M7-26": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-27": { "manual": true, "psa10Usd": 18, "psa9Usd": 8, "rawEur": 0.02 },
+      "M7-28": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-29": { "manual": true, "psa10Usd": 18, "psa9Usd": 8, "rawEur": 0.02 },
+      "M7-30": { "manual": true, "psa10Usd": 28, "psa9Usd": 12, "rawEur": 0.4 },
+      "M7-31": { "manual": true, "psa10Usd": 28, "psa9Usd": 12, "rawEur": 0.3 },
+      "M7-32": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-33": { "manual": true, "psa10Usd": 22, "psa9Usd": 9, "rawEur": 0.02 },
+      "M7-34": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-35": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-36": { "manual": true, "psa10Usd": 18, "psa9Usd": 8, "rawEur": 0.02 },
+      "M7-37": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-38": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-39": { "manual": true, "psa10Usd": 18, "psa9Usd": 8, "rawEur": 0.02 },
+      "M7-40": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-41": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-42": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-43": { "manual": true, "psa10Usd": 18, "psa9Usd": 8, "rawEur": 0.02 },
+      "M7-44": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-45": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-46": { "manual": true, "psa10Usd": 18, "psa9Usd": 8, "rawEur": 0.02 },
+      "M7-47": { "manual": true, "psa10Usd": 18, "psa9Usd": 8, "rawEur": 0.02 },
+      "M7-48": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-49": { "manual": true, "psa10Usd": 22, "psa9Usd": 9, "rawEur": 0.02 },
+      "M7-50": { "manual": true, "psa10Usd": 22, "psa9Usd": 9, "rawEur": 0.02 },
+      "M7-51": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-52": { "manual": true, "psa10Usd": 18, "psa9Usd": 8, "rawEur": 0.02 },
+      "M7-53": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-54": { "manual": true, "psa10Usd": 28, "psa9Usd": 12, "rawEur": 0.45 },
+      "M7-55": { "manual": true, "psa10Usd": 22, "psa9Usd": 9, "rawEur": 0.04 },
+      "M7-56": { "manual": true, "psa10Usd": 18, "psa9Usd": 8, "rawEur": 0.02 },
+      "M7-57": { "manual": true, "psa10Usd": 28, "psa9Usd": 12, "rawEur": 0.6 },
+      "M7-58": { "manual": true, "psa10Usd": 18, "psa9Usd": 8, "rawEur": 0.02 },
+      "M7-59": { "manual": true, "psa10Usd": 28, "psa9Usd": 12, "rawEur": 0.02 },
+      "M7-60": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-61": { "manual": true, "psa10Usd": 22, "psa9Usd": 9, "rawEur": 0.02 },
+      "M7-62": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-63": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-64": { "manual": true, "psa10Usd": 18, "psa9Usd": 8, "rawEur": 0.02 },
+      "M7-65": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-66": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-67": { "manual": true, "psa10Usd": 42, "psa9Usd": 13, "rawEur": 0.7 },
+      "M7-68": { "manual": true, "psa10Usd": 18, "psa9Usd": 8, "rawEur": 0.02 },
+      "M7-69": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-70": { "manual": true, "psa10Usd": 18, "psa9Usd": 8, "rawEur": 0.02 },
+      "M7-71": { "manual": true, "psa10Usd": 18, "psa9Usd": 8, "rawEur": 0.02 },
+      "M7-72": { "manual": true, "psa10Usd": 16, "psa9Usd": 7, "rawEur": 0.02 },
+      "M7-73": { "manual": true, "psa10Usd": 22, "psa9Usd": 9, "rawEur": 0.02 },
+      "M7-74": { "manual": true, "psa10Usd": 18, "psa9Usd": 8, "rawEur": 0.02 },
+      "M7-75": { "manual": true, "psa10Usd": 18, "psa9Usd": 8, "rawEur": 0.02 },
+      "M7-76": { "manual": true, "psa10Usd": 18, "psa9Usd": 8, "rawEur": 0.02 },
+      "M7-77": { "manual": true, "psa10Usd": 18, "psa9Usd": 8, "rawEur": 0.02 },
+      "M7-78": { "manual": true, "psa10Usd": 18, "psa9Usd": 8, "rawEur": 0.02 },
+      "M7-79": { "manual": true, "psa10Usd": 38, "psa9Usd": 15, "rawEur": 3.2 },
+      "M7-80": { "manual": true, "psa10Usd": 38, "psa9Usd": 15, "rawEur": 5 },
+      "M7-81": { "manual": true, "psa10Usd": 38, "psa9Usd": 15, "rawEur": 14 },
+      "M7-82": { "manual": true, "psa10Usd": 38, "psa9Usd": 15, "rawEur": 2.6 },
+      "M7-83": { "manual": true, "psa10Usd": 38, "psa9Usd": 15, "rawEur": 2.49 },
+      "M7-84": { "manual": true, "psa10Usd": 38, "psa9Usd": 15, "rawEur": 2.8 },
+      "M7-85": { "manual": true, "psa10Usd": 56, "psa9Usd": 17, "rawEur": 4.94 },
+      "M7-86": { "manual": true, "psa10Usd": 49.8, "psa9Usd": 15, "rawEur": 1 },
+      "M7-87": { "manual": true, "psa10Usd": 50.78, "psa9Usd": 15.35, "rawEur": 1.95 },
+      "M7-88": { "manual": true, "psa10Usd": 50, "psa9Usd": 15, "rawEur": 1.5 },
+      "M7-89": { "manual": true, "psa10Usd": 56.21, "psa9Usd": 16.75, "rawEur": 3.6 },
+      "M7-90": { "manual": true, "psa10Usd": 50.93, "psa9Usd": 15.4, "rawEur": 2.85 },
+      "M7-91": { "manual": true, "psa10Usd": 56.26, "psa9Usd": 16.77, "rawEur": 4 },
+      "M7-92": { "manual": true, "psa10Usd": 52.13, "psa9Usd": 15.96, "rawEur": 3.8 },
+      "M7-93": { "manual": true, "psa10Usd": 73.85, "psa9Usd": 21.3, "rawEur": 8.94 },
+      "M7-94": { "manual": true, "psa10Usd": 52.62, "psa9Usd": 15.83, "rawEur": 4 },
+      "M7-95": { "manual": true, "psa10Usd": 57, "psa9Usd": 16.96, "rawEur": 4 },
+      "M7-96": { "manual": true, "psa10Usd": 114.96, "psa9Usd": 31.89, "rawEur": 10 },
+      "M7-97": { "manual": true, "psa10Usd": 52.42, "psa9Usd": 17, "rawEur": 3.9 },
+      "M7-98": { "manual": true, "psa10Usd": 77.9, "psa9Usd": 22.33, "rawEur": 7.75 },
+      "M7-99": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 0.5 },
+      "M7-100": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 1 },
+      "M7-101": { "manual": true, "psa10Usd": 80.73, "psa9Usd": 23, "rawEur": 4 },
+      "M7-102": { "manual": true, "psa10Usd": 55.46, "psa9Usd": 16.56, "rawEur": 6 },
+      "M7-103": { "manual": true, "psa10Usd": 51.18, "psa9Usd": 15.46, "rawEur": 2.3 },
+      "M7-104": { "manual": true, "psa10Usd": 48.89, "psa9Usd": 14.87, "rawEur": 2 },
+      "M7-105": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 1 },
+      "M7-106": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 1 },
+      "M7-107": { "manual": true, "psa10Usd": 0, "psa9Usd": 0, "rawEur": 1 },
+      "M7-108": { "manual": true, "psa10Usd": 244.5, "psa9Usd": 72, "rawEur": 40 },
+      "M7-109": { "manual": true, "psa10Usd": 87, "psa9Usd": 25, "rawEur": 12.5 },
+      "M7-110": { "manual": true, "psa10Usd": 523, "psa9Usd": 137, "rawEur": 79.49 },
+      "M7-111": { "manual": true, "psa10Usd": 246, "psa9Usd": 65, "rawEur": 45 },
+      "M7-112": { "manual": true, "psa10Usd": 53, "psa9Usd": 48, "rawEur": 30 },
+      "M7-113": { "manual": true, "psa10Usd": 137.5, "psa9Usd": 41, "rawEur": 22.9 },
+      "M7-114": { "manual": true, "psa10Usd": 1390, "psa9Usd": 396, "rawEur": 300 }
     };
 
     const SET_KNOWN_MAPS = {
@@ -564,13 +806,14 @@
             rarity = inferRarity(i, set.regularCount, set.totalCards);
           }
 
-          const prices = customPrices || basePricesForRarity(rarity);
+          const cardId = `${set.id}-${i}`;
+          const prices = customPrices || BUILTIN_PRICE_OVERRIDES[cardId] || basePricesForRarity(rarity);
           const num = `${String(i).padStart(3, '0')}/${String(set.regularCount).padStart(3, '0')}`;
           const scanUrl = `https://pokecardex-scans.b-cdn.net/sets_jp/${cdnFolder}/${i}.jpg?class=hd`;
           const fallbackUrl = `https://pokecardex-scans.b-cdn.net/sets_jp/${cdnFolder}/${i}.jpg?class=md`;
 
           cards.push({
-            id: `${set.id}-${i}`,
+            id: cardId,
             setId: set.id,
             index: i,
             num,
@@ -600,6 +843,9 @@
 
     let syncConfig = { ...DEFAULT_SYNC_CONFIG };
     let dbRef = null;
+    let marketPricesRef = null;
+    let marketPrices = {};
+    let marketPricesMeta = null;
     let isApplyingRemoteState = false;
     let lastUpdatedAt = 0;
 
@@ -722,10 +968,21 @@
         const db = firebase.database(app);
         const nextRef = db.ref(`monpriceRooms/${roomId}/collectionState`);
 
-        if (dbRef) {
-          dbRef.off();
-        }
+        if (dbRef) dbRef.off();
         dbRef = nextRef;
+
+        if (marketPricesRef) marketPricesRef.off();
+        marketPricesRef = db.ref('marketPrices');
+        marketPricesRef.on('value', snap => {
+          marketPrices = snap.val() || {};
+          render();
+        });
+
+        db.ref('marketPricesMeta').on('value', snap => {
+          marketPricesMeta = snap.val() || null;
+          if (state.tab === 'tools') render();
+        });
+
         updateSyncBadge('Live Sync', true);
 
         dbRef.on('value', snap => {
@@ -780,6 +1037,10 @@
         dbRef.off();
         dbRef = null;
       }
+      if (marketPricesRef) {
+        marketPricesRef.off();
+        marketPricesRef = null;
+      }
       syncConfig = { apiKey: '', databaseURL: '', roomId: 'rasmus-monprice-main' };
       saveSyncConfigToStorage();
       updateSyncBadge('Local', false);
@@ -808,20 +1069,37 @@
 
     function getCardEffective(card) {
       const p = state.priceOverrides[card.id] || {};
+      const builtin = BUILTIN_PRICE_OVERRIDES[card.id] || {};
+      const m = marketPrices[card.id] || {};
       const img = state.imageOverrides[card.id] || card.imageUrl;
       const customName = typeof state.nameOverrides[card.id] === 'string' && state.nameOverrides[card.id].trim()
         ? state.nameOverrides[card.id].trim()
         : null;
+
+      const useManual = !!p.manual || !!builtin.manual;
+
       return {
         ...card,
         name: customName || card.name,
         imageUrl: img,
-        rawEur: typeof p.rawEur === 'number' ? p.rawEur : card.rawEur,
-        psa9Usd: typeof p.psa9Usd === 'number' ? p.psa9Usd : card.psa9Usd,
-        psa10Usd: typeof p.psa10Usd === 'number' ? p.psa10Usd : card.psa10Usd,
-        isManual: !!p.manual || !!customName,
+        rawEur: useManual && typeof p.rawEur === 'number'
+          ? p.rawEur
+          : (typeof m.rawEur === 'number'
+              ? m.rawEur
+              : (typeof p.rawEur === 'number' ? p.rawEur : card.rawEur)),
+        psa9Usd: useManual && typeof p.psa9Usd === 'number'
+          ? p.psa9Usd
+          : (typeof m.psa9Usd === 'number'
+              ? m.psa9Usd
+              : (typeof p.psa9Usd === 'number' ? p.psa9Usd : card.psa9Usd)),
+        psa10Usd: useManual && typeof p.psa10Usd === 'number'
+          ? p.psa10Usd
+          : (typeof m.psa10Usd === 'number'
+              ? m.psa10Usd
+              : (typeof p.psa10Usd === 'number' ? p.psa10Usd : card.psa10Usd)),
+        isManual: useManual || !!customName,
         isNameEdited: !!customName,
-        isLive: !!p.live
+        isLive: !useManual && typeof m.rawEur === 'number'
       };
     }
 
@@ -925,7 +1203,7 @@
               const target = set.cards.find(c => c.index === idx);
               if (!target) continue;
               const prev = state.priceOverrides[target.id] || {};
-              if (prev.manual) continue;
+              if (prev.manual || BUILTIN_PRICE_OVERRIDES[target.id]?.manual) continue;
 
               const cm = apiCard.pricing && apiCard.pricing.cardmarket;
               const liveEur = cm && (cm.trend || cm.avg30 || cm.avg7 || cm.low);
@@ -1216,6 +1494,7 @@
                 <span class="text-xs font-mono text-mpMuted">• ${card.num}</span>
                 <span class="px-2 py-0.5 rounded border text-[11px] font-bold ${rarityBadgeStyle(card.rarity)}">${card.rarity}</span>
                 ${hasCustomOverride ? `<span class="px-2 py-0.5 rounded-full bg-mpGold/15 text-mpGold border border-mpGold/30 text-[10px] font-bold">1:1 Edited</span>` : ''}
+                ${card.isLive ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold">Auto Price</span>` : ''}
               </div>
               <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">${escapeAttr(card.name)}</h2>
             </div>
@@ -1704,17 +1983,21 @@
     function renderToolsView() {
       const ownedCount = Object.keys(state.owned).length;
       const editedCount = new Set([
+        ...Object.keys(BUILTIN_PRICE_OVERRIDES),
         ...Object.keys(state.nameOverrides),
         ...Object.keys(state.priceOverrides),
         ...Object.keys(state.imageOverrides)
       ]).size;
       const isCloudActive = !!dbRef;
+      const lastAutoRun = marketPricesMeta?.lastRunAt
+        ? new Date(marketPricesMeta.lastRunAt).toLocaleString('da-DK')
+        : 'Kører automatisk hver dag kl. 06:00 UTC';
 
       return `
         <div class="max-w-2xl mx-auto space-y-5">
           <div>
             <h1 class="text-2xl font-black text-white">Backup & Sync</h1>
-            <p class="text-xs sm:text-sm text-mpMuted">${ownedCount} owned cards • ${editedCount} 1:1 card overrides saved locally.</p>
+            <p class="text-xs sm:text-sm text-mpMuted">${ownedCount} owned cards • ${editedCount} 1:1 card overrides preserved.</p>
           </div>
 
           <div class="bg-mpCard border border-mpBorder rounded-3xl p-5 space-y-3.5">
@@ -1755,8 +2038,11 @@
             </label>
           </div>
           <div class="bg-mpCard border border-mpBorder rounded-3xl p-5 space-y-3">
-            <h2 class="text-base font-bold text-white">TCGdex API Sync</h2>
-            <p class="text-xs text-mpMuted">Checks TCGdex for available set pricing and scan updates, while keeping your 1:1 manual edits and direct Cardmarket / PriceCharting / eBay links intact.</p>
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-bold text-white">Automatisk Prisopdatering (GitHub Actions)</h2>
+              <span class="text-[11px] font-semibold text-emerald-400">Aktiv</span>
+            </div>
+            <p class="text-xs text-mpMuted">Seneste kørsel: <strong class="text-white">${escapeAttr(lastAutoRun)}</strong>. Dine 1:1 manuelle priser på M5, M7 og øvrige kort bevares altid.</p>
             <button onclick="syncAllSetsWithTCGdex()" class="w-full py-3 px-4 rounded-2xl bg-mpBg hover:bg-mpElevated border border-emerald-500/40 text-emerald-400 font-bold text-xs sm:text-sm">↻ Sync All 9 Mega Sets via TCGdex</button>
           </div>
         </div>
