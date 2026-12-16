@@ -1056,7 +1056,7 @@
       txt.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 3800);
     }
 
     function escapeAttr(str) {
@@ -1077,6 +1077,7 @@
         : null;
 
       const useManual = !!p.manual || !!builtin.manual;
+      const hasLive = !useManual && (typeof m.rawEur === 'number' || !!p.live);
 
       return {
         ...card,
@@ -1099,7 +1100,7 @@
               : (typeof p.psa10Usd === 'number' ? p.psa10Usd : card.psa10Usd)),
         isManual: useManual || !!customName,
         isNameEdited: !!customName,
-        isLive: !useManual && typeof m.rawEur === 'number'
+        isLive: hasLive
       };
     }
 
@@ -1183,62 +1184,101 @@
       return fallbackHtml;
     }
 
+    function extractCardmarketEurFromObj(cm) {
+      if (!cm || typeof cm !== 'object') return null;
+      const fields = [
+        cm.trend, cm.avg30, cm.avg7, cm.avg, cm.low,
+        cm['trend-holo'], cm['avg30-holo'], cm['avg7-holo'], cm['avg-holo'], cm['low-holo']
+      ];
+      for (const v of fields) {
+        if (typeof v === 'number' && v > 0) return Number(v.toFixed(2));
+      }
+      return null;
+    }
+
+    function estimateGradedUsdFromRawEur(rawEur) {
+      const rawUsd = rawEur * 1.08;
+      return {
+        psa9Usd: Math.max(7, Math.round(rawUsd * 1.45 + 6)),
+        psa10Usd: Math.max(16, Math.round(rawUsd * 3.1 + 14))
+      };
+    }
+
     async function syncSetWithTCGdex(setId, silent = false) {
       const set = MEGA_SETS.find(s => s.id === setId);
       if (!set) return false;
-      if (!silent) showToast(`Checking TCGdex API for ${set.name} (${set.code})...`);
+      if (!silent) showToast(`Henter Cardmarket-priser fra TCGdex for ${set.name} (${set.code})...`);
 
       for (const candidate of set.tcgdexCandidates) {
-        for (const lang of ['ja', 'en']) {
-          try {
-            const res = await fetch(`https://api.tcgdex.net/v2/${lang}/sets/${candidate}`);
-            if (!res.ok) continue;
-            const data = await res.json();
-            if (!data || !Array.isArray(data.cards) || data.cards.length === 0) continue;
+        try {
+          const res = await fetch(`https://api.tcgdex.net/v2/ja/sets/${candidate}`);
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (!data || !Array.isArray(data.cards) || data.cards.length === 0) continue;
 
-            let updated = 0;
-            for (const apiCard of data.cards) {
-              const idx = parseInt(String(apiCard.localId || '').replace(/\D/g, ''), 10);
-              if (!idx) continue;
-              const target = set.cards.find(c => c.index === idx);
-              if (!target) continue;
-              const prev = state.priceOverrides[target.id] || {};
-              if (prev.manual || BUILTIN_PRICE_OVERRIDES[target.id]?.manual) continue;
+          let updated = 0;
+          const batchSize = 20;
 
-              const cm = apiCard.pricing && apiCard.pricing.cardmarket;
-              const liveEur = cm && (cm.trend || cm.avg30 || cm.avg7 || cm.low);
-              if (typeof liveEur === 'number' && liveEur > 0) {
-                state.priceOverrides[target.id] = { ...prev, rawEur: Number(liveEur.toFixed(2)), live: true };
-                updated++;
-              }
-              if (apiCard.image) {
-                state.imageOverrides[target.id] = `${apiCard.image}/high.webp`;
-              }
-            }
+          for (let i = 0; i < data.cards.length; i += batchSize) {
+            const batch = data.cards.slice(i, i + batchSize);
+            await Promise.all(
+              batch.map(async (apiCard) => {
+                const idx = parseInt(String(apiCard.localId || '').replace(/\D/g, ''), 10);
+                if (!idx) return;
+                const target = set.cards.find(c => c.index === idx);
+                if (!target) return;
 
-            if (updated > 0) {
-              saveState();
-              render();
-              if (!silent) showToast(`Synced ${updated} cards for ${set.name} via TCGdex!`);
-              return true;
-            }
-          } catch (_) {}
-        }
+                const prev = state.priceOverrides[target.id] || {};
+                if (prev.manual || BUILTIN_PRICE_OVERRIDES[target.id]?.manual) return;
+
+                try {
+                  const detailRes = await fetch(`https://api.tcgdex.net/v2/ja/cards/${encodeURIComponent(apiCard.id)}`);
+                  if (!detailRes.ok) return;
+                  const detail = await detailRes.json();
+                  const liveEur = extractCardmarketEurFromObj(detail?.pricing?.cardmarket);
+
+                  if (typeof liveEur === 'number') {
+                    const est = estimateGradedUsdFromRawEur(liveEur);
+                    state.priceOverrides[target.id] = {
+                      ...prev,
+                      rawEur: liveEur,
+                      psa9Usd: est.psa9Usd,
+                      psa10Usd: est.psa10Usd,
+                      live: true
+                    };
+                    updated++;
+                  }
+
+                  if (detail?.image && !state.imageOverrides[target.id]) {
+                    state.imageOverrides[target.id] = `${detail.image}/high.webp`;
+                  }
+                } catch (_) {}
+              })
+            );
+          }
+
+          if (updated > 0) {
+            saveState();
+            render();
+            if (!silent) showToast(`Opdaterede ${updated} kort for ${set.name} fra TCGdex!`);
+            return true;
+          }
+        } catch (_) {}
       }
 
-      if (!silent) showToast(`${set.name} (${set.code}) is not in TCGdex yet — use 1:1 edit or Cardmarket/PriceCharting links.`);
+      if (!silent) showToast(`${set.name} (${set.code}) har endnu ingen Cardmarket-priser i TCGdex.`);
       return false;
     }
 
     async function syncAllSetsWithTCGdex() {
-      showToast('Checking TCGdex API across all 9 Japanese Mega sets...');
+      showToast('Henter live Cardmarket-priser fra TCGdex på alle 9 sæt (tager ca. 10 sek.)...');
       let count = 0;
       for (const s of MEGA_SETS) {
         if (await syncSetWithTCGdex(s.id, true)) count++;
       }
       showToast(count > 0
-        ? `Synced live data for ${count} set(s)!`
-        : 'New JP Mega sets (M1–M7) are not in TCGdex yet — direct Cardmarket/PSA links & 1:1 price editor are active.');
+        ? `Færdig! Opdaterede live Cardmarket-priser på ${count} sæt.`
+        : 'Ingen nye priser fundet i TCGdex lige nu.');
     }
 
     function refreshActiveGridOnly() {
@@ -1494,7 +1534,7 @@
                 <span class="text-xs font-mono text-mpMuted">• ${card.num}</span>
                 <span class="px-2 py-0.5 rounded border text-[11px] font-bold ${rarityBadgeStyle(card.rarity)}">${card.rarity}</span>
                 ${hasCustomOverride ? `<span class="px-2 py-0.5 rounded-full bg-mpGold/15 text-mpGold border border-mpGold/30 text-[10px] font-bold">1:1 Edited</span>` : ''}
-                ${card.isLive ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold">Auto Price</span>` : ''}
+                ${card.isLive ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold">Cardmarket Live</span>` : ''}
               </div>
               <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">${escapeAttr(card.name)}</h2>
             </div>
@@ -1536,12 +1576,12 @@
                   <div class="text-[11px] text-mpMuted">${formatDkk(card.rawEur * EUR_TO_DKK)}</div>
                 </div>
                 <div class="bg-mpCard border border-mpBorder rounded-2xl p-3">
-                  <div class="text-[11px] font-semibold text-mpMuted">PSA 9 (eBay)</div>
+                  <div class="text-[11px] font-semibold text-mpMuted">PSA 9 (Est./eBay)</div>
                   <div class="text-lg font-extrabold text-white mt-0.5">${formatUsd(card.psa9Usd)}</div>
                   <div class="text-[11px] text-mpMuted">${formatDkk(card.psa9Usd * USD_TO_DKK)}</div>
                 </div>
                 <div class="bg-mpCard border border-mpGold/30 rounded-2xl p-3">
-                  <div class="text-[11px] font-semibold text-mpGold">PSA 10 (eBay)</div>
+                  <div class="text-[11px] font-semibold text-mpGold">PSA 10 (Est./eBay)</div>
                   <div class="text-lg font-extrabold text-mpGold mt-0.5">${formatUsd(card.psa10Usd)}</div>
                   <div class="text-[11px] text-mpMuted">${formatDkk(card.psa10Usd * USD_TO_DKK)}</div>
                 </div>
@@ -1990,7 +2030,7 @@
       ]).size;
       const isCloudActive = !!dbRef;
       const lastAutoRun = marketPricesMeta?.lastRunAt
-        ? new Date(marketPricesMeta.lastRunAt).toLocaleString('da-DK')
+        ? `${new Date(marketPricesMeta.lastRunAt).toLocaleString('da-DK')} (${marketPricesMeta.updatedCardsCount || 0} kort)`
         : 'Kører automatisk hver dag kl. 06:00 UTC';
 
       return `
@@ -2039,7 +2079,7 @@
           </div>
           <div class="bg-mpCard border border-mpBorder rounded-3xl p-5 space-y-3">
             <div class="flex items-center justify-between">
-              <h2 class="text-base font-bold text-white">Automatisk Prisopdatering (GitHub Actions)</h2>
+              <h2 class="text-base font-bold text-white">Automatisk Prisopdatering (TCGdex → Firebase)</h2>
               <span class="text-[11px] font-semibold text-emerald-400">Aktiv</span>
             </div>
             <p class="text-xs text-mpMuted">Seneste kørsel: <strong class="text-white">${escapeAttr(lastAutoRun)}</strong>. Dine 1:1 manuelle priser på M5, M7 og øvrige kort bevares altid.</p>
