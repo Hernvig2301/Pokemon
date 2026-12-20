@@ -3,233 +3,155 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Monprice — Japanese Mega Evolution TCG Tracker</title>
+  <title>Monprice — Japanese Mega Evolution Tracker</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            jp: ['"Noto Sans JP"', 'sans-serif']
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            jp: ['Noto Sans JP', 'sans-serif'],
           },
           colors: {
-            mpBg: '#141416',
-            mpCard: '#202024',
-            mpElevated: '#28282D',
+            mpBg: '#0E0E10',
+            mpCard: '#1A1A1E',
+            mpElevated: '#242429',
             mpBorder: '#2C2C32',
             mpGold: '#F5A623',
-            mpGoldDark: '#D98A0C',
+            mpGoldDark: '#D48806',
             mpText: '#F5F5F7',
-            mpMuted: '#98989F'
+            mpMuted: '#9A9AA3',
           }
         }
       }
-    };
+    }
   </script>
   <style>
-    body {
-      background-color: #141416;
-      color: #F5F5F7;
-    }
-    .card-aspect {
-      aspect-ratio: 5 / 7;
-    }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    body { background-color: #0E0E10; color: #F5F5F7; font-family: 'Inter', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .card-aspect { aspect-ratio: 5 / 7; }
+    .modal-backdrop { background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(8px); }
   </style>
 </head>
-<body class="bg-mpBg text-mpText min-h-screen pb-24 md:pb-10">
-
-  <!-- Top Navigation -->
-  <header class="sticky top-0 z-30 bg-mpBg/90 backdrop-blur-md border-b border-mpBorder">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <button onclick="navigateHome()" class="flex items-center gap-2.5 shrink-0 text-left">
-        <div class="w-9 h-9 rounded-full bg-mpCard border border-mpGold/40 flex items-center justify-center text-mpGold font-black text-sm">
-          MP
+<body class="min-h-screen bg-mpBg text-mpText pb-24 md:pb-10">
+  <header class="sticky top-0 z-40 bg-mpBg/95 backdrop-blur-md border-b border-mpBorder">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center gap-3">
+      <button onclick="navigateHome()" class="flex items-center gap-2 shrink-0 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-mpGold to-amber-600 flex items-center justify-center text-black font-black text-sm shadow-lg shadow-amber-500/20">MP</div>
+        <div class="hidden sm:flex flex-col items-start leading-none">
+          <span class="font-extrabold text-base tracking-tight text-white group-hover:text-mpGold transition">Monprice</span>
+          <span class="text-[10px] font-semibold text-mpMuted tracking-wider uppercase">JP Mega</span>
         </div>
-        <div>
-          <div class="flex items-center gap-1.5">
-            <span class="font-extrabold text-base sm:text-lg tracking-tight text-white">Monprice</span>
-            <span class="px-1.5 py-0.5 rounded bg-mpGold/15 text-mpGold border border-mpGold/30 text-[10px] font-extrabold">JP MEGA</span>
-            <span id="cloudSyncBadge" class="px-1.5 py-0.5 rounded bg-white/5 text-mpMuted border border-white/10 text-[10px] font-bold">Local</span>
-          </div>
-        </div>
+        <span id="cloudSyncBadge" class="px-1.5 py-0.5 rounded bg-white/5 text-mpMuted border border-white/10 text-[10px] font-bold">Local</span>
       </button>
 
-      <nav class="hidden md:flex items-center gap-1 bg-mpCard p-1 rounded-full border border-mpBorder">
-        <button id="nav-desktop-home" onclick="switchTab('home')" class="px-4 py-1.5 rounded-full text-xs font-bold bg-mpGold text-black transition">Home</button>
-        <button id="nav-desktop-collection" onclick="switchTab('collection')" class="px-4 py-1.5 rounded-full text-xs font-semibold text-mpMuted hover:text-white transition">Collection</button>
-        <button id="nav-desktop-portfolio" onclick="switchTab('portfolio')" class="px-4 py-1.5 rounded-full text-xs font-semibold text-mpMuted hover:text-white transition">Portfolio</button>
-        <button id="nav-desktop-tools" onclick="switchTab('tools')" class="px-4 py-1.5 rounded-full text-xs font-semibold text-mpMuted hover:text-white transition">Backup / Sync</button>
+      <nav class="hidden md:flex items-center gap-1 ml-2 bg-mpCard p-1 rounded-full border border-mpBorder">
+        <button onclick="switchTab('home')" id="nav-desktop-home" class="px-4 py-1.5 rounded-full text-xs font-bold bg-mpGold text-black transition">Home</button>
+        <button onclick="switchTab('collection')" id="nav-desktop-collection" class="px-4 py-1.5 rounded-full text-xs font-semibold text-mpMuted hover:text-white transition">Collection</button>
+        <button onclick="switchTab('portfolio')" id="nav-desktop-portfolio" class="px-4 py-1.5 rounded-full text-xs font-semibold text-mpMuted hover:text-white transition">Portfolio</button>
+        <button onclick="switchTab('tools')" id="nav-desktop-tools" class="px-4 py-1.5 rounded-full text-xs font-semibold text-mpMuted hover:text-white transition">Backup / Sync</button>
       </nav>
 
-      <div class="flex items-center gap-2 flex-1 max-w-md justify-end">
-        <div class="relative flex-1">
-          <input id="globalSearchInput" type="text" oninput="handleGlobalSearch(this.value)"
-            placeholder="Search cards or sets..."
-            class="w-full bg-mpCard border border-mpBorder focus:border-mpGold rounded-full pl-3.5 pr-8 py-1.5 text-xs sm:text-sm text-white placeholder-mpMuted outline-none transition" />
-          <button id="clearGlobalSearchBtn" onclick="clearGlobalSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-mpMuted hover:text-white">✕</button>
-        </div>
-        <button onclick="syncAllSetsWithTCGdex()"
-          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-mpCard hover:bg-mpElevated border border-mpBorder text-xs font-bold text-mpGold transition shrink-0">
-          <span>↻ Sync TCGdex</span>
-        </button>
+      <div class="flex-1 max-w-xl mx-auto relative">
+        <input id="globalSearchInput" type="text" oninput="handleGlobalSearch(this.value)" placeholder="Search cards or sets..."
+          class="w-full bg-mpCard border border-mpBorder focus:border-mpGold rounded-full pl-9 pr-8 py-2 text-xs sm:text-sm text-white placeholder-mpMuted outline-none transition" />
+        <button id="clearGlobalSearchBtn" onclick="clearGlobalSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-mpMuted hover:text-white text-xs px-1">✕</button>
       </div>
+
+      <button onclick="syncAllSetsWithTCGdex()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-mpCard hover:bg-mpElevated border border-mpBorder text-xs font-semibold text-emerald-400 transition shrink-0">
+        <span>↻</span><span>Sync TCGdex</span>
+      </button>
     </div>
   </header>
 
-  <div id="statusToast" class="hidden fixed top-20 right-4 z-50 max-w-sm bg-mpElevated border border-mpGold/50 text-white px-4 py-3 rounded-2xl shadow-2xl text-xs font-semibold">
-    <span id="statusToastText"></span>
-  </div>
-
   <main id="appMain" class="max-w-7xl mx-auto px-3 sm:px-6 pt-5"></main>
 
-  <nav class="md:hidden fixed bottom-3 left-3 right-3 z-30 bg-mpCard/95 backdrop-blur-md border border-mpBorder rounded-full px-4 py-2 flex items-center justify-around shadow-2xl">
-    <button id="nav-mobile-home" onclick="switchTab('home')" class="p-2.5 rounded-full text-mpGold transition" title="Home">🏠</button>
-    <button id="nav-mobile-collection" onclick="switchTab('collection')" class="p-2.5 rounded-full text-mpMuted transition" title="Collection">🔖</button>
-    <button onclick="openQuickJumpModal()" class="p-2.5 rounded-full bg-mpGold text-black font-bold transition" title="Jump to Set">⚡</button>
-    <button id="nav-mobile-portfolio" onclick="switchTab('portfolio')" class="p-2.5 rounded-full text-mpMuted transition" title="Portfolio">📊</button>
-    <button id="nav-mobile-tools" onclick="switchTab('tools')" class="p-2.5 rounded-full text-mpMuted transition" title="Backup & Sync">⚙️</button>
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-mpCard/95 backdrop-blur-md border-t border-mpBorder px-2 py-1.5 flex items-center justify-around">
+    <button onclick="switchTab('home')" id="nav-mobile-home" class="p-2.5 rounded-full text-mpGold">Home</button>
+    <button onclick="switchTab('collection')" id="nav-mobile-collection" class="p-2.5 rounded-full text-mpMuted">Collection</button>
+    <button onclick="switchTab('portfolio')" id="nav-mobile-portfolio" class="p-2.5 rounded-full text-mpMuted">Portfolio</button>
+    <button onclick="switchTab('tools')" id="nav-mobile-tools" class="p-2.5 rounded-full text-mpMuted">Sync</button>
   </nav>
 
-  <div id="cardModal" onclick="if(event.target===this) closeCardModal()" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
-    <div id="cardModalContent" class="w-full max-w-3xl bg-mpBg border border-mpBorder rounded-3xl shadow-2xl my-auto"></div>
+  <div id="cardModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-6 overflow-y-auto" onclick="if(event.target===this)closeCardModal()">
+    <div id="cardModalContent" class="w-full max-w-4xl bg-mpBg border border-mpBorder rounded-3xl shadow-2xl overflow-hidden my-auto max-h-[92vh] overflow-y-auto"></div>
   </div>
 
-  <div id="quickJumpModal" onclick="if(event.target===this) closeQuickJumpModal()" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md bg-mpBg border border-mpBorder rounded-3xl p-5 space-y-3 max-h-[85vh] overflow-y-auto">
+  <div id="quickJumpModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="if(event.target===this)closeQuickJumpModal()">
+    <div class="w-full max-w-lg bg-mpBg border border-mpBorder rounded-3xl p-5 space-y-3 max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-extrabold text-white">Jump to Japanese Mega Set</h3>
-        <button onclick="closeQuickJumpModal()" class="w-8 h-8 rounded-full bg-mpCard text-mpMuted hover:text-white">✕</button>
+        <h3 class="font-extrabold text-white">Jump to Mega Set</h3>
+        <button onclick="closeQuickJumpModal()" class="text-mpMuted hover:text-white">✕</button>
       </div>
       <div id="quickJumpList" class="space-y-2"></div>
     </div>
   </div>
 
-  <!-- Firebase Realtime Database SDK -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <div id="statusToast" class="hidden fixed bottom-20 md:bottom-6 right-4 z-50 bg-mpElevated border border-mpGold/50 text-white px-4 py-2.5 rounded-2xl shadow-2xl text-xs font-semibold">
+    <span id="statusToastText"></span>
+  </div>
 
   <script>
     const MEGA_SETS = [
-      {
-        id: 'M2', code: 'M2', name: 'Inferno X', jpName: 'インフェルノX',
-        regularCount: 80, totalCards: 116, releaseDate: 'Sep 26, 2025',
-        accent: '#EF4444', badgeBg: 'from-red-600/30 to-orange-500/20',
-        galleryUrl: 'https://www.pokecardex.com/en/series/jp/M2', tcgdexCandidates: ['M2', 'm2'], cards: []
-      },
-      {
-        id: 'M6', code: 'M6', name: 'Storm Emeralda', jpName: 'ストームエメラルダ',
-        regularCount: 76, totalCards: 113, releaseDate: 'Jul 31, 2026',
-        accent: '#10B981', badgeBg: 'from-emerald-600/30 to-teal-500/20',
-        galleryUrl: 'https://www.pokecardex.com/en/series/jp/M6', tcgdexCandidates: ['M6', 'm6'], cards: []
-      },
-      {
-        id: 'M5', code: 'M5', name: 'Abyss Eye', jpName: 'アビスアイ',
-        regularCount: 81, totalCards: 118, releaseDate: 'May 22, 2026',
-        accent: '#8B5CF6', badgeBg: 'from-violet-600/30 to-indigo-500/20',
-        galleryUrl: 'https://www.pokecardex.com/en/series/jp/M5', tcgdexCandidates: ['M5', 'm5'], cards: []
-      },
-      {
-        id: 'M4', code: 'M4', name: 'Ninja Spinner', jpName: 'ニンジャスピナー',
-        regularCount: 83, totalCards: 120, releaseDate: 'Mar 13, 2026',
-        accent: '#06B6D4', badgeBg: 'from-cyan-600/30 to-blue-500/20',
-        galleryUrl: 'https://www.pokecardex.com/en/series/jp/M4', tcgdexCandidates: ['M4', 'm4'], cards: []
-      },
-      {
-        id: 'M3', code: 'M3', name: 'Nihil Zero', jpName: 'ムニキスゼロ',
-        regularCount: 80, totalCards: 117, releaseDate: 'Jan 23, 2026',
-        accent: '#22C55E', badgeBg: 'from-green-600/30 to-lime-500/20',
-        galleryUrl: 'https://www.pokecardex.com/en/series/jp/M3', tcgdexCandidates: ['M3', 'm3'], cards: []
-      },
-      {
-        id: 'M2a', code: 'M2a', name: 'MEGA Dream ex', jpName: 'MEGAドリームex',
-        regularCount: 193, totalCards: 250, releaseDate: 'Nov 28, 2025',
-        accent: '#F59E0B', badgeBg: 'from-amber-600/30 to-yellow-500/20',
-        galleryUrl: 'https://www.pokecardex.com/en/series/jp/M2a', tcgdexCandidates: ['M2a', 'm2a', 'M2A'], cards: []
-      },
-      {
-        id: 'M1L', code: 'M1L', name: 'Mega Brave', jpName: 'メガブレイブ',
-        regularCount: 63, totalCards: 92, releaseDate: 'Aug 01, 2025',
-        accent: '#F97316', badgeBg: 'from-orange-600/30 to-amber-500/20',
-        galleryUrl: 'https://www.pokecardex.com/en/series/jp/M1L', tcgdexCandidates: ['M1L', 'm1L', 'm1l'], cards: []
-      },
-      {
-        id: 'M1S', code: 'M1S', name: 'Mega Symphonia', jpName: 'メガシンフォニア',
-        regularCount: 63, totalCards: 92, releaseDate: 'Aug 01, 2025',
-        accent: '#EC4899', badgeBg: 'from-pink-600/30 to-rose-500/20',
-        galleryUrl: 'https://www.pokecardex.com/en/series/jp/M1S', tcgdexCandidates: ['M1S', 'm1S', 'm1s'], cards: []
-      },
-      {
-        id: 'M7', code: 'M7', name: 'Aura Seeker', jpName: 'ハドウシーカー',
-        regularCount: 78, totalCards: 114, releaseDate: 'Nov 27, 2026',
-        accent: '#38BDF8', badgeBg: 'from-sky-500/30 to-fuchsia-500/20',
-        galleryUrl: 'https://www.pokecardex.com/en/series/jp/M7', tcgdexCandidates: ['M7', 'm7'], cards: []
-      },
-      {
-        id: 'MIMIKYU', code: 'MIM', name: 'Mimikyu Collection', jpName: 'ミミッキュコレクション',
-        regularCount: 50, totalCards: 50, releaseDate: 'Custom Tag',
-        accent: '#FACC15', badgeBg: 'from-yellow-500/30 to-purple-500/20',
-        galleryUrl: 'https://tcgrepublic.com/product/tag_page.html?p=1&tags=10182', tcgdexCandidates: [], cards: []
-      }
+      { id: 'M2', code: 'M2', name: 'Inferno X', jpName: 'インフェルノX', releaseDate: '2025-09', totalCards: 116, regularCount: 80, badgeBg: 'from-orange-500/20 to-red-600/20', accent: '#FB923C', galleryUrl: 'https://pokecardex.com/series/M2', tcgdexCandidates: ['m2', 'M2'] },
+      { id: 'M6', code: 'M6', name: 'Storm Emeralda', jpName: 'ストームエメラルダ', releaseDate: '2026-06', totalCards: 113, regularCount: 76, badgeBg: 'from-emerald-500/20 to-teal-600/20', accent: '#34D399', galleryUrl: 'https://pokecardex.com/series/M6', tcgdexCandidates: ['m6', 'M6'] },
+      { id: 'M5', code: 'M5', name: 'Abyss Eye', jpName: 'アビスアイ', releaseDate: '2026-04', totalCards: 118, regularCount: 81, badgeBg: 'from-indigo-500/20 to-purple-600/20', accent: '#818CF8', galleryUrl: 'https://pokecardex.com/series/M5', tcgdexCandidates: ['m5', 'M5'] },
+      { id: 'M4', code: 'M4', name: 'Ninja Spinner', jpName: 'ニンジャスピナー', releaseDate: '2026-03', totalCards: 120, regularCount: 83, badgeBg: 'from-slate-500/20 to-zinc-700/20', accent: '#94A3B8', galleryUrl: 'https://pokecardex.com/series/M4', tcgdexCandidates: ['m4', 'M4'] },
+      { id: 'M3', code: 'M3', name: 'Nihil Zero', jpName: 'ムニキスゼロ', releaseDate: '2026-01', totalCards: 117, regularCount: 80, badgeBg: 'from-violet-500/20 to-fuchsia-700/20', accent: '#C084FC', galleryUrl: 'https://pokecardex.com/series/M3', tcgdexCandidates: ['m3', 'M3'] },
+      { id: 'M2a', code: 'M2a', name: 'MEGA Dream ex', jpName: 'MEGAドリームex', releaseDate: '2025-11', totalCards: 250, regularCount: 193, badgeBg: 'from-pink-500/20 to-amber-500/20', accent: '#F472B6', galleryUrl: 'https://pokecardex.com/series/M2A', tcgdexCandidates: ['m2a', 'M2a'] },
+      { id: 'M1L', code: 'M1L', name: 'Mega Brave', jpName: 'メガブレイブ', releaseDate: '2025-08', totalCards: 92, regularCount: 63, badgeBg: 'from-amber-500/20 to-yellow-600/20', accent: '#FBBF24', galleryUrl: 'https://pokecardex.com/series/M1L', tcgdexCandidates: ['m1l', 'M1L'] },
+      { id: 'M1S', code: 'M1S', name: 'Mega Symphonia', jpName: 'メガシンフォニア', releaseDate: '2025-08', totalCards: 92, regularCount: 63, badgeBg: 'from-cyan-500/20 to-blue-600/20', accent: '#38BDF8', galleryUrl: 'https://pokecardex.com/series/M1S', tcgdexCandidates: ['m1s', 'M1S'] },
+      { id: 'M7', code: 'M7', name: 'Aura Seeker', jpName: 'ハドウシーカー', releaseDate: '2026-08', totalCards: 114, regularCount: 78, badgeBg: 'from-sky-500/20 to-indigo-600/20', accent: '#60A5FA', galleryUrl: 'https://pokecardex.com/series/M7', tcgdexCandidates: ['m7', 'M7'] },
+      { id: 'MIMIKYU', code: 'MIM', name: 'Mimikyu Collection', jpName: 'ミミッキュコレクション', releaseDate: 'Custom', totalCards: 50, regularCount: 50, badgeBg: 'from-yellow-400/20 to-purple-500/20', accent: '#FACC15', galleryUrl: 'https://tcgrepublic.com', tcgdexCandidates: [] }
     ];
 
     const MIMIKYU_CATALOG = [
-      { name: 'Mimikyu', number: '289/SM-P', variant: 'P', rarity: 'P', src: 'https://tcgrepublic.com/media/binary/000/076/096/76096.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '198/SM-P', variant: 'Sealed', rarity: 'P', src: 'https://tcgrepublic.com/media/binary/000/218/139/218139.jpg.l2_thumbnail.jpg' },
-      { name: 'ゲンガー＆ミミッキュGX', number: '103/095', variant: 'SR Foil', rarity: 'SR', src: 'https://tcgrepublic.com/media/binary/000/078/380/78380.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '198/SM-P', variant: 'P', rarity: 'P', src: 'https://tcgrepublic.com/media/binary/000/263/502/263502.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '198/SM-P', variant: 'P', rarity: 'P', src: 'https://tcgrepublic.com/media/binary/000/075/987/75987.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu GX', number: '010/026', variant: 'Foil', rarity: 'RR', src: 'https://tcgrepublic.com/media/binary/000/087/530/87530.jpg.l2_thumbnail.jpg' },
-      { name: 'ゲンガー＆ミミッキュGX', number: '113/095', variant: 'HR Foil', rarity: 'UR', src: 'https://tcgrepublic.com/media/binary/000/078/390/78390.jpg.l2_thumbnail.jpg' },
-      { name: 'ゲンガー＆ミミッキュGX', number: '102/095', variant: 'SR Foil', rarity: 'SR', src: 'https://tcgrepublic.com/media/binary/000/078/381/78381.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '009/SM-P', variant: 'P', rarity: 'P', src: 'https://tcgrepublic.com/media/binary/000/075/976/75976.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu GX', number: '060/050', variant: 'HR Foil', rarity: 'UR', src: 'https://tcgrepublic.com/media/binary/000/199/767/199767.jpg.l2_thumbnail.jpg' },
-      { name: 'ゲンガー＆ミミッキュGX', number: '038/095', variant: 'RR Foil', rarity: 'RR', src: 'https://tcgrepublic.com/media/binary/000/078/370/78370.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '009/SM-P', variant: 'P Foil', rarity: 'P', src: 'https://tcgrepublic.com/media/binary/000/244/157/244157.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '058/049', variant: 'CHR Foil', rarity: 'AR', src: 'https://tcgrepublic.com/media/binary/000/077/709/77709.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu GX', number: '054/050', variant: 'SR Foil', rarity: 'SR', src: 'https://tcgrepublic.com/media/binary/000/183/422/183422.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu VMAX', number: '234/184', variant: 'CSR Foil', rarity: 'SAR', src: 'https://tcgrepublic.com/media/binary/000/250/216/250216.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '264/SM-P', variant: 'P', rarity: 'P', src: 'https://tcgrepublic.com/media/binary/000/076/121/76121.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu V', number: '233/184', variant: 'CSR Foil', rarity: 'SAR', src: 'https://tcgrepublic.com/media/binary/000/250/218/250218.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '264/SM-P', variant: 'P', rarity: 'P', src: 'https://tcgrepublic.com/media/binary/000/232/235/232235.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '294/SM-P', variant: 'P', rarity: 'P', src: 'https://tcgrepublic.com/media/binary/000/180/800/180800.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu V', number: '073/070', variant: 'SR Foil', rarity: 'SR', src: 'https://tcgrepublic.com/media/binary/000/189/122/189122.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '341/190', variant: 'AR Foil', rarity: 'AR', src: 'https://tcgrepublic.com/media/binary/000/500/378/500378.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '095/150', variant: 'Mirror card', rarity: 'R', src: 'https://tcgrepublic.com/media/binary/000/080/499/80499.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '294/SM-P', variant: 'P', rarity: 'P', src: 'https://tcgrepublic.com/media/binary/000/076/091/76091.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '265/190', variant: 'S Foil', rarity: 'SR', src: 'https://tcgrepublic.com/media/binary/000/500/520/500520.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '043/114', variant: 'Foil', rarity: 'R', src: 'https://tcgrepublic.com/media/binary/000/080/832/80832.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '020/050', variant: 'R Foil', rarity: 'R', src: 'https://tcgrepublic.com/media/binary/000/079/786/79786.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu GX', number: '038/050', variant: 'RR Foil', rarity: 'RR', src: 'https://tcgrepublic.com/media/binary/000/078/615/78615.jpg.l2_thumbnail.jpg' },
-      { name: "Team Rocket's Mimikyu", number: '079/193', variant: 'Team Rocket Mirror', rarity: 'R', src: 'https://tcgrepublic.com/media/binary/000/728/208/728208.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu VMAX', number: '077/184', variant: 'RRR Foil', rarity: 'RR', src: 'https://tcgrepublic.com/media/binary/000/250/183/250183.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu V', number: '197/414', variant: 'Regular', rarity: 'RR', src: 'https://tcgrepublic.com/media/binary/000/253/780/253780.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '028/049', variant: 'C', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/077/663/77663.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '063/173', variant: 'Regular', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/080/192/80192.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu ex', number: '054/175', variant: 'Foil', rarity: 'RR', src: 'https://tcgrepublic.com/media/binary/000/615/623/615623.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '006/021', variant: 'Regular', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/704/949/704949.jpg.l2_thumbnail.jpg' },
-      { name: "Team Rocket's Mimikyu", number: '205/193', variant: 'AR Foil', rarity: 'AR', src: 'https://tcgrepublic.com/media/binary/000/728/641/728641.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu ex', number: '006/023', variant: 'Foil', rarity: 'RR', src: 'https://tcgrepublic.com/media/binary/000/379/082/379082.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '088/190', variant: 'Foil', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/500/396/500396.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '051/131', variant: 'Regular', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/087/436/87436.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '063/173', variant: 'Mirror card', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/080/191/80191.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu V', number: '076/184', variant: 'RR Foil', rarity: 'RR', src: 'https://tcgrepublic.com/media/binary/000/250/246/250246.jpg.l2_thumbnail.jpg' },
-      { name: "Team Rocket's Mimikyu", number: '079/193', variant: 'Psychic Energy Mirror', rarity: 'R', src: 'https://tcgrepublic.com/media/binary/000/728/209/728209.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu V', number: '027/070', variant: 'RR Foil', rarity: 'RR', src: 'https://tcgrepublic.com/media/binary/000/189/111/189111.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '050/100', variant: 'U', rarity: 'U', src: 'https://tcgrepublic.com/media/binary/000/319/562/319562.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '034/071', variant: 'R Foil', rarity: 'R', src: 'https://tcgrepublic.com/media/binary/000/407/966/407966.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '008/022', variant: 'Regular', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/592/573/592573.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '058/060', variant: 'AR', rarity: 'AR', src: 'https://tcgrepublic.com/media/binary/000/493/346/493346.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '289/S-P', variant: 'Promo', rarity: 'P', src: 'https://tcgrepublic.com/media/binary/000/383/619/383619.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '198/SV-P', variant: 'Promo', rarity: 'P', src: 'https://tcgrepublic.com/media/binary/000/503/521/503521.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '010/020', variant: 'CHR', rarity: 'AR', src: 'https://tcgrepublic.com/media/binary/000/180/967/180967.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '070/066', variant: 'CHR', rarity: 'AR', src: 'https://tcgrepublic.com/media/binary/000/228/035/228035.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu GX', number: '243/150', variant: 'SSR', rarity: 'SR', src: 'https://tcgrepublic.com/media/binary/000/152/392/152392.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu GX', number: '114/098', variant: 'SR', rarity: 'SR', src: 'https://tcgrepublic.com/media/binary/000/137/392/137392.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu GX', number: '122/098', variant: 'HR', rarity: 'UR', src: 'https://tcgrepublic.com/media/binary/000/137/400/137400.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '075/098', variant: 'R', rarity: 'R', src: 'https://tcgrepublic.com/media/binary/000/137/353/137353.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '050/049', variant: 'R', rarity: 'R', src: 'https://tcgrepublic.com/media/binary/000/174/288/174288.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '081/131', variant: 'Regular', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/288/792/288792.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '083/190', variant: 'Regular', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/246/742/246742.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '070/190', variant: 'Regular', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/334/862/334862.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '080/190', variant: 'Regular', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/462/823/462823.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu V', number: '071/184', variant: 'RR', rarity: 'RR', src: 'https://tcgrepublic.com/media/binary/000/334/863/334863.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu VMAX', number: '072/184', variant: 'RRR', rarity: 'RR', src: 'https://tcgrepublic.com/media/binary/000/334/864/334864.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu V', number: '233/184', variant: 'CSR', rarity: 'SAR', src: 'https://tcgrepublic.com/media/binary/000/335/024/335024.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu VMAX', number: '234/184', variant: 'CSR', rarity: 'SAR', src: 'https://tcgrepublic.com/media/binary/000/335/025/335025.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '326/414', variant: 'Regular', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/346/291/346291.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '015/024', variant: 'Promo', rarity: 'P', src: 'https://tcgrepublic.com/media/binary/000/371/824/371824.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '034/044', variant: 'Promo', rarity: 'P', src: 'https://tcgrepublic.com/media/binary/000/208/539/208539.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '005/026', variant: 'Promo', rarity: 'P', src: 'https://tcgrepublic.com/media/binary/000/274/473/274473.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '049/066', variant: 'R', rarity: 'R', src: 'https://tcgrepublic.com/media/binary/000/228/014/228014.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '078/173', variant: 'Regular', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/214/763/214763.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '045/158', variant: 'Regular', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/251/532/251532.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '046/150', variant: 'U', rarity: 'U', src: 'https://tcgrepublic.com/media/binary/000/152/195/152195.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '038/046', variant: 'Promo', rarity: 'P', src: 'https://tcgrepublic.com/media/binary/000/130/214/130214.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '042/066', variant: 'R', rarity: 'R', src: 'https://tcgrepublic.com/media/binary/000/127/741/127741.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '044/050', variant: 'U', rarity: 'U', src: 'https://tcgrepublic.com/media/binary/000/119/168/119168.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '041/050', variant: 'C', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/118/923/118923.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '043/050', variant: 'R', rarity: 'R', src: 'https://tcgrepublic.com/media/binary/000/118/925/118925.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '064/060', variant: 'SR', rarity: 'SR', src: 'https://tcgrepublic.com/media/binary/000/493/352/493352.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '057/060', variant: 'R', rarity: 'R', src: 'https://tcgrepublic.com/media/binary/000/493/345/493345.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '068/066', variant: 'AR', rarity: 'AR', src: 'https://tcgrepublic.com/media/binary/000/524/111/524111.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '108/SV-P', variant: 'Promo', rarity: 'P', src: 'https://tcgrepublic.com/media/binary/000/468/190/468190.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '092/190', variant: 'Regular', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/555/211/555211.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '077/187', variant: 'Regular', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/592/572/592572.jpg.l2_thumbnail.jpg' },
+      { name: 'Mimikyu', number: '078/187', variant: 'Regular', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/592/573/592573.jpg.l2_thumbnail.jpg' },
       { name: "Team Rocket's Mimikyu", number: '341/742', variant: 'Regular', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/734/106/734106.jpg.l2_thumbnail.jpg' },
       { name: "Team Rocket's Mimikyu", number: '042/098', variant: 'U', rarity: 'U', src: 'https://tcgrepublic.com/media/binary/000/661/466/661466.jpg.l2_thumbnail.jpg' },
       { name: "Team Rocket's Mimikyu", number: '079/193', variant: 'Regular', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/727/764/727764.jpg.l2_thumbnail.jpg' },
@@ -621,7 +543,7 @@
       setSearch: '',
       ownershipFilter: 'all',
       priceBadgeMode: 'raw',
-      deltaWindow: '24h', // '24h' | '30d'
+      deltaWindow: '24h',
       rarityFilter: 'ALL',
       sortBy: 'num',
       gridCols: 6,
@@ -842,13 +764,7 @@
 
       const diffEur = currentEur - baselineEur;
       const pct = (diffEur / baselineEur) * 100;
-      return {
-        diffEur,
-        pct,
-        direction: diffEur > 0 ? 'up' : 'down',
-        label,
-        historyPoints
-      };
+      return { diffEur, pct, direction: diffEur > 0 ? 'up' : 'down', label, historyPoints };
     }
 
     function renderSparklineSvg(points) {
@@ -1220,6 +1136,8 @@
 
     function handleSetSearch(val) { state.setSearch = val; refreshActiveGridOnly(); }
     function setOwnershipFilter(filter) { state.ownershipFilter = filter; render(); }
+    function setRarityFilter(rarity) { state.rarityFilter = rarity; render(); }
+    function setSortBy(sort) { state.sortBy = sort; saveState(); render(); }
     function setPriceBadgeMode(mode) { state.priceBadgeMode = mode; saveState(); render(); }
     function setGridCols(cols) { state.gridCols = cols; saveState(); render(); }
 
@@ -1329,7 +1247,6 @@
             </div>
 
             <div class="sm:col-span-7 space-y-4">
-              <!-- Market Price Delta Box (Screenshot Style) -->
               <div class="bg-mpCard border border-mpBorder rounded-2xl p-4 space-y-3">
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2">
@@ -1601,10 +1518,17 @@
         const q = state.setSearch.trim().toLowerCase();
         filtered = filtered.filter(c => c.name.toLowerCase().includes(q) || c.num.toLowerCase().includes(q) || c.rarity.toLowerCase().includes(q));
       }
-      if (state.sortBy === 'price-desc') filtered.sort((a, b) => (state.priceBadgeMode === 'psa10' ? b.psa10Usd - a.psa10Usd : b.rawEur - a.rawEur));
-      else if (state.sortBy === 'price-asc') filtered.sort((a, b) => (state.priceBadgeMode === 'psa10' ? a.psa10Usd - b.psa10Usd : a.rawEur - b.rawEur));
-      else if (state.sortBy === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name));
-      else filtered.sort((a, b) => a.index - b.index);
+      if (state.sortBy === 'price-desc') {
+        filtered.sort((a, b) => (state.priceBadgeMode === 'psa10' ? b.psa10Usd - a.psa10Usd : b.rawEur - a.rawEur));
+      } else if (state.sortBy === 'price-asc') {
+        filtered.sort((a, b) => (state.priceBadgeMode === 'psa10' ? a.psa10Usd - b.psa10Usd : a.rawEur - b.rawEur));
+      } else if (state.sortBy === 'num-desc') {
+        filtered.sort((a, b) => b.index - a.index);
+      } else if (state.sortBy === 'name') {
+        filtered.sort((a, b) => a.name.localeCompare(b.name));
+      } else {
+        filtered.sort((a, b) => a.index - b.index);
+      }
       return filtered;
     }
 
@@ -1640,15 +1564,40 @@
             </div>
           </div>
 
-          <div class="flex flex-col sm:flex-row gap-2">
-            <input id="setSearchInput" type="text" value="${escapeAttr(state.setSearch)}" oninput="handleSetSearch(this.value)" placeholder="Search ${escapeAttr(set.name)} by name or #..." class="flex-1 bg-mpCard border border-mpBorder focus:border-mpGold rounded-full px-4 py-2 text-xs sm:text-sm text-white placeholder-mpMuted outline-none" />
-            <div class="flex items-center gap-2 justify-between sm:justify-end">
-              <div class="flex items-center bg-mpCard p-1 rounded-full border border-mpBorder">
-                <button onclick="setPriceBadgeMode('raw')" class="px-3 py-1 rounded-full text-xs font-bold ${state.priceBadgeMode === 'raw' ? 'bg-mpGold text-black' : 'text-mpMuted'}">Raw €</button>
-                <button onclick="setPriceBadgeMode('psa10')" class="px-3 py-1 rounded-full text-xs font-bold ${state.priceBadgeMode === 'psa10' ? 'bg-mpGold text-black' : 'text-mpMuted'}">PSA 10 $</button>
+          <div class="flex flex-col gap-2">
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="setSearchInput" type="text" value="${escapeAttr(state.setSearch)}" oninput="handleSetSearch(this.value)" placeholder="Search ${escapeAttr(set.name)} by name or #..." class="flex-1 bg-mpCard border border-mpBorder focus:border-mpGold rounded-full px-4 py-2 text-xs sm:text-sm text-white placeholder-mpMuted outline-none" />
+              <div class="flex items-center gap-2 flex-wrap justify-between sm:justify-end">
+                <select onchange="setSortBy(this.value)" class="bg-mpCard border border-mpBorder focus:border-mpGold rounded-full px-3.5 py-2 text-xs font-bold text-white outline-none">
+                  <option value="num" ${state.sortBy === 'num' ? 'selected' : ''}>Number: 1 → sidste</option>
+                  <option value="num-desc" ${state.sortBy === 'num-desc' ? 'selected' : ''}>Number: sidste → 1</option>
+                  <option value="price-desc" ${state.sortBy === 'price-desc' ? 'selected' : ''}>Pris: Højt → lav</option>
+                  <option value="price-asc" ${state.sortBy === 'price-asc' ? 'selected' : ''}>Pris: Lav → høj</option>
+                  <option value="name" ${state.sortBy === 'name' ? 'selected' : ''}>Navn: A → Å</option>
+                </select>
+                <div class="flex items-center bg-mpCard p-1 rounded-full border border-mpBorder">
+                  <button onclick="setPriceBadgeMode('raw')" class="px-3 py-1 rounded-full text-xs font-bold ${state.priceBadgeMode === 'raw' ? 'bg-mpGold text-black' : 'text-mpMuted'}">Raw €</button>
+                  <button onclick="setPriceBadgeMode('psa10')" class="px-3 py-1 rounded-full text-xs font-bold ${state.priceBadgeMode === 'psa10' ? 'bg-mpGold text-black' : 'text-mpMuted'}">PSA 10 $</button>
+                </div>
+                <div class="flex items-center bg-mpCard p-1 rounded-full border border-mpBorder">
+                  ${[2, 3, 6].map(cols => `<button onclick="setGridCols(${cols})" class="px-2.5 py-1 rounded-full text-xs font-bold ${state.gridCols === cols ? 'bg-mpElevated text-white' : 'text-mpMuted'}">${cols}x</button>`).join('')}
+                </div>
               </div>
-              <div class="flex items-center bg-mpCard p-1 rounded-full border border-mpBorder">
-                ${[2, 3, 6].map(cols => `<button onclick="setGridCols(${cols})" class="px-2.5 py-1 rounded-full text-xs font-bold ${state.gridCols === cols ? 'bg-mpElevated text-white' : 'text-mpMuted'}">${cols}x</button>`).join('')}
+            </div>
+
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+                ${['ALL', 'MUR', 'SAR', 'MA', 'SR', 'AR', 'RR', 'R', 'U', 'C', 'P'].map(r => `
+                  <button onclick="setRarityFilter('${r}')" class="px-2.5 py-1 rounded-full text-[11px] font-bold border shrink-0 ${state.rarityFilter === r ? 'bg-mpGold text-black border-mpGold' : 'bg-mpCard text-mpMuted border-mpBorder hover:text-white'}">${r}</button>
+                `).join('')}
+              </div>
+              <div class="flex items-center gap-2 text-xs text-mpMuted">
+                <span id="setFilteredCount">${filtered.length} shown</span>
+                <div class="flex items-center bg-mpCard p-0.5 rounded-full border border-mpBorder">
+                  ${[['all', 'All'], ['owned', 'Owned'], ['missing', 'Missing']].map(([val, lbl]) => `
+                    <button onclick="setOwnershipFilter('${val}')" class="px-2.5 py-1 rounded-full text-[11px] font-bold ${state.ownershipFilter === val ? 'bg-mpElevated text-white' : 'text-mpMuted'}">${lbl}</button>
+                  `).join('')}
+                </div>
               </div>
             </div>
           </div>
@@ -1756,4 +1705,3 @@
   </script>
 </body>
 </html>
-```[cite: 12]
