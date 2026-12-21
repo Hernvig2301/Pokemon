@@ -1,4 +1,3 @@
-
 const https = require('https');
 
 const DATABASE_URL =
@@ -159,13 +158,49 @@ async function fetchSetPrices(setCfg) {
 async function main() {
   const existingMarket = (await fetchJson(`${DATABASE_URL.replace(/\/$/, '')}/marketPrices.json`)) || {};
   const mergedMarket = { ...existingMarket };
+  const today = new Date().toISOString().slice(0, 10);
   let totalUpdated = 0;
 
   for (const setCfg of SETS) {
     const setPrices = await fetchSetPrices(setCfg);
-    const keys = Object.keys(setPrices);
-    totalUpdated += keys.length;
-    Object.assign(mergedMarket, setPrices);
+
+    for (const [cardKey, next] of Object.entries(setPrices)) {
+      const prev = existingMarket[cardKey] || {};
+      const history = prev.history && typeof prev.history === 'object' ? { ...prev.history } : {};
+
+      // Bevar gårsdagens pris i history, hvis den endnu ikke er gemt
+      if (typeof prev.rawEur === 'number' && typeof prev.updatedAt === 'number') {
+        const prevDate = new Date(prev.updatedAt).toISOString().slice(0, 10);
+        if (!history[prevDate]) {
+          history[prevDate] = prev.rawEur;
+        }
+      }
+
+      // Tilføj dagens pris
+      history[today] = next.rawEur;
+
+      // Behold kun de seneste 60 dages historik
+      const dates = Object.keys(history).sort();
+      while (dates.length > 60) {
+        delete history[dates.shift()];
+      }
+
+      // Sæt prevRawEur ud fra den tidligere pris
+      let prevRawEur = typeof prev.prevRawEur === 'number' ? prev.prevRawEur : null;
+      if (typeof prev.rawEur === 'number' && Math.abs(prev.rawEur - next.rawEur) >= 0.005) {
+        prevRawEur = prev.rawEur;
+      } else if (prevRawEur === null && dates.length >= 2) {
+        prevRawEur = history[dates[dates.length - 2]];
+      }
+
+      mergedMarket[cardKey] = {
+        ...next,
+        ...(typeof prevRawEur === 'number' ? { prevRawEur } : {}),
+        history
+      };
+
+      totalUpdated++;
+    }
   }
 
   if (totalUpdated > 0) {
