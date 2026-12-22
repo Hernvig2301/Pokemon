@@ -110,53 +110,336 @@
       { id: 'M1L', code: 'M1L', name: 'Mega Brave', jpName: 'メガブレイブ', releaseDate: '2025-08', totalCards: 92, regularCount: 63, badgeBg: 'from-amber-500/20 to-yellow-600/20', accent: '#FBBF24', galleryUrl: 'https://pokecardex.com/series/M1L', tcgdexCandidates: ['m1l', 'M1L'] },
       { id: 'M1S', code: 'M1S', name: 'Mega Symphonia', jpName: 'メガシンフォニア', releaseDate: '2025-08', totalCards: 92, regularCount: 63, badgeBg: 'from-cyan-500/20 to-blue-600/20', accent: '#38BDF8', galleryUrl: 'https://pokecardex.com/series/M1S', tcgdexCandidates: ['m1s', 'M1S'] },
       { id: 'M7', code: 'M7', name: 'Aura Seeker', jpName: 'ハドウシーカー', releaseDate: '2026-08', totalCards: 114, regularCount: 78, badgeBg: 'from-sky-500/20 to-indigo-600/20', accent: '#60A5FA', galleryUrl: 'https://pokecardex.com/series/M7', tcgdexCandidates: ['m7', 'M7'] },
-      { id: 'MIMIKYU', code: 'MIM', name: 'Mimikyu Collection', jpName: 'ミミッキュコレクション', releaseDate: 'Custom', totalCards: 50, regularCount: 50, badgeBg: 'from-yellow-400/20 to-purple-500/20', accent: '#FACC15', galleryUrl: 'https://tcgrepublic.com', tcgdexCandidates: [] }
+      { id: 'PSY', code: 'PSY', name: 'Psyduck Collection', jpName: 'コダックコレクション', releaseDate: 'Custom', totalCards: 42, regularCount: 42, badgeBg: 'from-yellow-300/20 to-sky-500/20', accent: '#FDE047', galleryUrl: 'https://pooka.app/species/54/Psyduck?language=ja', tcgdexCandidates: [] }
     ];
 
-    const MIMIKYU_CATALOG = [
-      { name: 'Mimikyu', number: '058/060', variant: 'AR', rarity: 'AR', src: 'https://tcgrepublic.com/media/binary/000/493/346/493346.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '289/S-P', variant: 'Promo', rarity: 'P', src: 'https://tcgrepublic.com/media/binary/000/383/619/383619.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '198/SV-P', variant: 'Promo', rarity: 'P', src: 'https://tcgrepublic.com/media/binary/000/503/521/503521.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '010/020', variant: 'CHR', rarity: 'AR', src: 'https://tcgrepublic.com/media/binary/000/180/967/180967.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '070/066', variant: 'CHR', rarity: 'AR', src: 'https://tcgrepublic.com/media/binary/000/228/035/228035.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu GX', number: '243/150', variant: 'SSR', rarity: 'SR', src: 'https://tcgrepublic.com/media/binary/000/152/392/152392.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu GX', number: '114/098', variant: 'SR', rarity: 'SR', src: 'https://tcgrepublic.com/media/binary/000/137/392/137392.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu GX', number: '122/098', variant: 'HR', rarity: 'UR', src: 'https://tcgrepublic.com/media/binary/000/137/400/137400.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '075/098', variant: 'R', rarity: 'R', src: 'https://tcgrepublic.com/media/binary/000/137/353/137353.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '050/049', variant: 'R', rarity: 'R', src: 'https://tcgrepublic.com/media/binary/000/174/288/174288.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '081/131', variant: 'Regular', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/288/792/288792.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '083/190', variant: 'Regular', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/246/742/246742.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '070/190', variant: 'Regular', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/334/862/334862.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '080/190', variant: 'Regular', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/462/823/462823.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu V', number: '071/184', variant: 'RR', rarity: 'RR', src: 'https://tcgrepublic.com/media/binary/000/334/863/334863.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu VMAX', number: '072/184', variant: 'RRR', rarity: 'RR', src: 'https://tcgrepublic.com/media/binary/000/334/864/334864.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu V', number: '233/184', variant: 'CSR', rarity: 'SAR', src: 'https://tcgrepublic.com/media/binary/000/335/024/335024.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu VMAX', number: '234/184', variant: 'CSR', rarity: 'SAR', src: 'https://tcgrepublic.com/media/binary/000/335/025/335025.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '326/414', variant: 'Regular', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/346/291/346291.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '015/024', variant: 'Promo', rarity: 'P', src: 'https://tcgrepublic.com/media/binary/000/371/824/371824.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '034/044', variant: 'Promo', rarity: 'P', src: 'https://tcgrepublic.com/media/binary/000/208/539/208539.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '005/026', variant: 'Promo', rarity: 'P', src: 'https://tcgrepublic.com/media/binary/000/274/473/274473.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '049/066', variant: 'R', rarity: 'R', src: 'https://tcgrepublic.com/media/binary/000/228/014/228014.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '078/173', variant: 'Regular', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/214/763/214763.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '045/158', variant: 'Regular', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/251/532/251532.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '046/150', variant: 'U', rarity: 'U', src: 'https://tcgrepublic.com/media/binary/000/152/195/152195.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '038/046', variant: 'Promo', rarity: 'P', src: 'https://tcgrepublic.com/media/binary/000/130/214/130214.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '042/066', variant: 'R', rarity: 'R', src: 'https://tcgrepublic.com/media/binary/000/127/741/127741.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '044/050', variant: 'U', rarity: 'U', src: 'https://tcgrepublic.com/media/binary/000/119/168/119168.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '041/050', variant: 'C', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/118/923/118923.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '043/050', variant: 'R', rarity: 'R', src: 'https://tcgrepublic.com/media/binary/000/118/925/118925.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '064/060', variant: 'SR', rarity: 'SR', src: 'https://tcgrepublic.com/media/binary/000/493/352/493352.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '057/060', variant: 'R', rarity: 'R', src: 'https://tcgrepublic.com/media/binary/000/493/345/493345.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '068/066', variant: 'AR', rarity: 'AR', src: 'https://tcgrepublic.com/media/binary/000/524/111/524111.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '108/SV-P', variant: 'Promo', rarity: 'P', src: 'https://tcgrepublic.com/media/binary/000/468/190/468190.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '092/190', variant: 'Regular', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/555/211/555211.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '077/187', variant: 'Regular', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/592/572/592572.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '078/187', variant: 'Regular', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/592/573/592573.jpg.l2_thumbnail.jpg' },
-      { name: "Team Rocket's Mimikyu", number: '341/742', variant: 'Regular', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/734/106/734106.jpg.l2_thumbnail.jpg' },
-      { name: "Team Rocket's Mimikyu", number: '042/098', variant: 'U', rarity: 'U', src: 'https://tcgrepublic.com/media/binary/000/661/466/661466.jpg.l2_thumbnail.jpg' },
-      { name: "Team Rocket's Mimikyu", number: '079/193', variant: 'Regular', rarity: 'C', src: 'https://tcgrepublic.com/media/binary/000/727/764/727764.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '095/150', variant: 'Regular', rarity: 'R', src: 'https://tcgrepublic.com/media/binary/000/080/500/80500.jpg.l2_thumbnail.jpg' },
-      { name: 'Mimikyu', number: '042/100', variant: 'U', rarity: 'U', src: 'https://tcgrepublic.com/media/binary/000/075/515/75515.jpg.l2_thumbnail.jpg' }
+    const PSYDUCK_CATALOG = [
+      {
+        "name": "Psyduck (Sun & Moon Promos)",
+        "number": "286",
+        "variant": "Sun & Moon Promos",
+        "rarity": "P",
+        "src": "https://cdn.pooka.app/card/ja-smp-286.png?size=small",
+        "prices": {
+          "rawEur": 7407.41,
+          "psa9Usd": 9200,
+          "psa10Usd": 17600
+        }
+      },
+      {
+        "name": "Slowpoke & Psyduck-GX (Miracle Twin)",
+        "number": "96",
+        "variant": "Miracle Twin",
+        "rarity": "RR",
+        "src": "https://cdn.pooka.app/card/ja-sm11-96.png?size=small",
+        "prices": {
+          "rawEur": 300.93,
+          "psa9Usd": 374,
+          "psa10Usd": 715
+        }
+      },
+      {
+        "name": "Psyduck (The Town on No Map)",
+        "number": "20",
+        "variant": "The Town on No Map",
+        "rarity": "C",
+        "src": "https://cdn.pooka.app/card/ja-the-town-on-no-map-20.png?size=small",
+        "prices": {
+          "rawEur": 300.93,
+          "psa9Usd": 374,
+          "psa10Usd": 715
+        }
+      },
+      {
+        "name": "Slowpoke & Psyduck-GX (Miracle Twin)",
+        "number": "107",
+        "variant": "Miracle Twin",
+        "rarity": "RR",
+        "src": "https://cdn.pooka.app/card/ja-sm11-107.png?size=small",
+        "prices": {
+          "rawEur": 148.15,
+          "psa9Usd": 184,
+          "psa10Usd": 352
+        }
+      },
+      {
+        "name": "Slowpoke & Psyduck-GX (Miracle Twin)",
+        "number": "95",
+        "variant": "Miracle Twin",
+        "rarity": "RR",
+        "src": "https://cdn.pooka.app/card/ja-sm11-95.png?size=small",
+        "prices": {
+          "rawEur": 126.85,
+          "psa9Usd": 158,
+          "psa10Usd": 301
+        }
+      },
+      {
+        "name": "Psyduck (Black & White Promos)",
+        "number": "167",
+        "variant": "Black & White Promos",
+        "rarity": "P",
+        "src": "https://cdn.pooka.app/card/ja-bwp-167.png?size=small",
+        "prices": {
+          "rawEur": 106.48,
+          "psa9Usd": 132,
+          "psa10Usd": 253
+        }
+      },
+      {
+        "name": "Psyduck (MEGA Dream ex)",
+        "number": "199",
+        "variant": "MEGA Dream ex",
+        "rarity": "AR",
+        "src": "https://cdn.pooka.app/card/ja-m2a-199.png?size=small",
+        "marketKey": "M2a-199"
+      },
+      {
+        "name": "Misty's Psyduck (Hot Air Arena)",
+        "number": "71",
+        "variant": "Hot Air Arena",
+        "rarity": "AR",
+        "src": "https://cdn.pooka.app/card/ja-sv9a-71.png?size=small"
+      },
+      {
+        "name": "Psyduck (MEGA Dream ex)",
+        "number": "32",
+        "variant": "MEGA Dream ex",
+        "rarity": "C",
+        "src": "https://cdn.pooka.app/card/ja-m2a-32.png?size=small",
+        "marketKey": "M2a-32"
+      },
+      {
+        "name": "Misty's Psyduck (Hot Air Arena)",
+        "number": "22",
+        "variant": "Hot Air Arena",
+        "rarity": "C",
+        "src": "https://cdn.pooka.app/card/ja-sv9a-22.png?size=small"
+      },
+      {
+        "name": "Psyduck (Pokémon Card 151)",
+        "number": "175",
+        "variant": "Pokémon Card 151",
+        "rarity": "AR",
+        "src": "https://cdn.pooka.app/card/ja-sv2a-175.png?size=small"
+      },
+      {
+        "name": "Psyduck (Pokémon Card 151)",
+        "number": "54",
+        "variant": "Pokémon Card 151",
+        "rarity": "C",
+        "src": "https://cdn.pooka.app/card/ja-sv2a-54.png?size=small"
+      },
+      {
+        "name": "Psyduck (Scarlet & Violet Promos)",
+        "number": "262",
+        "variant": "Scarlet & Violet Promos",
+        "rarity": "P",
+        "src": "https://cdn.pooka.app/card/ja-svp-262.png?size=small"
+      },
+      {
+        "name": "Psyduck (Space Juggler)",
+        "number": "16",
+        "variant": "Space Juggler",
+        "rarity": "C",
+        "src": "https://cdn.pooka.app/card/ja-s10p-16.png?size=small"
+      },
+      {
+        "name": "Psyduck (Starter Deck 100)",
+        "number": "76",
+        "variant": "Starter Deck 100",
+        "rarity": "C",
+        "src": "https://cdn.pooka.app/card/ja-si-76.png?size=small"
+      },
+      {
+        "name": "Psyduck (Jet-Black Spirit)",
+        "number": "9",
+        "variant": "Jet-Black Spirit",
+        "rarity": "C",
+        "src": "https://cdn.pooka.app/card/ja-s6k-9.png?size=small"
+      },
+      {
+        "name": "Psyduck (Remix Bout)",
+        "number": "17",
+        "variant": "Remix Bout",
+        "rarity": "C",
+        "src": "https://cdn.pooka.app/card/ja-sm11a-17.png?size=small"
+      },
+      {
+        "name": "Psyduck (Sun & Moon Family Box)",
+        "number": "13",
+        "variant": "Sun & Moon Family Box",
+        "rarity": "C",
+        "src": "https://cdn.pooka.app/card/ja-sml-13.png?size=small"
+      },
+      {
+        "name": "Slowpoke & Psyduck-GX (Miracle Twin)",
+        "number": "11",
+        "variant": "Miracle Twin",
+        "rarity": "RR",
+        "src": "https://cdn.pooka.app/card/ja-sm11-11.png?size=small"
+      },
+      {
+        "name": "Psyduck (Great Detective Pikachu)",
+        "number": "10",
+        "variant": "Great Detective Pikachu",
+        "rarity": "C",
+        "src": "https://cdn.pooka.app/card/ja-smp2-10.png?size=small"
+      },
+      {
+        "name": "Psyduck (Great Detective Pikachu)",
+        "number": "9",
+        "variant": "Great Detective Pikachu",
+        "rarity": "C",
+        "src": "https://cdn.pooka.app/card/ja-smp2-9.png?size=small"
+      },
+      {
+        "name": "Psyduck (Trainer Battle Decks)",
+        "number": "1",
+        "variant": "Trainer Battle Decks",
+        "rarity": "C",
+        "src": "https://cdn.pooka.app/card/ja-smk-1.png?size=small"
+      },
+      {
+        "name": "Psyduck (Tag Bolt)",
+        "number": "24",
+        "variant": "Tag Bolt",
+        "rarity": "C",
+        "src": "https://cdn.pooka.app/card/ja-sm9-24.png?size=small"
+      },
+      {
+        "name": "Psyduck (Collection Sun)",
+        "number": "12",
+        "variant": "Collection Sun",
+        "rarity": "C",
+        "src": "https://cdn.pooka.app/card/ja-sm1s-12.png?size=small"
+      },
+      {
+        "name": "Psyduck (Golduck BREAK + Palkia-EX Combo Deck)",
+        "number": "1",
+        "variant": "Golduck BREAK + Palkia-EX Combo Deck",
+        "rarity": "C",
+        "src": "https://cdn.pooka.app/card/ja-xyf-1.png?size=small"
+      },
+      {
+        "name": "Psyduck (Cold Flare)",
+        "number": "15",
+        "variant": "Cold Flare",
+        "rarity": "C",
+        "src": "https://cdn.pooka.app/card/ja-bw6-bc-15.png?size=small"
+      },
+      {
+        "name": "Psyduck (Keldeo Battle Strength Deck)",
+        "number": "1",
+        "variant": "Keldeo Battle Strength Deck",
+        "rarity": "C",
+        "src": "https://cdn.pooka.app/card/ja-kld-1.png?size=small"
+      },
+      {
+        "name": "Psyduck (Clash at the Summit)",
+        "number": "15",
+        "variant": "Clash at the Summit",
+        "rarity": "C",
+        "src": "https://cdn.pooka.app/card/ja-l3-15.png?size=small"
+      },
+      {
+        "name": "Psyduck (Galactic's Conquest)",
+        "number": "26",
+        "variant": "Galactic's Conquest",
+        "rarity": "C",
+        "src": "https://cdn.pooka.app/card/ja-dpt1-26.png?size=small"
+      },
+      {
+        "name": "Psyduck (Shining Darkness)",
+        "number": "22",
+        "variant": "Shining Darkness",
+        "rarity": "C",
+        "src": "https://cdn.pooka.app/card/ja-dp3-22.png?size=small"
+      },
+      {
+        "name": "Psyduck δ (Holon Phantom)",
+        "number": "18",
+        "variant": "Holon Phantom",
+        "rarity": "C",
+        "src": "https://cdn.pooka.app/card/ja-holon-phantom-18.png?size=small"
+      },
+      {
+        "name": "Psyduck (ADV Promos)",
+        "number": "56",
+        "variant": "ADV Promos",
+        "rarity": "P",
+        "src": "https://cdn.pooka.app/card/ja-adv-promos-56.png?size=small"
+      },
+      {
+        "name": "Psyduck (Miracle of the Desert)",
+        "number": "14",
+        "variant": "Miracle of the Desert",
+        "rarity": "C",
+        "src": "https://cdn.pooka.app/card/ja-miracle-of-the-desert-14.png?size=small"
+      },
+      {
+        "name": "Psyduck (Darkness, and to Light...)",
+        "number": "26",
+        "variant": "Darkness, and to Light...",
+        "rarity": "C",
+        "src": "https://cdn.pooka.app/card/ja-darkness-and-to-light--26.png?size=small"
+      },
+      {
+        "name": "Sabrina's Psyduck (Challenge from the Darkness)",
+        "number": "36",
+        "variant": "Challenge from the Darkness",
+        "rarity": "C",
+        "src": "https://cdn.pooka.app/card/ja-challenge-from-the-darkness-36.png?size=small"
+      },
+      {
+        "name": "Misty's Psyduck (Leaders' Stadium)",
+        "number": "21",
+        "variant": "Leaders' Stadium",
+        "rarity": "C",
+        "src": "https://cdn.pooka.app/card/ja-leaders-stadium-21.png?size=small"
+      },
+      {
+        "name": "Misty's Psyduck (Hanada City Gym Deck)",
+        "number": "12",
+        "variant": "Hanada City Gym Deck",
+        "rarity": "C",
+        "src": "https://cdn.pooka.app/card/ja-hanada-city-gym-deck-12.png?size=small"
+      },
+      {
+        "name": "Misty's Psyduck (City Gym Decks)",
+        "number": "12",
+        "variant": "City Gym Decks",
+        "rarity": "C",
+        "src": "https://cdn.pooka.app/card/ja-city-gym-decks-12.png?size=small"
+      },
+      {
+        "name": "Psyduck (Rocket Gang)",
+        "number": "19",
+        "variant": "Rocket Gang",
+        "rarity": "C",
+        "src": "https://cdn.pooka.app/card/ja-rocket-gang-19.png?size=small"
+      },
+      {
+        "name": "Psyduck (Mystery of the Fossils)",
+        "number": "10",
+        "variant": "Mystery of the Fossils",
+        "rarity": "C",
+        "src": "https://cdn.pooka.app/card/ja-mystery-of-the-fossils-10.png?size=small"
+      },
+      {
+        "name": "Psyduck (Miscellaneous Promos)",
+        "number": "111",
+        "variant": "Miscellaneous Promos",
+        "rarity": "P",
+        "src": "https://cdn.pooka.app/card/ja-unnumbered-promos-111.png?size=small"
+      },
+      {
+        "name": "Misty's Psyduck (Miscellaneous Decks)",
+        "number": "12",
+        "variant": "Miscellaneous Decks",
+        "rarity": "C",
+        "src": "https://cdn.pooka.app/card/ja-miscellaneous-decks-12.png?size=small"
+      }
     ];
 
     const M7_CATALOG = [
@@ -470,16 +753,18 @@
 
     function buildSets() {
       MEGA_SETS.forEach(set => {
-        if (set.id === 'MIMIKYU') {
-          const cards = MIMIKYU_CATALOG.map((item, idx) => {
+        if (set.id === 'PSY') {
+          const cards = PSYDUCK_CATALOG.map((item, idx) => {
             const i = idx + 1;
-            const cardId = `MIMIKYU-${i}`;
-            const prices = BUILTIN_PRICE_OVERRIDES[cardId] || basePricesForRarity(item.rarity);
+            const cardId = `PSY-${i}`;
+            const prices = BUILTIN_PRICE_OVERRIDES[cardId] || item.prices || basePricesForRarity(item.rarity);
             return {
               id: cardId, setId: set.id, index: i,
-              num: `${String(i).padStart(2, '0')}/50 • ${item.number}`,
-              name: item.variant && item.variant !== 'Regular' ? `${item.name} (${item.variant})` : item.name,
-              rarity: item.rarity, imageUrl: item.src, fallbackImageUrl: item.src, ...prices
+              num: `${String(i).padStart(2, '0')}/42 • #${item.number}`,
+              name: item.name,
+              rarity: item.rarity, imageUrl: item.src, fallbackImageUrl: item.src,
+              ...(item.marketKey ? { marketKey: item.marketKey } : {}),
+              ...prices
             };
           });
           set.totalCards = cards.length;
@@ -802,7 +1087,8 @@
     function getCardEffective(card) {
       const p = state.priceOverrides[card.id] || {};
       const builtin = BUILTIN_PRICE_OVERRIDES[card.id] || {};
-      const m = marketPrices[card.id] || {};
+      const priceKey = card.marketKey || card.id;
+      const m = marketPrices[priceKey] || marketPrices[card.id] || {};
       const img = state.imageOverrides[card.id] || card.imageUrl;
       const customName = typeof state.nameOverrides[card.id] === 'string' && state.nameOverrides[card.id].trim()
         ? state.nameOverrides[card.id].trim()
@@ -1480,7 +1766,7 @@
             ${MEGA_SETS.map(set => {
               const ownedCount = set.cards.filter(c => !!state.owned[c.id]).length;
               const total = set.cards.length;
-              const cover = getCardEffective(set.id === 'MIMIKYU' ? set.cards[0] : (set.cards[total - 1] || set.cards[0]));
+              const cover = getCardEffective(set.id === 'PSY' ? set.cards[6] : (set.cards[total - 1] || set.cards[0]));
               const masterEur = set.cards.reduce((sum, c) => sum + getCardEffective(c).rawEur, 0);
 
               return `
