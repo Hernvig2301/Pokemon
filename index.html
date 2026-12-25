@@ -1,127 +1,137 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="da" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Monprice — Japanese Mega Evolution Tracker</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F5A623'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='30' font-weight='900' fill='%230E0E10'%3EMP%3C/text%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            jp: ['Noto Sans JP', 'sans-serif'],
-          },
           colors: {
             mpBg: '#0E0E10',
-            mpCard: '#1A1A1E',
-            mpElevated: '#242429',
-            mpBorder: '#2C2C32',
+            mpCard: '#17171B',
+            mpElevated: '#202026',
+            mpBorder: '#2A2A32',
+            mpText: '#E4E4E7',
+            mpMuted: '#8E8E98',
             mpGold: '#F5A623',
-            mpGoldDark: '#D48806',
-            mpText: '#F5F5F7',
-            mpMuted: '#9A9AA3',
+            mpGoldDark: '#D48B14'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            jp: ['Noto Sans JP', 'Hiragino Sans', 'sans-serif']
           }
         }
       }
-    }
+    };
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+JP:wght@700;900&display=swap" rel="stylesheet" />
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <style>
-    body { background-color: #0E0E10; color: #F5F5F7; font-family: 'Inter', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background-color: #0E0E10; color: #E4E4E7; -webkit-tap-highlight-color: transparent; }
+    .card-aspect { aspect-ratio: 63 / 88; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .card-aspect { aspect-ratio: 5 / 7; }
-    .modal-backdrop { background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(8px); }
   </style>
 </head>
-<body class="min-h-screen bg-mpBg text-mpText pb-24 md:pb-10">
-  <header class="sticky top-0 z-40 bg-mpBg/95 backdrop-blur-md border-b border-mpBorder">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center gap-3">
-      <button onclick="navigateHome()" class="flex items-center gap-2 shrink-0 group">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-mpGold to-amber-600 flex items-center justify-center text-black font-black text-sm shadow-lg shadow-amber-500/20">MP</div>
-        <div class="hidden sm:flex flex-col items-start leading-none">
-          <span class="font-extrabold text-base tracking-tight text-white group-hover:text-mpGold transition">Monprice</span>
-          <span class="text-[10px] font-semibold text-mpMuted tracking-wider uppercase">JP Mega</span>
+<body class="min-h-screen flex flex-col font-sans selection:bg-mpGold selection:text-black">
+
+  <!-- Toast -->
+  <div id="statusToast" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[100] px-4 py-2.5 rounded-2xl bg-mpElevated border border-mpGold/40 shadow-2xl text-xs font-bold text-white flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-mpGold"></span>
+    <span id="statusToastText"></span>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-mpBg/85 backdrop-blur-xl border-b border-mpBorder">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 shrink-0 cursor-pointer" onclick="navigateHome()">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-mpGold to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20 shrink-0" aria-hidden="true">
+          <svg viewBox="0 0 36 36" class="w-6 h-6">
+            <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-family="Inter,sans-serif" font-size="16" font-weight="900" fill="#0E0E10">MP</text>
+          </svg>
+        </span>
+        <div class="hidden sm:block leading-tight">
+          <div class="flex items-center gap-2">
+            <span class="text-sm font-black tracking-tight text-white">Monprice</span>
+            <span id="cloudSyncBadge" class="px-1.5 py-0.5 rounded bg-white/5 text-mpMuted border border-white/10 text-[10px] font-bold">Local</span>
+          </div>
+          <div class="text-[10px] font-semibold text-mpMuted">Japanese Mega Era</div>
         </div>
-        <span id="cloudSyncBadge" class="px-1.5 py-0.5 rounded bg-white/5 text-mpMuted border border-white/10 text-[10px] font-bold">Local</span>
-      </button>
-
-      <nav class="hidden md:flex items-center gap-1 ml-2 bg-mpCard p-1 rounded-full border border-mpBorder">
-        <button onclick="switchTab('home')" id="nav-desktop-home" class="px-4 py-1.5 rounded-full text-xs font-bold bg-mpGold text-black transition">Home</button>
-        <button onclick="switchTab('collection')" id="nav-desktop-collection" class="px-4 py-1.5 rounded-full text-xs font-semibold text-mpMuted hover:text-white transition">Collection</button>
-        <button onclick="switchTab('portfolio')" id="nav-desktop-portfolio" class="px-4 py-1.5 rounded-full text-xs font-semibold text-mpMuted hover:text-white transition">Portfolio</button>
-        <button onclick="switchTab('tools')" id="nav-desktop-tools" class="px-4 py-1.5 rounded-full text-xs font-semibold text-mpMuted hover:text-white transition">Backup / Sync</button>
-      </nav>
-
-      <div class="flex-1 max-w-xl mx-auto relative">
-        <input id="globalSearchInput" type="text" oninput="handleGlobalSearch(this.value)" placeholder="Search cards or sets..."
-          class="w-full bg-mpCard border border-mpBorder focus:border-mpGold rounded-full pl-9 pr-8 py-2 text-xs sm:text-sm text-white placeholder-mpMuted outline-none transition" />
-        <button id="clearGlobalSearchBtn" onclick="clearGlobalSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-mpMuted hover:text-white text-xs px-1">✕</button>
       </div>
 
-      <button onclick="syncAllSetsWithTCGdex()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-mpCard hover:bg-mpElevated border border-mpBorder text-xs font-semibold text-emerald-400 transition shrink-0">
-        <span>↻</span><span>Sync TCGdex</span>
-      </button>
+      <!-- Global Search -->
+      <div class="flex-1 max-w-md relative">
+        <input id="globalSearchInput" type="text" oninput="handleGlobalSearch(this.value)" placeholder="Søg på tværs af alle sæt..."
+          class="w-full bg-mpCard border border-mpBorder focus:border-mpGold rounded-full pl-9 pr-8 py-2 text-xs sm:text-sm text-white placeholder-mpMuted outline-none transition" />
+        <svg class="w-4 h-4 text-mpMuted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+        </svg>
+        <button id="clearGlobalSearchBtn" onclick="clearGlobalSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-mpElevated text-mpMuted hover:text-white text-xs flex items-center justify-center">✕</button>
+      </div>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-1 bg-mpCard p-1 rounded-full border border-mpBorder shrink-0">
+        <button onclick="switchTab('home')" id="nav-desktop-home" class="px-4 py-1.5 rounded-full text-xs font-semibold text-mpMuted hover:text-white transition">Sets</button>
+        <button onclick="switchTab('pulse')" id="nav-desktop-pulse" class="px-4 py-1.5 rounded-full text-xs font-semibold text-mpMuted hover:text-white transition">Pulse</button>
+        <button onclick="switchTab('collection')" id="nav-desktop-collection" class="px-4 py-1.5 rounded-full text-xs font-semibold text-mpMuted hover:text-white transition">Collection</button>
+        <button onclick="switchTab('portfolio')" id="nav-desktop-portfolio" class="px-4 py-1.5 rounded-full text-xs font-semibold text-mpMuted hover:text-white transition">Portfolio</button>
+        <button onclick="switchTab('tools')" id="nav-desktop-tools" class="px-4 py-1.5 rounded-full text-xs font-semibold text-mpMuted hover:text-white transition">Sync</button>
+      </nav>
+
+      <button onclick="openQuickJumpModal()" class="px-3 py-2 rounded-full bg-mpCard hover:bg-mpElevated border border-mpBorder text-xs font-bold text-mpGold shrink-0">Sets ▾</button>
     </div>
   </header>
 
-  <main id="appMain" class="max-w-7xl mx-auto px-3 sm:px-6 pt-5"></main>
+  <!-- Main -->
+  <main id="appMain" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 pt-5 pb-24 md:pb-12"></main>
 
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-mpCard/95 backdrop-blur-md border-t border-mpBorder px-2 py-1.5 flex items-center justify-around">
-    <button onclick="switchTab('home')" id="nav-mobile-home" class="p-2.5 rounded-full text-mpGold">Home</button>
-    <button onclick="switchTab('collection')" id="nav-mobile-collection" class="p-2.5 rounded-full text-mpMuted">Collection</button>
-    <button onclick="switchTab('portfolio')" id="nav-mobile-portfolio" class="p-2.5 rounded-full text-mpMuted">Portfolio</button>
-    <button onclick="switchTab('tools')" id="nav-mobile-tools" class="p-2.5 rounded-full text-mpMuted">Sync</button>
+  <!-- Mobile Bottom Nav -->
+  <nav class="md:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-24px)] max-w-md bg-mpCard/95 backdrop-blur-xl border border-mpBorder rounded-full px-2 py-1.5 flex items-center justify-around shadow-2xl">
+    <button onclick="switchTab('home')" id="nav-mobile-home" class="px-2.5 py-2 rounded-full text-mpMuted text-xs font-bold">Sets</button>
+    <button onclick="switchTab('pulse')" id="nav-mobile-pulse" class="px-2.5 py-2 rounded-full text-mpMuted text-xs font-bold">Pulse</button>
+    <button onclick="switchTab('collection')" id="nav-mobile-collection" class="px-2.5 py-2 rounded-full text-mpMuted text-xs font-bold">Collection</button>
+    <button onclick="switchTab('portfolio')" id="nav-mobile-portfolio" class="px-2.5 py-2 rounded-full text-mpMuted text-xs font-bold">Portfolio</button>
+    <button onclick="switchTab('tools')" id="nav-mobile-tools" class="px-2.5 py-2 rounded-full text-mpMuted text-xs font-bold">Sync</button>
   </nav>
 
-  <div id="cardModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-6 overflow-y-auto" onclick="if(event.target===this)closeCardModal()">
-    <div id="cardModalContent" class="w-full max-w-4xl bg-mpBg border border-mpBorder rounded-3xl shadow-2xl overflow-hidden my-auto max-h-[92vh] overflow-y-auto"></div>
+  <!-- Card Modal -->
+  <div id="cardModal" onclick="if(event.target===this) closeCardModal()" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+    <div id="cardModalContent" class="w-full max-w-3xl bg-mpBg border border-mpBorder rounded-3xl shadow-2xl max-h-[92vh] overflow-y-auto"></div>
   </div>
 
-  <div id="quickJumpModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="if(event.target===this)closeQuickJumpModal()">
-    <div class="w-full max-w-lg bg-mpBg border border-mpBorder rounded-3xl p-5 space-y-3 max-h-[85vh] overflow-y-auto">
+  <!-- Quick Jump Modal -->
+  <div id="quickJumpModal" onclick="if(event.target===this) closeQuickJumpModal()" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-mpBg border border-mpBorder rounded-3xl p-5 space-y-3 max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-white">Jump to Mega Set</h3>
-        <button onclick="closeQuickJumpModal()" class="text-mpMuted hover:text-white">✕</button>
+        <h3 class="text-base font-black text-white">Jump to Set</h3>
+        <button onclick="closeQuickJumpModal()" class="w-8 h-8 rounded-full bg-mpCard text-mpMuted hover:text-white flex items-center justify-center">✕</button>
       </div>
       <div id="quickJumpList" class="space-y-2"></div>
     </div>
   </div>
 
-  <div id="statusToast" class="hidden fixed bottom-20 md:bottom-6 right-4 z-50 bg-mpElevated border border-mpGold/50 text-white px-4 py-2.5 rounded-2xl shadow-2xl text-xs font-semibold">
-    <span id="statusToastText"></span>
-  </div>
-
   <script>
     const MEGA_SETS = [
-      { id: 'M2', code: 'M2', name: 'Inferno X', jpName: 'インフェルノX', releaseDate: '2025-09', totalCards: 116, regularCount: 80, badgeBg: 'from-orange-500/20 to-red-600/20', accent: '#FB923C', galleryUrl: 'https://pokecardex.com/series/M2', tcgdexCandidates: ['m2', 'M2'] },
-      { id: 'M6', code: 'M6', name: 'Storm Emeralda', jpName: 'ストームエメラルダ', releaseDate: '2026-06', totalCards: 113, regularCount: 76, badgeBg: 'from-emerald-500/20 to-teal-600/20', accent: '#34D399', galleryUrl: 'https://pokecardex.com/series/M6', tcgdexCandidates: ['m6', 'M6'] },
-      { id: 'M5', code: 'M5', name: 'Abyss Eye', jpName: 'アビスアイ', releaseDate: '2026-04', totalCards: 118, regularCount: 81, badgeBg: 'from-indigo-500/20 to-purple-600/20', accent: '#818CF8', galleryUrl: 'https://pokecardex.com/series/M5', tcgdexCandidates: ['m5', 'M5'] },
-      { id: 'M4', code: 'M4', name: 'Ninja Spinner', jpName: 'ニンジャスピナー', releaseDate: '2026-03', totalCards: 120, regularCount: 83, badgeBg: 'from-slate-500/20 to-zinc-700/20', accent: '#94A3B8', galleryUrl: 'https://pokecardex.com/series/M4', tcgdexCandidates: ['m4', 'M4'] },
-      { id: 'M3', code: 'M3', name: 'Nihil Zero', jpName: 'ムニキスゼロ', releaseDate: '2026-01', totalCards: 117, regularCount: 80, badgeBg: 'from-violet-500/20 to-fuchsia-700/20', accent: '#C084FC', galleryUrl: 'https://pokecardex.com/series/M3', tcgdexCandidates: ['m3', 'M3'] },
-      { id: 'M2a', code: 'M2a', name: 'MEGA Dream ex', jpName: 'MEGAドリームex', releaseDate: '2025-11', totalCards: 250, regularCount: 193, badgeBg: 'from-pink-500/20 to-amber-500/20', accent: '#F472B6', galleryUrl: 'https://pokecardex.com/series/M2A', tcgdexCandidates: ['m2a', 'M2a'] },
-      { id: 'M1L', code: 'M1L', name: 'Mega Brave', jpName: 'メガブレイブ', releaseDate: '2025-08', totalCards: 92, regularCount: 63, badgeBg: 'from-amber-500/20 to-yellow-600/20', accent: '#FBBF24', galleryUrl: 'https://pokecardex.com/series/M1L', tcgdexCandidates: ['m1l', 'M1L'] },
-      { id: 'M1S', code: 'M1S', name: 'Mega Symphonia', jpName: 'メガシンフォニア', releaseDate: '2025-08', totalCards: 92, regularCount: 63, badgeBg: 'from-cyan-500/20 to-blue-600/20', accent: '#38BDF8', galleryUrl: 'https://pokecardex.com/series/M1S', tcgdexCandidates: ['m1s', 'M1S'] },
-      { id: 'M7', code: 'M7', name: 'Aura Seeker', jpName: 'ハドウシーカー', releaseDate: '2026-08', totalCards: 114, regularCount: 78, badgeBg: 'from-sky-500/20 to-indigo-600/20', accent: '#60A5FA', galleryUrl: 'https://pokecardex.com/series/M7', tcgdexCandidates: ['m7', 'M7'] },
-      { id: 'PSY', code: 'PSY', name: 'Psyduck Collection', jpName: 'コダックコレクション', releaseDate: 'Custom', totalCards: 42, regularCount: 42, badgeBg: 'from-yellow-300/20 to-sky-500/20', accent: '#FDE047', galleryUrl: 'https://pooka.app/species/54/Psyduck?language=ja', tcgdexCandidates: [] }
+      { id: 'M7',  code: 'M7',  name: 'Abyss Eye',         jpName: 'アビスアイ',           releaseDate: '2026', totalCards: 114, regularCount: 78,  accent: '#38BDF8', badgeBg: 'from-sky-500/30 to-indigo-900/40',   tcgdexCandidates: ['M7', 'm7'],   galleryUrl: 'https://www.pokecardex.com/series/jp/M7' },
+      { id: 'M6',  code: 'M6',  name: 'Emerald Storm',     jpName: 'エメラルドストーム',   releaseDate: '2026', totalCards: 113, regularCount: 76,  accent: '#34D399', badgeBg: 'from-emerald-500/30 to-teal-900/40', tcgdexCandidates: ['M6', 'm6'],   galleryUrl: 'https://www.pokecardex.com/series/jp/M6' },
+      { id: 'M5',  code: 'M5',  name: 'Ninja Spinner',     jpName: 'ニンジャスピナー',     releaseDate: '2026', totalCards: 118, regularCount: 81,  accent: '#A78BFA', badgeBg: 'from-purple-500/30 to-slate-900/40', tcgdexCandidates: ['M5', 'm5'],   galleryUrl: 'https://www.pokecardex.com/series/jp/M5' },
+      { id: 'M4',  code: 'M4',  name: 'Nullifying Zero',   jpName: 'ナリファイングゼロ',   releaseDate: '2026', totalCards: 120, regularCount: 83,  accent: '#F472B6', badgeBg: 'from-pink-500/30 to-purple-900/40',  tcgdexCandidates: ['M4', 'm4'],   galleryUrl: 'https://www.pokecardex.com/series/jp/M4' },
+      { id: 'M3',  code: 'M3',  name: 'Nihil Zero',        jpName: 'ニヒルゼロ',           releaseDate: '2026', totalCards: 117, regularCount: 80,  accent: '#FB923C', badgeBg: 'from-orange-500/30 to-stone-900/40', tcgdexCandidates: ['M3', 'm3'],   galleryUrl: 'https://www.pokecardex.com/series/jp/M3' },
+      { id: 'M2a', code: 'M2a', name: 'MEGA Dream ex',     jpName: 'メガドリームex',       releaseDate: '2025', totalCards: 250, regularCount: 193, accent: '#F5A623', badgeBg: 'from-amber-500/30 to-rose-900/40',   tcgdexCandidates: ['M2a', 'm2a'], galleryUrl: 'https://www.pokecardex.com/series/jp/M2a' },
+      { id: 'M2',  code: 'M2',  name: 'Inferno X',         jpName: 'インフェルノX',        releaseDate: '2025', totalCards: 116, regularCount: 80,  accent: '#F87171', badgeBg: 'from-red-500/30 to-orange-900/40',   tcgdexCandidates: ['M2', 'm2'],   galleryUrl: 'https://www.pokecardex.com/series/jp/M2' },
+      { id: 'M1S', code: 'M1S', name: 'Mega Symphonia',    jpName: 'メガシンフォニア',     releaseDate: '2025', totalCards: 92,  regularCount: 63,  accent: '#E879F9', badgeBg: 'from-fuchsia-500/30 to-indigo-900/40',tcgdexCandidates: ['M1S', 'm1s'], galleryUrl: 'https://www.pokecardex.com/series/jp/M1S' },
+      { id: 'M1L', code: 'M1L', name: 'Mega Brave',        jpName: 'メガブレイブ',         releaseDate: '2025', totalCards: 92,  regularCount: 63,  accent: '#FBBF24', badgeBg: 'from-yellow-500/30 to-amber-900/40', tcgdexCandidates: ['M1L', 'm1l'], galleryUrl: 'https://www.pokecardex.com/series/jp/M1L' },
+      { id: 'PSY', code: 'PSY', name: 'Psyduck Collection', jpName: 'コダックコレクション', releaseDate: 'All',  totalCards: 34,  regularCount: 34,  accent: '#FACC15', badgeBg: 'from-yellow-400/30 to-amber-900/40', tcgdexCandidates: [],              galleryUrl: 'https://www.cardmarket.com/en/Pokemon/Products/Singles?searchString=Psyduck' }
     ];
 
     const PSYDUCK_CATALOG = [
-      { "name": "Psyduck (Sun & Moon Promos)", "number": "286", "variant": "Sun & Moon Promos", "rarity": "P", "src": "https://cdn.pooka.app/card/ja-smp-286.png?size=small", "prices": { "rawEur": 7407.41, "psa9Usd": 9200, "psa10Usd": 17600 }, "cardmarketUrl": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Sun-Moon-Promos/Psyduck-SM-P286?language=7" },
-      { "name": "Slowpoke & Psyduck-GX (Miracle Twin)", "number": "96", "variant": "Miracle Twin", "rarity": "RR", "src": "https://cdn.pooka.app/card/ja-sm11-96.png?size=small", "prices": { "rawEur": 300.93, "psa9Usd": 374, "psa10Usd": 715 }, "cardmarketUrl": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Miracle-Twin/Slowpoke-Psyduck-GX-V3-sm11096?language=7" },
-      { "name": "Psyduck (The Town on No Map)", "number": "20", "variant": "The Town on No Map", "rarity": "C", "src": "https://cdn.pooka.app/card/ja-the-town-on-no-map-20.png?size=small", "prices": { "rawEur": 300.93, "psa9Usd": 374, "psa10Usd": 715 }, "cardmarketUrl": "https://www.cardmarket.com/en/Pokemon/Products/Singles/The-Town-on-No-Map/Psyduck-EC2020?language=7" },
-      { "name": "Slowpoke & Psyduck-GX (Miracle Twin)", "number": "107", "variant": "Miracle Twin", "rarity": "RR", "src": "https://cdn.pooka.app/card/ja-sm11-107.png?size=small", "prices": { "rawEur": 148.15, "psa9Usd": 184, "psa10Usd": 352 }, "cardmarketUrl": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Miracle-Twin/Slowpoke-Psyduck-GX-V4-sm11107?language=7" },
-      { "name": "Slowpoke & Psyduck-GX (Miracle Twin)", "number": "95", "variant": "Miracle Twin", "rarity": "RR", "src": "https://cdn.pooka.app/card/ja-sm11-95.png?size=small", "prices": { "rawEur": 126.85, "psa9Usd": 158, "psa10Usd": 301 }, "cardmarketUrl": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Miracle-Twin/Slowpoke-Psyduck-GX-V2-sm11095?language=7" },
-      { "name": "Psyduck (Black & White Promos)", "number": "167", "variant": "Black & White Promos", "rarity": "P", "src": "https://cdn.pooka.app/card/ja-bwp-167.png?size=small", "prices": { "rawEur": 106.48, "psa9Usd": 132, "psa10Usd": 253 }, "cardmarketUrl": "https://www.cardmarket.com/en/Pokemon/Products/Singles/BW-Promos/Psyduck-BW-P167?language=7" },
-      { "name": "Psyduck (MEGA Dream ex)", "number": "199", "variant": "MEGA Dream ex", "rarity": "AR", "src": "https://cdn.pooka.app/card/ja-m2a-199.png?size=small", "marketKey": "M2a-199", "cardmarketUrl": "https://www.cardmarket.com/en/Pokemon/Products/Singles/MEGA-Dream-ex/Psyduck-V2-m2a199?language=7" },
-      { "name": "Misty's Psyduck (Hot Air Arena)", "number": "71", "variant": "Hot Air Arena", "rarity": "AR", "src": "https://cdn.pooka.app/card/ja-sv9a-71.png?size=small", "cardmarketUrl": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Heat-Wave-Arena/Mistys-Psyduck-V2-sv9a071?language=7" },
       { "name": "Psyduck (MEGA Dream ex)", "number": "32", "variant": "MEGA Dream ex", "rarity": "C", "src": "https://cdn.pooka.app/card/ja-m2a-32.png?size=small", "marketKey": "M2a-32", "cardmarketUrl": "https://www.cardmarket.com/en/Pokemon/Products/Singles/MEGA-Dream-ex/Psyduck-V1-m2a032?language=7" },
       { "name": "Misty's Psyduck (Hot Air Arena)", "number": "22", "variant": "Hot Air Arena", "rarity": "C", "src": "https://cdn.pooka.app/card/ja-sv9a-22.png?size=small", "cardmarketUrl": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Heat-Wave-Arena/Mistys-Psyduck-V1-sv9a022?language=7" },
       { "name": "Psyduck (Pokémon Card 151)", "number": "175", "variant": "Pokémon Card 151", "rarity": "AR", "src": "https://cdn.pooka.app/card/ja-sv2a-175.png?size=small", "cardmarketUrl": "https://www.cardmarket.com/en/Pokemon/Products/Singles/Pokemon-Card-151/Psyduck-V2-sv2a175?language=7" },
@@ -476,7 +486,7 @@
             const prices = BUILTIN_PRICE_OVERRIDES[cardId] || item.prices || basePricesForRarity(item.rarity);
             return {
               id: cardId, setId: set.id, index: i,
-              num: `${String(i).padStart(2, '0')}/42 • #${item.number}`,
+              num: `${String(i).padStart(2, '0')}/${PSYDUCK_CATALOG.length} • #${item.number}`,
               name: item.name,
               rarity: item.rarity, imageUrl: item.src, fallbackImageUrl: item.src,
               ...(item.marketKey ? { marketKey: item.marketKey } : {}),
@@ -537,6 +547,7 @@
     let marketPricesMeta = null;
     let isApplyingRemoteState = false;
     let lastUpdatedAt = 0;
+    let syncLogs = [];
 
     let state = {
       tab: 'home',
@@ -546,6 +557,9 @@
       ownershipFilter: 'all',
       priceBadgeMode: 'raw',
       deltaWindow: '24h',
+      pulseWindow: '30d',
+      portfolioWindow: '30d',
+      portfolioSort: 'value-desc',
       rarityFilter: 'ALL',
       sortBy: 'num',
       gridCols: 6,
@@ -554,6 +568,12 @@
       priceOverrides: {},
       imageOverrides: {}
     };
+
+    function addSyncLog(msg) {
+      const time = new Date().toLocaleTimeString('da-DK', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      syncLogs = [`[${time}] ${msg}`, ...syncLogs].slice(0, 20);
+      if (state.tab === 'tools') render();
+    }
 
     function loadSyncConfig() {
       try {
@@ -605,6 +625,9 @@
         imageOverrides: state.imageOverrides || {},
         priceBadgeMode: state.priceBadgeMode,
         deltaWindow: state.deltaWindow,
+        pulseWindow: state.pulseWindow,
+        portfolioWindow: state.portfolioWindow,
+        portfolioSort: state.portfolioSort,
         gridCols: state.gridCols,
         activeSetId: state.activeSetId,
         updatedAt: lastUpdatedAt || Date.now()
@@ -618,6 +641,26 @@
       if (options.pushCloud && !isApplyingRemoteState && dbRef) {
         dbRef.set(payload).catch(() => updateSyncBadge('Sync Error', false));
       }
+    }
+
+    function pushLocalStateToCloud() {
+      if (!dbRef) {
+        showToast('Live Sync er ikke aktiv — tilslut først i Sync.');
+        return;
+      }
+      lastUpdatedAt = Date.now();
+      const payload = getSyncPayload();
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(payload)); } catch (_) {}
+      dbRef.set(payload)
+        .then(() => {
+          updateSyncBadge('Live Sync', true);
+          addSyncLog('Skubbede lokal tilstand til skyen');
+          showToast('Skubbede lokal tilstand til skyen.');
+        })
+        .catch(() => {
+          updateSyncBadge('Sync Error', false);
+          addSyncLog('Fejl ved push til skyen');
+        });
     }
 
     function initCloudSync(showFeedback = false) {
@@ -655,6 +698,7 @@
         });
 
         updateSyncBadge('Live Sync', true);
+        addSyncLog(`Tilsluttet room: ${roomId}`);
 
         dbRef.on('value', snap => {
           const remote = snap.val();
@@ -669,11 +713,15 @@
             state.imageOverrides = remote.imageOverrides || {};
             if (remote.priceBadgeMode) state.priceBadgeMode = remote.priceBadgeMode;
             if (remote.deltaWindow) state.deltaWindow = remote.deltaWindow;
+            if (remote.pulseWindow) state.pulseWindow = remote.pulseWindow;
+            if (remote.portfolioWindow) state.portfolioWindow = remote.portfolioWindow;
+            if (remote.portfolioSort) state.portfolioSort = remote.portfolioSort;
             if (remote.gridCols) state.gridCols = remote.gridCols;
             saveState({ pushCloud: false });
             isApplyingRemoteState = false;
             render();
             updateSyncBadge('Live Sync', true);
+            addSyncLog('Modtog opdatering fra skyen');
           }
         }, () => updateSyncBadge('Sync Error', false));
 
@@ -700,6 +748,7 @@
       syncConfig = { apiKey: '', databaseURL: '', roomId: 'rasmus-monprice-main' };
       saveSyncConfigToStorage();
       updateSyncBadge('Local', false);
+      addSyncLog('Cloud sync frakoblet');
       render();
       showToast('Cloud sync slået fra — kører lokalt.');
     }
@@ -722,6 +771,16 @@
         .replace(/>/g, '&gt;');
     }
 
+    function formatShortDateDa(ts) {
+      if (!ts) return 'Ukendt';
+      return new Date(ts).toLocaleDateString('da-DK', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    }
+
+    function toDateInputValue(ts) {
+      if (!ts) return new Date().toISOString().slice(0, 10);
+      return new Date(ts).toISOString().slice(0, 10);
+    }
+
     function recordPriceSnapshot(cardId, rawEur) {
       if (typeof rawEur !== 'number' || isNaN(rawEur)) return;
       const today = new Date().toISOString().slice(0, 10);
@@ -733,40 +792,56 @@
       state.priceOverrides[cardId] = { ...prev, history };
     }
 
-    function getPriceDelta(cardId, currentEur) {
+    function getCardHistoryMap(cardId) {
       const m = marketPrices[cardId] || {};
       const p = state.priceOverrides[cardId] || {};
-      const mergedHistory = {
+      return {
         ...(p.history && typeof p.history === 'object' ? p.history : {}),
         ...(m.history && typeof m.history === 'object' ? m.history : {})
       };
-      const dates = Object.keys(mergedHistory).sort();
-      const latestDate = dates[dates.length - 1];
+    }
+
+    function getDeltaForWindow(cardId, currentEur, windowKey) {
+      const m = marketPrices[cardId] || {};
+      const hist = getCardHistoryMap(cardId);
+      const dates = Object.keys(hist).sort();
 
       let baselineEur = null;
-      let label = state.deltaWindow === '30d' ? 'sidste 30 dage' : 'siden i går';
-
-      if (state.deltaWindow === '30d' && dates.length >= 2) {
-        const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
-        const candidateDate = dates.find(d => d >= thirtyDaysAgo && d < latestDate) || dates[0];
-        baselineEur = mergedHistory[candidateDate];
-      } else if (typeof m.prevRawEur === 'number' && m.prevRawEur > 0) {
+      if (windowKey === '24h' && typeof m.prevRawEur === 'number' && m.prevRawEur > 0) {
         baselineEur = m.prevRawEur;
       } else if (dates.length >= 2) {
-        const prevDate = dates[dates.length - 2];
-        baselineEur = mergedHistory[prevDate];
-        label = 'seneste opdatering';
+        const latest = dates[dates.length - 1];
+        const daysMap = { '24h': 1, '7d': 7, '30d': 30, '90d': 90, '180d': 180 };
+        const days = daysMap[windowKey];
+        if (days) {
+          const cutoff = new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
+          const match = dates.find(d => d >= cutoff && d < latest) || dates[0];
+          baselineEur = Number(hist[match]);
+        } else {
+          baselineEur = Number(hist[dates[0]]);
+        }
       }
 
-      const historyPoints = dates.map(d => ({ date: d, value: Number(mergedHistory[d]) }));
-
-      if (typeof baselineEur !== 'number' || baselineEur <= 0 || Math.abs(currentEur - baselineEur) < 0.005) {
-        return { diffEur: 0, pct: 0, direction: 'flat', label, historyPoints };
+      if (typeof baselineEur !== 'number' || baselineEur <= 0) {
+        return { diffEur: 0, pct: 0, direction: 'flat', hasBaseline: false };
       }
-
       const diffEur = currentEur - baselineEur;
       const pct = (diffEur / baselineEur) * 100;
-      return { diffEur, pct, direction: diffEur > 0 ? 'up' : 'down', label, historyPoints };
+      if (Math.abs(diffEur) < 0.005) {
+        return { diffEur: 0, pct: 0, direction: 'flat', hasBaseline: true };
+      }
+      return { diffEur, pct, direction: diffEur > 0 ? 'up' : 'down', hasBaseline: true };
+    }
+
+    function getPriceDelta(cardId, currentEur) {
+      const mergedHistory = getCardHistoryMap(cardId);
+      const dates = Object.keys(mergedHistory).sort();
+      const d = getDeltaForWindow(cardId, currentEur, state.deltaWindow);
+      return {
+        ...d,
+        label: state.deltaWindow === '30d' ? 'sidste 30 dage' : 'siden i går',
+        historyPoints: dates.map(dt => ({ date: dt, value: Number(mergedHistory[dt]) }))
+      };
     }
 
     function renderSparklineSvg(points) {
@@ -969,6 +1044,7 @@
           if (updated > 0) {
             saveState();
             render();
+            addSyncLog(`TCGdex opdaterede ${updated} kort i ${set.code}`);
             if (!silent) showToast(`Opdaterede ${updated} kort for ${set.name} fra TCGdex!`);
             return true;
           }
@@ -995,6 +1071,24 @@
       if (modal && !modal.classList.contains('hidden') && window.__activeModalCardId) {
         openCardModal(window.__activeModalCardId);
       }
+    }
+
+    function setPulseWindow(win) {
+      state.pulseWindow = win;
+      saveState();
+      render();
+    }
+
+    function setPortfolioWindow(win) {
+      state.portfolioWindow = win;
+      saveState();
+      render();
+    }
+
+    function setPortfolioSort(sortKey) {
+      state.portfolioSort = sortKey;
+      saveState();
+      render();
     }
 
     function refreshActiveGridOnly() {
@@ -1024,11 +1118,26 @@
     }
 
     function setCardOwnership(cardId, grade) {
-      if (!grade) delete state.owned[cardId];
-      else state.owned[cardId] = { grade, addedAt: Date.now() };
+      if (!grade) {
+        delete state.owned[cardId];
+      } else {
+        const existing = state.owned[cardId] || {};
+        state.owned[cardId] = { grade, addedAt: existing.addedAt || Date.now() };
+      }
       saveState();
       render();
       openCardModal(cardId);
+    }
+
+    function updateOwnedPullDate(cardId, dateStr) {
+      if (!state.owned[cardId] || !dateStr) return;
+      const parsed = new Date(`${dateStr}T12:00:00`).getTime();
+      if (!isNaN(parsed)) {
+        state.owned[cardId].addedAt = parsed;
+        saveState();
+        render();
+        showToast('Opdaterede pull-/tilføjet-dato.');
+      }
     }
 
     function saveCardEdits(cardId) {
@@ -1167,6 +1276,7 @@
       a.download = `monprice-jp-mega-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
+      addSyncLog('JSON backup eksporteret');
       showToast('Exported JSON backup.');
     }
 
@@ -1184,6 +1294,7 @@
           lastUpdatedAt = Date.now();
           saveState();
           render();
+          addSyncLog('JSON backup importeret');
           showToast('Backup restored & synced!');
         } catch (_) { showToast('Invalid JSON file.'); }
         event.target.value = '';
@@ -1283,8 +1394,8 @@
                 </div>
               </div>
 
-              <div class="bg-mpCard border border-mpBorder rounded-2xl p-3.5">
-                <div class="flex items-center justify-between mb-2.5">
+              <div class="bg-mpCard border border-mpBorder rounded-2xl p-3.5 space-y-3">
+                <div class="flex items-center justify-between">
                   <span class="text-xs font-bold uppercase tracking-wider text-mpMuted">Collection Status</span>
                   <span class="text-xs font-semibold ${ownedEntry ? 'text-mpGold' : 'text-mpMuted'}">${ownedEntry ? `Owned (${ownedEntry.grade.toUpperCase()})` : 'Missing'}</span>
                 </div>
@@ -1294,6 +1405,13 @@
                   <button onclick="setCardOwnership('${card.id}', 'psa9')" class="py-2 px-2 rounded-xl text-xs font-semibold border ${ownedEntry?.grade === 'psa9' ? 'bg-mpGold text-black border-mpGold font-bold' : 'bg-mpBg text-mpMuted border-mpBorder hover:text-white'}">PSA 9</button>
                   <button onclick="setCardOwnership('${card.id}', 'psa10')" class="py-2 px-2 rounded-xl text-xs font-semibold border ${ownedEntry?.grade === 'psa10' ? 'bg-mpGold text-black border-mpGold font-bold' : 'bg-mpBg text-mpMuted border-mpBorder hover:text-white'}">PSA 10</button>
                 </div>
+                ${ownedEntry ? `
+                  <div class="pt-2 border-t border-mpBorder/60 flex items-center justify-between gap-3">
+                    <label class="text-[11px] font-semibold text-mpMuted">Pulled / Tilføjet dato</label>
+                    <input type="date" value="${toDateInputValue(ownedEntry.addedAt)}" onchange="updateOwnedPullDate('${card.id}', this.value)"
+                      class="bg-mpBg border border-mpBorder focus:border-mpGold rounded-lg px-2.5 py-1 text-xs text-white outline-none" />
+                  </div>
+                ` : ''}
               </div>
 
               <div class="grid grid-cols-3 gap-2">
@@ -1375,12 +1493,12 @@
     function closeQuickJumpModal() { document.getElementById('quickJumpModal').classList.add('hidden'); }
 
     function updateNavHighlights() {
-      ['home', 'collection', 'portfolio', 'tools'].forEach(t => {
+      ['home', 'pulse', 'collection', 'portfolio', 'tools'].forEach(t => {
         const active = (state.tab === t) || (t === 'home' && state.tab === 'set');
         const dEl = document.getElementById(`nav-desktop-${t}`);
         const mEl = document.getElementById(`nav-mobile-${t}`);
         if (dEl) dEl.className = active ? 'px-4 py-1.5 rounded-full text-xs font-bold bg-mpGold text-black transition' : 'px-4 py-1.5 rounded-full text-xs font-semibold text-mpMuted hover:text-white transition';
-        if (mEl) mEl.className = active ? 'p-2.5 rounded-full bg-mpGold/15 text-mpGold transition' : 'p-2.5 rounded-full text-mpMuted hover:text-white transition';
+        if (mEl) mEl.className = active ? 'px-2.5 py-2 rounded-full bg-mpGold/15 text-mpGold text-xs font-bold transition' : 'px-2.5 py-2 rounded-full text-mpMuted text-xs font-bold hover:text-white transition';
       });
     }
 
@@ -1485,7 +1603,7 @@
             ${MEGA_SETS.map(set => {
               const ownedCount = set.cards.filter(c => !!state.owned[c.id]).length;
               const total = set.cards.length;
-              const cover = getCardEffective(set.id === 'PSY' ? set.cards[6] : (set.cards[total - 1] || set.cards[0]));
+              const cover = getCardEffective(set.id === 'PSY' ? set.cards[2] : (set.cards[total - 1] || set.cards[0]));
               const masterEur = set.cards.reduce((sum, c) => sum + getCardEffective(c).rawEur, 0);
 
               return `
@@ -1498,7 +1616,7 @@
                     </div>
                   </div>
                   <div class="my-5 flex flex-col items-center text-center z-10 relative">
-                    <div class="w-16 h-22 rounded-xl overflow-hidden border border-white/10 shadow-lg mb-3 bg-mpBg">
+                    <div class="w-16 h-22 rounded-xl overflow-hidden border border-white/10 shadow-lg mb-3 bg-mpBg card-aspect">
                       ${cover.imageUrl ? `<img src="${escapeAttr(cover.imageUrl)}" onerror="if('${escapeAttr(cover.fallbackImageUrl)}' && this.src!=='${escapeAttr(cover.fallbackImageUrl)}'){this.src='${escapeAttr(cover.fallbackImageUrl)}';}else{this.remove();}" alt="${escapeAttr(set.name)}" class="w-full h-full object-cover" />` : ''}
                     </div>
                     <div class="font-jp text-xs sm:text-sm font-black" style="color: ${set.accent}">${set.jpName}</div>
@@ -1510,6 +1628,81 @@
               `;
             }).join('')}
           </div>
+        </div>
+      `;
+    }
+
+    function renderPulseView() {
+      const win = state.pulseWindow || '30d';
+      const winLabel = win === '24h' ? 'Seneste 1 dag' : 'Seneste 30 dage';
+
+      const all = [];
+      MEGA_SETS.forEach(s => s.cards.forEach(rawC => {
+        const c = getCardEffective(rawC);
+        const d = getDeltaForWindow(c.id, c.rawEur, win);
+        if (d.hasBaseline && d.direction !== 'flat') {
+          all.push({ card: c, set: s, delta: d });
+        }
+      }));
+
+      const gainers = all.filter(x => x.delta.direction === 'up')
+        .sort((a, b) => b.delta.pct - a.delta.pct)
+        .slice(0, 15);
+
+      const losers = all.filter(x => x.delta.direction === 'down')
+        .sort((a, b) => a.delta.pct - b.delta.pct)
+        .slice(0, 15);
+
+      const renderStrip = (items, emptyText, isGain) => {
+        if (!items.length) {
+          return `<div class="bg-mpCard border border-mpBorder rounded-2xl p-6 text-center text-xs text-mpMuted">${emptyText}</div>`;
+        }
+        return `
+          <div class="flex gap-3 overflow-x-auto no-scrollbar pb-2">
+            ${items.map(({ card, set, delta }) => `
+              <div onclick="openCardModal('${card.id}')" class="w-40 shrink-0 bg-mpCard border border-mpBorder hover:border-mpGold/60 rounded-2xl overflow-hidden cursor-pointer transition">
+                <div class="card-aspect bg-[#19191D]">${renderCardArtwork(card, set)}</div>
+                <div class="p-2.5 space-y-1">
+                  <div class="text-xs font-extrabold ${isGain ? 'text-emerald-400' : 'text-rose-400'}">
+                    ${isGain ? '▲' : '▼'} ${delta.pct > 0 ? '+' : ''}${delta.pct.toFixed(1)}%
+                  </div>
+                  <div class="text-xs font-bold text-white truncate">${escapeAttr(card.name)}</div>
+                  <div class="text-[11px] text-mpMuted">${formatEur(card.rawEur)} • ${set.code}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      };
+
+      return `
+        <div class="space-y-6">
+          <div class="flex items-center justify-between gap-3 flex-wrap">
+            <div>
+              <h1 class="text-2xl font-black text-white">Pulse</h1>
+              <p class="text-xs text-mpMuted mt-0.5">Prisændringer • ${winLabel}</p>
+            </div>
+            <div class="flex items-center bg-mpCard p-1 rounded-full border border-mpBorder">
+              <button onclick="setPulseWindow('24h')" class="px-3.5 py-1.5 rounded-full text-xs font-bold ${win === '24h' ? 'bg-mpGold text-black' : 'text-mpMuted'}">1 dag</button>
+              <button onclick="setPulseWindow('30d')" class="px-3.5 py-1.5 rounded-full text-xs font-bold ${win === '30d' ? 'bg-mpGold text-black' : 'text-mpMuted'}">30 dage</button>
+            </div>
+          </div>
+
+          <section class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-lg font-extrabold text-white">Steget mest</h2>
+              <span class="text-xs text-mpMuted">${gainers.length} kort</span>
+            </div>
+            ${renderStrip(gainers, 'Ingen stigninger registreret i denne periode endnu.', true)}
+          </section>
+
+          <section class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-lg font-extrabold text-white">Faldet mest</h2>
+              <span class="text-xs text-mpMuted">${losers.length} kort</span>
+            </div>
+            ${renderStrip(losers, 'Ingen fald registreret i denne periode endnu.', false)}
+          </section>
         </div>
       `;
     }
@@ -1565,7 +1758,7 @@
             </div>
             <div class="bg-mpBg border border-mpBorder rounded-2xl p-3.5 flex items-center justify-between">
               <div><div class="text-xs text-mpMuted">Your Owned Value (${set.code})</div><div class="text-[11px] text-mpMuted/70">${ownedCount} / ${totalCount} owned</div></div>
-              <div class="text-right"><div class="text-lg font-extrabold text-mpGold">${formatDkk(ownedDkk)}</div><div class="text-[11px] text-mpMuted">${renderProgressRing(ownedCount, totalCount, 18)}</div></div>
+              <div class="text-right"><div class="text-lg font-extrabold text-mpGold">${formatDkk(ownedDkk)}</div><div class="text-[11px] text-mpMuted flex justify-end mt-0.5">${renderProgressRing(ownedCount, totalCount, 18)}</div></div>
             </div>
           </div>
 
@@ -1635,51 +1828,158 @@
             </div>
           ` : `
             <div class="bg-mpCard border border-mpBorder rounded-3xl p-8 text-center text-sm text-mpMuted">
-              Ingen kort markeret som owned endnu. Gå til Backup / Sync for at importere din JSON-backup.
+              Ingen kort markeret som owned endnu. Gå til Sync for at importere din JSON-backup.
             </div>
           `}
         </div>
       `;
     }
 
-    function renderPortfolioView() {
-      let totalDkk = 0, rawCount = 0, psa9Count = 0, psa10Count = 0;
-      const setRows = MEGA_SETS.map(set => {
-        const ownedInSet = set.cards.filter(c => !!state.owned[c.id]);
-        const valueDkk = ownedInSet.reduce((sum, c) => sum + getOwnedCardValueDkk(c), 0);
-        return { set, ownedCount: ownedInSet.length, valueDkk };
-      }).sort((a, b) => b.valueDkk - a.valueDkk);
+    function renderPortfolioAreaChart(points) {
+      if (!points || points.length < 2) {
+        return `<div class="text-xs text-mpMuted py-10 text-center">Venter på mindst 2 dages prishistorik for at tegne porteføljegrafen.</div>`;
+      }
+      const w = 640, h = 150, pad = 8;
+      const vals = points.map(p => p.valueDkk);
+      const min = Math.min(...vals);
+      const max = Math.max(...vals);
+      const span = max - min || 1;
+      const isUp = vals[vals.length - 1] >= vals[0];
+      const color = isUp ? '#34D399' : '#FB7185';
 
-      MEGA_SETS.forEach(s => s.cards.forEach(c => {
-        const entry = state.owned[c.id];
-        if (entry) {
-          totalDkk += getOwnedCardValueDkk(c);
-          if (entry.grade === 'psa10') psa10Count++;
-          else if (entry.grade === 'psa9') psa9Count++;
-          else rawCount++;
-        }
-      }));
+      const coords = points.map((p, i) => {
+        const x = pad + (i / (points.length - 1)) * (w - pad * 2);
+        const y = h - pad - ((p.valueDkk - min) / span) * (h - pad * 2);
+        return { x, y };
+      });
+      const linePts = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+      const areaPts = `${pad},${h - pad} ${linePts} ${w - pad},${h - pad}`;
 
       return `
-        <div class="space-y-6">
-          <h1 class="text-2xl font-black text-white">Portfolio</h1>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div class="bg-mpCard border border-mpGold/40 rounded-3xl p-4"><div class="text-xs text-mpMuted">Total Value</div><div class="text-2xl font-black text-mpGold mt-1">${formatDkk(totalDkk)}</div></div>
-            <div class="bg-mpCard border border-mpBorder rounded-3xl p-4"><div class="text-xs text-mpMuted">Raw</div><div class="text-2xl font-black text-white mt-1">${rawCount}</div></div>
-            <div class="bg-mpCard border border-mpBorder rounded-3xl p-4"><div class="text-xs text-mpMuted">PSA 9</div><div class="text-2xl font-black text-white mt-1">${psa9Count}</div></div>
-            <div class="bg-mpCard border border-mpBorder rounded-3xl p-4"><div class="text-xs text-mpMuted">PSA 10</div><div class="text-2xl font-black text-emerald-400 mt-1">${psa10Count}</div></div>
+        <svg viewBox="0 0 ${w} ${h}" class="w-full h-36 sm:h-44 overflow-visible">
+          <defs>
+            <linearGradient id="pfGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${color}" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="${color}" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <polygon fill="url(#pfGrad)" points="${areaPts}" />
+          <polyline fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${linePts}" />
+        </svg>
+      `;
+    }
+
+    function renderPortfolioView() {
+      const win = state.portfolioWindow || '30d';
+      const pSort = state.portfolioSort || 'value-desc';
+      const ownedItems = [];
+      const allDates = new Set();
+
+      MEGA_SETS.forEach(set => set.cards.forEach(rawC => {
+        const entry = state.owned[rawC.id];
+        if (!entry) return;
+        const c = getCardEffective(rawC);
+        const hist = getCardHistoryMap(c.id);
+        Object.keys(hist).forEach(d => allDates.add(d));
+        const currentDkk = getOwnedCardValueDkk(rawC);
+        const delta = getDeltaForWindow(c.id, c.rawEur, win);
+        const diffDkk = entry.grade === 'raw' ? delta.diffEur * EUR_TO_DKK : 0;
+        ownedItems.push({ card: c, set, entry, currentDkk, delta, diffDkk });
+      }));
+
+      let sortedDates = Array.from(allDates).sort();
+      const daysMap = { '7d': 7, '30d': 30, '90d': 90, '180d': 180 };
+      if (daysMap[win]) {
+        const cutoff = new Date(Date.now() - daysMap[win] * 86400000).toISOString().slice(0, 10);
+        sortedDates = sortedDates.filter(d => d >= cutoff);
+      }
+
+      const chartPoints = sortedDates.map(date => {
+        let sumDkk = 0;
+        ownedItems.forEach(({ card, entry }) => {
+          if (entry.grade === 'psa10') { sumDkk += card.psa10Usd * USD_TO_DKK; return; }
+          if (entry.grade === 'psa9') { sumDkk += card.psa9Usd * USD_TO_DKK; return; }
+          const hist = getCardHistoryMap(card.id);
+          const validDates = Object.keys(hist).filter(d => d <= date).sort();
+          const eur = validDates.length ? Number(hist[validDates[validDates.length - 1]]) : card.rawEur;
+          sumDkk += eur * EUR_TO_DKK;
+        });
+        return { date, valueDkk: sumDkk };
+      });
+
+      const totalDkk = ownedItems.reduce((sum, x) => sum + x.currentDkk, 0);
+      const startDkk = chartPoints.length >= 2 ? chartPoints[0].valueDkk : totalDkk;
+      const totalDiffDkk = totalDkk - startDkk;
+      const totalPct = startDkk > 0 ? (totalDiffDkk / startDkk) * 100 : 0;
+      const isTotalUp = totalDiffDkk >= 0;
+
+      if (pSort === 'gain-desc') {
+        ownedItems.sort((a, b) => (b.delta.pct || 0) - (a.delta.pct || 0));
+      } else if (pSort === 'loss-desc') {
+        ownedItems.sort((a, b) => (a.delta.pct || 0) - (b.delta.pct || 0));
+      } else if (pSort === 'date-desc') {
+        ownedItems.sort((a, b) => (b.entry.addedAt || 0) - (a.entry.addedAt || 0));
+      } else {
+        ownedItems.sort((a, b) => b.currentDkk - a.currentDkk);
+      }
+
+      return `
+        <div class="space-y-5">
+          <div class="bg-mpCard border border-mpBorder rounded-3xl p-5 space-y-4">
+            <div class="text-center">
+              <div class="text-xs font-bold uppercase tracking-wider text-mpMuted">Samlet portefølje</div>
+              <div class="text-4xl font-black text-white mt-1">${formatDkk(totalDkk)}</div>
+              <div class="text-sm font-extrabold mt-1 ${Math.abs(totalDiffDkk) < 1 ? 'text-mpMuted' : (isTotalUp ? 'text-emerald-400' : 'text-rose-400')}">
+                ${isTotalUp ? '↗ +' : '↙ '}${formatDkk(totalDiffDkk)} (${isTotalUp ? '+' : ''}${totalPct.toFixed(1)}%)
+              </div>
+            </div>
+
+            ${renderPortfolioAreaChart(chartPoints)}
+
+            <div class="flex items-center justify-center gap-1.5 flex-wrap">
+              ${[['7d', '7D'], ['30d', '1M'], ['90d', '3M'], ['180d', '6M'], ['all', 'All']].map(([k, lbl]) => `
+                <button onclick="setPortfolioWindow('${k}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold border ${win === k ? 'bg-mpGold text-black border-mpGold' : 'bg-mpBg text-mpMuted border-mpBorder hover:text-white'}">${lbl}</button>
+              `).join('')}
+            </div>
           </div>
-          <div class="bg-mpCard border border-mpBorder rounded-3xl divide-y divide-mpBorder overflow-hidden">
-            ${setRows.map(({ set, ownedCount, valueDkk }) => `
-              <button onclick="openSet('${set.id}')" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-mpElevated transition text-left">
-                <div>
-                  <span class="font-bold text-sm text-white">${set.name}</span>
-                  <span class="text-xs text-mpMuted ml-2">${ownedCount} / ${set.cards.length}</span>
-                </div>
-                <div class="text-sm font-extrabold text-mpGold">${formatDkk(valueDkk)}</div>
-              </button>
-            `).join('')}
+
+          <div class="flex items-center justify-between gap-2 px-1 flex-wrap">
+            <h2 class="text-lg font-extrabold text-white">${ownedItems.length} kort</h2>
+            <select onchange="setPortfolioSort(this.value)" class="bg-mpCard border border-mpBorder focus:border-mpGold rounded-full px-3.5 py-1.5 text-xs font-bold text-white outline-none">
+              <option value="value-desc" ${pSort === 'value-desc' ? 'selected' : ''}>Højest værdi</option>
+              <option value="gain-desc" ${pSort === 'gain-desc' ? 'selected' : ''}>Størst stigning</option>
+              <option value="loss-desc" ${pSort === 'loss-desc' ? 'selected' : ''}>Størst fald</option>
+              <option value="date-desc" ${pSort === 'date-desc' ? 'selected' : ''}>Nyest pulled</option>
+            </select>
           </div>
+
+          ${ownedItems.length ? `
+            <div class="space-y-2.5">
+              ${ownedItems.map(({ card, set, entry, currentDkk, delta, diffDkk }) => {
+                const hasDiff = entry.grade === 'raw' && delta.hasBaseline && delta.direction !== 'flat';
+                const pillClass = delta.direction === 'up'
+                  ? 'bg-emerald-500/15 text-emerald-300'
+                  : 'bg-rose-500/15 text-rose-300';
+                return `
+                  <div onclick="openCardModal('${card.id}')" class="bg-mpCard hover:bg-mpElevated border border-mpBorder rounded-2xl p-3 flex items-center gap-3 cursor-pointer transition">
+                    <div class="w-12 h-16 rounded-lg overflow-hidden shrink-0 bg-[#19191D]">${renderCardArtwork(card, set)}</div>
+                    <div class="flex-1 min-w-0">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-base font-black text-white">${formatDkk(currentDkk)}</span>
+                        ${hasDiff ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ${pillClass}">${delta.direction === 'up' ? '↗ +' : '↙ '}${formatDkk(diffDkk)} (${delta.pct > 0 ? '+' : ''}${delta.pct.toFixed(0)}%)</span>` : ''}
+                      </div>
+                      <div class="text-xs font-bold text-white truncate mt-0.5">${escapeAttr(card.name)} • ${card.num}</div>
+                      <div class="text-[11px] text-mpMuted mt-0.5">${set.code} • ${entry.grade.toUpperCase()} • Pulled ${formatShortDateDa(entry.addedAt)}</div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          ` : `
+            <div class="bg-mpCard border border-mpBorder rounded-3xl p-8 text-center text-sm text-mpMuted">
+              Ingen kort markeret som owned endnu.
+            </div>
+          `}
         </div>
       `;
     }
@@ -1705,15 +2005,26 @@
               <button onclick="clearCloudSyncSettings()" class="py-2.5 px-4 rounded-2xl bg-mpBg border border-mpBorder text-mpMuted text-xs">Frakobl</button>
             </div>
           </div>
-          <div class="bg-mpCard border border-mpBorder rounded-3xl p-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <button onclick="exportBackupJson()" class="py-3 rounded-2xl bg-mpGold text-black font-bold text-xs">⬇ Export JSON Backup</button>
-            <label class="py-3 rounded-2xl bg-mpBg border border-mpBorder text-white font-bold text-xs text-center cursor-pointer">
-              ⬆ Import JSON Backup <input type="file" accept=".json" onchange="importBackupJson(event)" class="hidden" />
-            </label>
+          <div class="bg-mpCard border border-mpBorder rounded-3xl p-5 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button onclick="exportBackupJson()" class="py-3 rounded-2xl bg-mpGold text-black font-bold text-xs">⬇ Export JSON Backup</button>
+              <label class="py-3 rounded-2xl bg-mpBg border border-mpBorder text-white font-bold text-xs text-center cursor-pointer">
+                ⬆ Import JSON Backup <input type="file" accept=".json" onchange="importBackupJson(event)" class="hidden" />
+              </label>
+            </div>
+            <button onclick="pushLocalStateToCloud()" class="w-full py-3 rounded-2xl bg-mpElevated hover:bg-mpCard border border-mpGold/40 text-mpGold font-bold text-xs transition">
+              ↑ Push lokal tilstand til skyen
+            </button>
           </div>
           <div class="bg-mpCard border border-mpBorder rounded-3xl p-5 space-y-2">
             <div class="text-xs text-mpMuted">Seneste kørsel: <strong class="text-white">${escapeAttr(lastAutoRun)}</strong></div>
             <button onclick="syncAllSetsWithTCGdex()" class="w-full py-3 rounded-2xl bg-mpBg border border-emerald-500/40 text-emerald-400 font-bold text-xs">↻ Sync Mega Sets via TCGdex</button>
+          </div>
+          <div class="bg-mpCard border border-mpBorder rounded-3xl p-5 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-mpMuted">Sync-log</div>
+            <div class="space-y-1 max-h-40 overflow-y-auto">
+              ${syncLogs.length ? syncLogs.map(line => `<div class="text-[11px] font-mono text-mpMuted">${escapeAttr(line)}</div>`).join('') : '<div class="text-[11px] text-mpMuted">Ingen hændelser endnu.</div>'}
+            </div>
           </div>
         </div>
       `;
@@ -1723,6 +2034,7 @@
       updateNavHighlights();
       const main = document.getElementById('appMain');
       if (state.tab === 'set') main.innerHTML = renderSetView();
+      else if (state.tab === 'pulse') main.innerHTML = renderPulseView();
       else if (state.tab === 'collection') main.innerHTML = renderCollectionView();
       else if (state.tab === 'portfolio') main.innerHTML = renderPortfolioView();
       else if (state.tab === 'tools') main.innerHTML = renderToolsView();
